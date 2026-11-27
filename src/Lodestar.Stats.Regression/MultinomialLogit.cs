@@ -151,8 +151,8 @@ public static class MultinomialLogit
                 coefficients[j][k] = estimate;
                 errors[j][k] = error;
                 z[j][k] = estimate / error;
-                // The two-sided normal tail through chi-square(1), as GeneralizedLinearModel reads it.
-                p[j][k] = Distributions.ChiSquaredSf(z[j][k] * z[j][k], 1.0);
+                // The normal tail itself, as GeneralizedLinearModel reads it, not the χ²₁ tail of z² (#1218).
+                p[j][k] = 2.0 * Distributions.NormalSf(Math.Abs(z[j][k]));
                 lower[j][k] = estimate - (multiplier * error);
                 upper[j][k] = estimate + (multiplier * error);
             }

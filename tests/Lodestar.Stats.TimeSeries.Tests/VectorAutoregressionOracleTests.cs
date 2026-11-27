@@ -26,7 +26,7 @@ public sealed class VectorAutoregressionOracleTests
                 StatsCorpus.Doubles(frozen.GetProperty("series")),
                 frozen.GetProperty("variableCount").GetInt32(),
                 frozen.GetProperty("lagOrder").GetInt32(),
-                new VarOptions { WithIntercept = frozen.GetProperty("withIntercept").GetBoolean() });
+                new VarOptions { Trend = frozen.GetProperty("withIntercept").GetBoolean() ? TrendTerms.Constant : TrendTerms.None });
 
             Table(frozen, "coefficients", fit.Coefficients, name);
             Table(frozen, "standardErrors", fit.StandardErrors, name);

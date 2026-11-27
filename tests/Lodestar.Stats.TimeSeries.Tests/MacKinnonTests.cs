@@ -25,11 +25,4 @@ public sealed class MacKinnonTests
             previous = p;
         }
     }
-
-    [Fact]
-    public void The_normal_cdf_is_symmetric_and_halves_at_zero()
-    {
-        Assert.Equal(0.5, MacKinnon.NormalCdf(0.0), 15);
-        Assert.Equal(1.0, MacKinnon.NormalCdf(1.3) + MacKinnon.NormalCdf(-1.3), 15);
-    }
 }

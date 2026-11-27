@@ -134,9 +134,8 @@ public static class GeneralizedLinearModel
         for (int j = 0; j < parameterCount; j++)
         {
             z[j] = fit.Coefficients[j] / errors[j];
-            // The two-sided normal tail, through chi-square(1): z^2 is chi-square(1) distributed,
-            // and Lodestar.Stats publishes ChiSquaredSf but no normal CDF to read it off directly.
-            p[j] = Distributions.ChiSquaredSf(z[j] * z[j], 1.0);
+            // The normal tail itself: through z², the χ²₁ tail lost up to 504 ulps at |z| near 38 (#1218).
+            p[j] = 2.0 * Distributions.NormalSf(Math.Abs(z[j]));
             lower[j] = fit.Coefficients[j] - (multiplier * errors[j]);
             upper[j] = fit.Coefficients[j] + (multiplier * errors[j]);
         }

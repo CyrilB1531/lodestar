@@ -173,7 +173,7 @@ internal static class CoxReport
         {
             errors[j] = Math.Sqrt(covariance[(j * p) + j]);
             z[j] = coefficients[j] / errors[j];
-            pValues[j] = Distributions.ChiSquaredSf(z[j] * z[j], 1.0);
+            pValues[j] = 2.0 * Distributions.NormalSf(Math.Abs(z[j]));
             lower[j] = coefficients[j] - (multiplier * errors[j]);
             upper[j] = coefficients[j] + (multiplier * errors[j]);
         }

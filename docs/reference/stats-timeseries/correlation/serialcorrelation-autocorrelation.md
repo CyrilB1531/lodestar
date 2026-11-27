@@ -46,7 +46,8 @@ largest gap between `acf(x, nlags=m, adjusted=True, fft=False)` and the same cal
 how the same sum is accumulated, not a definitional one. The oracle corpus itself is generated at
 `fft=False` and compares at `1e-9` ([`docs/equivalence.md`](../../../equivalence.md)), well above
 either figure, so nothing here is masked by a looser tolerance than the one that would catch a
-real disagreement.
+real disagreement. **Its cost is `n·lagCount` products**, where the reference's FFT costs the same at every lag
+([the measurement](https://github.com/CyrilB1531/lodestar/blob/main/docs/superpowers/specs/2026-11-27_1218_timeseries-review-findings.md#evidence)).
 
 **A constant series is refused.** The reference answers `NaN` with a warning; this throws, because
 `avf[0]` is zero and every ratio would be `0/0`. [Decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md) rules

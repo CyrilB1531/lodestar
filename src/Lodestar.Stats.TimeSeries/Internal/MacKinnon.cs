@@ -50,7 +50,7 @@ internal static class MacKinnon
         }
 
         double[] coefficients = statistic <= surface.Switch ? surface.Small : surface.Large;
-        return NormalCdf(Horner(coefficients, statistic));
+        return Distributions.NormalCdf(Horner(coefficients, statistic));
     }
 
     /// <summary>The 1 %, 5 % and 10 % critical values for a regression of <paramref name="observations"/> rows.</summary>
@@ -59,14 +59,6 @@ internal static class MacKinnon
         Surface surface = For(regression);
         double inverse = 1.0 / observations;
         return [Horner(surface.Critical[0], inverse), Horner(surface.Critical[1], inverse), Horner(surface.Critical[2], inverse)];
-    }
-
-    /// <summary>The standard normal CDF, through the one tail <c>Lodestar.Stats</c> publishes that reaches it.</summary>
-    /// <remarks><c>Φ(z) = ½·P(χ²₁ ≥ z²)</c> below zero, and one minus that above; no normal CDF is published.</remarks>
-    internal static double NormalCdf(double z)
-    {
-        double half = 0.5 * Distributions.ChiSquaredSf(z * z, 1.0);
-        return z < 0.0 ? half : 1.0 - half;
     }
 
     /// <summary><c>c₀ + c₁x + c₂x² + …</c> in numpy's <c>polyval</c> order, highest coefficient first.</summary>

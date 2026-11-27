@@ -5,12 +5,6 @@ namespace Lodestar.Stats.TimeSeries.Internal;
 /// <summary>The refusals the stationarity tests and the decomposition share.</summary>
 internal static class SeriesChecks
 {
-    /// <summary>2^1023, the largest power of two a double holds.</summary>
-    private const double LargestPowerOfTwo = 8.98846567431157953865e307;
-
-    /// <summary>The bias of a double's exponent field.</summary>
-    private const int ExponentBias = 1023;
-
     /// <summary>2⁻¹²⁸, the smallest largest magnitude a series is read at as given.</summary>
     private const double SmallestUnscaled = 2.938735877055719e-39;
 
@@ -32,7 +26,7 @@ internal static class SeriesChecks
     }
 
     /// <summary>
-    /// The power of two that brings the largest magnitude into <c>[1, 2)</c>, the series times it outside
+    /// The power of two that brings the largest magnitude into <c>[1, 2)</c>, or <c>[2, 4)</c> past 2^1023, the series times it outside
     /// <c>[2⁻¹²⁸, 2¹²⁸)</c> or null inside, and the largest magnitude of what the caller then reads.
     /// </summary>
     /// <remarks>
@@ -59,22 +53,34 @@ internal static class SeriesChecks
         return (scaled, factor, largest * factor);
     }
 
-    /// <summary>The power of two that brings <paramref name="largest"/> into <c>[1, 2)</c>, read off its exponent field.</summary>
-    /// <remarks>A subnormal stops short of unit scale at 2^1023, the largest power a double holds.</remarks>
-    private static double UnitFactor(double largest)
+    /// <summary>Per variable of a row-major series, the <c>k</c> that brings its largest magnitude into <c>[1, 2)</c>, or <c>[2, 4)</c> past 2^1023.</summary>
+    /// <remarks>
+    /// For the VAR, whose rank check sets a column of ones beside every variable's lags, which no range of scales spares
+    /// (#1791). Up to 1074 for a variable whose values are all subnormal, which the caller lifts past 2^1023 itself.
+    /// The series is finite, every caller having refused it otherwise.
+    /// </remarks>
+    internal static int[] UnitExponentsOf(ReadOnlySpan<double> series, int variableCount)
     {
-        int field = (int)((BitConverter.DoubleToInt64Bits(largest) >> 52) & 0x7FF);
-        if (field == 0)
+        double[] largest = LargestMagnitude.PerVariable(series, variableCount);
+        var exponents = new int[variableCount];
+        for (int variable = 0; variable < variableCount; variable++)
         {
-            return largest > 0.0 ? LargestPowerOfTwo : 1.0;
+            exponents[variable] = UnitExponent(largest[variable]);
         }
 
-        // largest lies in [2^e, 2^(e+1)) for e = field − 1023, so the factor is 2^−e; 2^−1023 alone is subnormal.
-        int exponent = ExponentBias - (field - ExponentBias);
-        return exponent >= 1
-            ? BitConverter.Int64BitsToDouble((long)exponent << 52)
-            : BitConverter.Int64BitsToDouble(1L << 51);
+        return exponents;
     }
+
+    /// <summary>The power of two that brings <paramref name="largest"/> into <c>[1, 2)</c>, from 2^-1022 to 2^1023.</summary>
+    /// <remarks>A subnormal stops short of unit scale at 2^1023, and a magnitude past 2^1023 lands in <c>[2, 4)</c>.</remarks>
+    private static double UnitFactor(double largest) => BinaryScale.PowerOf(Math.Min(1023, UnitExponent(largest)));
+
+    /// <summary>
+    /// The <c>k</c> for which <c>2^k</c> brings <paramref name="largest"/> into <c>[1, 2)</c>: at least -1022, so a magnitude
+    /// past 2^1023 lands in <c>[2, 4)</c>, keeping its values from 1 to 2 out of the subnormals, and 0 for zero.
+    /// </summary>
+    private static int UnitExponent(double largest) =>
+        largest > 0.0 ? Math.Max(-1022, -BinaryScale.ExponentOf(largest)) : 0;
 
     internal static void RefuseConstant(ReadOnlySpan<double> series)
     {

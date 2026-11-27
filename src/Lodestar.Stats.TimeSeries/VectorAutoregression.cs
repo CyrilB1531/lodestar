@@ -1,3 +1,4 @@
+using System.Globalization;
 using Lodestar.Stats.Regression;
 using Lodestar.Stats.TimeSeries.Internal;
 
@@ -15,13 +16,16 @@ namespace Lodestar.Stats.TimeSeries;
 /// </remarks>
 public static class VectorAutoregression
 {
+    /// <summary>2⁻¹⁰²², the smallest normal double, below which a determinant has lost digits.</summary>
+    private const double SmallestNormal = 2.2250738585072014e-308;
+
     /// <summary>Fits a VAR of the given lag order and reports what a summary table holds.</summary>
     /// <param name="series">The observations, row-major in time: <paramref name="variableCount"/> values each, oldest first.</param>
     /// <param name="variableCount">How many variables each observation carries; at least two.</param>
     /// <param name="lagOrder">How many lags enter each equation; at least one.</param>
-    /// <param name="options">Whether to fit a constant, or null for the reference's default of one.</param>
+    /// <param name="options">The deterministic terms, a constant or none, or null for the reference's default of a constant.</param>
     /// <returns>The coefficients per equation with their errors, t statistics and p-values, the residual covariances, and the criteria.</returns>
-    /// <exception cref="ArgumentOutOfRangeException"><paramref name="variableCount"/> is below two, or <paramref name="lagOrder"/> is below one.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="variableCount"/> is below two, <paramref name="lagOrder"/> is below one, or <paramref name="options"/> asks for a trend other than a constant or none.</exception>
     /// <exception cref="ArgumentException"><paramref name="series"/> is not a whole number of observations, holds a non-finite value, leaves no residual degree of freedom after the lags are taken, gives a lagged design with a column collinear with the columns before it, or gives one, usable rows by parameters, of more cells than one array holds.</exception>
     /// <remarks>
     /// The p-values read the normal, as the reference's do, and no intervals are reported because the reference
@@ -37,9 +41,16 @@ public static class VectorAutoregression
         Guard.NotLessThan(lagOrder, 1);
         VarOptions settings = options ?? new VarOptions();
         int observations = Observations(series, variableCount);
+        bool withIntercept = settings.Trend switch
+        {
+            TrendTerms.Constant => true,
+            TrendTerms.None => false,
+            _ => throw new ArgumentOutOfRangeException(
+                nameof(options), settings.Trend, "A vector autoregression is fitted with a constant or with none."),
+        };
         int usable = observations - lagOrder;
         // In long: variableCount × lagOrder wrapped negative and passed this check (#1614).
-        long counted = (settings.WithIntercept ? 1 : 0) + ((long)variableCount * lagOrder);
+        long counted = (withIntercept ? 1 : 0) + ((long)variableCount * lagOrder);
         if (usable - counted < 1)
         {
             throw new ArgumentException(
@@ -52,7 +63,11 @@ public static class VectorAutoregression
 
         // The stacked design, usable rows by parameters, refused past one array rather than wrapped (#1614).
         _ = TableLength.Of(usable, parameters, nameof(series));
-        double[] design = LagDesign.Stack(series, variableCount, lagOrder, settings.WithIntercept, out double[][] responses);
+        // Each variable read at unit scale: the rank check sets the constant's ones beside the lags, so a series at 2^52
+        // was called collinear (#1791); a power of two per column moves no estimate's bit, short of the subnormals.
+        int[] exponents = SeriesChecks.UnitExponentsOf(series, variableCount);
+        double[] design = LagDesign.Stack(
+            SubnormalLifted(series, exponents), variableCount, lagOrder, withIntercept, Factors(exponents), out double[][] responses);
         var coefficients = new double[variableCount][];
         var errors = new double[variableCount][];
         var residuals = new double[variableCount][];
@@ -69,12 +84,43 @@ public static class VectorAutoregression
             residuals[equation] = Residuals(design, responses[equation], coefficients[equation], parameters);
         }
 
-        return Tabulate(new VarFit(coefficients, errors, residuals, usable, parameters), variableCount, lagOrder, settings);
+        return Tabulate(
+            new VarFit(coefficients, errors, residuals, usable, parameters, exponents), lagOrder, withIntercept);
     }
 
-    /// <summary>What the table is read from: the per-equation estimates, errors and residual rows, and the two counts they share.</summary>
+    /// <summary>
+    /// What the table is read from: the per-equation estimates, errors and residual rows at unit scale, the two counts
+    /// they share, and the exponent of the power of two each variable was read times.
+    /// </summary>
     private sealed record VarFit(
-        double[][] Estimates, double[][] Errors, double[][] Rows, int Usable, int Parameters);
+        double[][] Estimates, double[][] Errors, double[][] Rows, int Usable, int Parameters, int[] Exponents);
+
+    /// <summary>Each variable's power of two, from 2^-1022 to 2^1023, the rest of a subnormal variable's lift taken by <see cref="SubnormalLifted"/>.</summary>
+    private static double[] Factors(int[] exponents) => [.. exponents.Select(exponent => BinaryScale.PowerOf(Math.Min(exponent, 1023)))];
+
+    /// <summary>
+    /// The series, or a copy whose variables with a largest magnitude below 2^-1023 are lifted by the part of their power
+    /// past 2^1023, exactly, so that <see cref="Factors"/> brings them to unit scale as well.
+    /// </summary>
+    private static ReadOnlySpan<double> SubnormalLifted(ReadOnlySpan<double> series, int[] exponents)
+    {
+        if (exponents.All(exponent => exponent <= 1023))
+        {
+            return series;
+        }
+
+        double[] lifted = series.ToArray();
+        for (int at = 0; at < lifted.Length; at++)
+        {
+            int rest = exponents[at % exponents.Length] - 1023;
+            if (rest > 0)
+            {
+                lifted[at] = BinaryScale.Of(lifted[at], rest);
+            }
+        }
+
+        return lifted;
+    }
 
     private static int Observations(ReadOnlySpan<double> series, int variableCount)
     {
@@ -89,7 +135,8 @@ public static class VectorAutoregression
         {
             if (double.IsNaN(series[i]) || double.IsInfinity(series[i]))
             {
-                throw new ArgumentException($"series[{i}] is {series[i]}, and a fit reads every observation.", nameof(series));
+                throw new ArgumentException(
+                    $"series[{i}] is {series[i].ToString(CultureInfo.InvariantCulture)}, and a fit reads every observation.", nameof(series));
             }
         }
 
@@ -114,9 +161,11 @@ public static class VectorAutoregression
         return residuals;
     }
 
-    private static VarSummary Tabulate(VarFit fit, int variableCount, int lagOrder, VarOptions settings)
+    private static VarSummary Tabulate(VarFit fit, int lagOrder, bool withIntercept)
     {
         int usable = fit.Usable;
+        int[] exponents = fit.Exponents;
+        int variableCount = exponents.Length;
         var z = new double[variableCount][];
         var p = new double[variableCount][];
         for (int equation = 0; equation < variableCount; equation++)
@@ -127,29 +176,34 @@ public static class VectorAutoregression
             {
                 double statistic = fit.Estimates[equation][column] / fit.Errors[equation][column];
                 z[equation][column] = statistic;
-                // The reference reads these against the normal, not Student's t, and the square of a standard
-                // normal is chi-squared on one degree of freedom.
-                p[equation][column] = Distributions.ChiSquaredSf(statistic * statistic, 1.0);
+                // The reference reads these against the normal, not Student's t; through z², the χ²₁ tail lost up to
+                // 504 ulps at |z| near 38, the square's rounding exponentiated (#1218).
+                p[equation][column] = 2.0 * Distributions.NormalSf(Math.Abs(statistic));
             }
         }
 
         double[] crossProducts = CrossProducts(fit.Rows, usable);
         var covariance = new double[crossProducts.Length];
         var maximumLikelihood = new double[crossProducts.Length];
+        var unitMaximumLikelihood = new double[crossProducts.Length];
         for (int i = 0; i < crossProducts.Length; i++)
         {
-            covariance[i] = crossProducts[i] / (usable - fit.Parameters);
-            maximumLikelihood[i] = crossProducts[i] / usable;
+            // Back at the series' scale by one power of two, exact while normal, so (i, j) and (j, i) stay one double.
+            int shift = -(exponents[i / variableCount] + exponents[i % variableCount]);
+            covariance[i] = BinaryScale.Of(crossProducts[i] / (usable - fit.Parameters), shift);
+            unitMaximumLikelihood[i] = crossProducts[i] / usable;
+            maximumLikelihood[i] = BinaryScale.Of(unitMaximumLikelihood[i], shift);
         }
 
-        double logDeterminant = Math.Log(Determinant(maximumLikelihood, variableCount));
+        (double logDeterminant, double finalPredictionError) = Determinants(
+            unitMaximumLikelihood, exponents, (usable + fit.Parameters) / (double)(usable - fit.Parameters));
         // The reference counts free_params = df_model * neqs, so a fit without a constant drops K of them:
         // (K·p + 1)·K with one, K²p without.
         double free = (double)fit.Parameters * variableCount;
         return new VarSummary
         {
-            Coefficients = fit.Estimates,
-            StandardErrors = fit.Errors,
+            Coefficients = AsGiven(fit.Estimates, exponents, withIntercept),
+            StandardErrors = AsGiven(fit.Errors, exponents, withIntercept),
             TStatistics = z,
             PValues = p,
             ResidualCovariance = covariance,
@@ -159,15 +213,88 @@ public static class VectorAutoregression
             Akaike = logDeterminant + (2.0 * free / usable),
             Bayesian = logDeterminant + (free * Math.Log(usable) / usable),
             HannanQuinn = logDeterminant + (2.0 * free * Math.Log(Math.Log(usable)) / usable),
-            FinalPredictionError = Determinant(maximumLikelihood, variableCount)
-                * Math.Pow((usable + fit.Parameters) / (double)(usable - fit.Parameters), variableCount),
+            FinalPredictionError = finalPredictionError,
             LagOrder = lagOrder,
             VariableCount = variableCount,
             ObservationsUsed = usable,
             ModelDegreesOfFreedom = fit.Parameters,
             ResidualDegreesOfFreedom = usable - fit.Parameters,
-            HasIntercept = settings.WithIntercept,
+            HasIntercept = withIntercept,
         };
+    }
+
+    /// <summary>
+    /// Each estimate or error back at the series' scale, exactly while it is normal: equation <c>i</c>'s constant times
+    /// <c>2^-kᵢ</c>, its lag of variable <c>j</c> times <c>2^(kⱼ − kᵢ)</c>.
+    /// </summary>
+    private static double[][] AsGiven(double[][] unit, int[] exponents, bool withIntercept)
+    {
+        int variableCount = exponents.Length;
+        int first = withIntercept ? 1 : 0;
+        for (int equation = 0; equation < variableCount; equation++)
+        {
+            double[] row = unit[equation];
+            int own = exponents[equation];
+            if (withIntercept)
+            {
+                row[0] = BinaryScale.Of(row[0], -own);
+            }
+
+            for (int column = first; column < row.Length; column++)
+            {
+                row[column] = BinaryScale.Of(row[column], exponents[(column - first) % variableCount] - own);
+            }
+        }
+
+        return unit;
+    }
+
+    /// <summary>
+    /// The logarithm of the maximum-likelihood covariance's determinant at the series' scale, and that determinant times
+    /// <paramref name="predictionRatio"/> to the <c>K</c>, the final prediction error.
+    /// </summary>
+    /// <remarks>
+    /// The unit determinant is <c>m·2^e</c>; at the series' scale it is <c>m·2^s</c>, <c>s = e − 2·Σkᵢ</c>. While that
+    /// is normal its logarithm is read off it, and otherwise <c>ln m + s·ln 2</c>; the error is <c>m</c> times the
+    /// factor's mantissa, scaled by both exponents at once, so it leaves the doubles only where it does itself.
+    /// </remarks>
+    private static (double Logarithm, double FinalPredictionError) Determinants(
+        double[] unit, int[] exponents, double predictionRatio)
+    {
+        (double mantissa, long exponent) = Determinant(unit, exponents);
+        // Summed in long and clamped: past ±2^20 every scaling of a finite mantissa is already zero or infinity.
+        long shift = exponent - (2L * exponents.Sum(value => (long)value));
+        int clamped = (int)Math.Max(-(1L << 20), Math.Min(1L << 20, shift));
+        double determinant = BinaryScale.Of(mantissa, clamped);
+        bool normal = determinant >= SmallestNormal && !double.IsInfinity(determinant);
+        double logarithm = normal ? Math.Log(determinant) : Math.Log(mantissa) + (shift * Math.Log(2.0));
+        (double factor, long factorExponent) = Split(predictionRatio, exponents.Length);
+        long errorShift = Math.Max(-(1L << 20), Math.Min(1L << 20, shift + factorExponent));
+        return (logarithm, BinaryScale.Of(mantissa * factor, (int)errorShift));
+    }
+
+    /// <summary><c>((T + m)/(T − m))^K</c> as <c>f·2^e</c>, <c>f</c> in <c>[1, 2)</c>, so a factor past the doubles stays one.</summary>
+    /// <remarks>Math.Pow's own bits wherever it is finite, moved apart exactly; past it, a product renormalized each step.</remarks>
+    private static (double Mantissa, long Exponent) Split(double ratio, int power)
+    {
+        double whole = Math.Pow(ratio, power);
+        if (!double.IsInfinity(whole))
+        {
+            int exponent = BinaryScale.ExponentOf(whole);
+            return (BinaryScale.Of(whole, -exponent), exponent);
+        }
+
+        double mantissa = 1.0;
+        long total = 0;
+        for (int step = 0; step < power; step++)
+        {
+            mantissa *= ratio;
+            int part = BinaryScale.ExponentOf(mantissa);
+            mantissa = BinaryScale.Of(mantissa, -part);
+            total += part;
+        }
+
+        return (mantissa, total);
     }
 
     /// <summary><c>residualᵀresidual</c>, row-major and symmetric.</summary>
@@ -192,39 +319,52 @@ public static class VectorAutoregression
         return products;
     }
 
-    /// <summary>The determinant of a small symmetric matrix, by Gaussian elimination with partial pivoting.</summary>
+    /// <summary>The determinant of a small symmetric matrix, by Gaussian elimination with partial pivoting, as <c>m·2^e</c>.</summary>
     /// <remarks>
     /// The residual covariance is positive definite for any design the fit accepted, so a Cholesky would serve; the
     /// elimination is here because it also reports a singular matrix as a zero determinant rather than a failure, and
-    /// the criteria above then read as the infinities they are.
+    /// the criteria above then read as the infinities they are. The product is carried with its exponent apart, since
+    /// at unit scale forty variables' pivots underflowed it where the series' own was normal (#1791).
     /// </remarks>
-    private static double Determinant(double[] matrix, int order)
+    private static (double Mantissa, long Exponent) Determinant(double[] matrix, int[] exponents)
     {
+        int order = exponents.Length;
         double[] working = [.. matrix];
+        int[] rowExponents = [.. exponents];
         double determinant = 1.0;
+        long exponent = 0;
         for (int pivot = 0; pivot < order; pivot++)
         {
-            determinant *= Pivot(working, order, pivot) ? 1.0 : -1.0;
+            determinant *= Pivot(working, rowExponents, pivot) ? 1.0 : -1.0;
             double head = working[(pivot * order) + pivot];
             determinant *= head;
+            // S1244: an exactly zero pivot is a singular covariance, whose determinant is zero.
+#pragma warning disable S1244
             if (head == 0.0)
+#pragma warning restore S1244
             {
-                return 0.0;
+                return (0.0, 0);
             }
 
+            // Moving the product's exponent out is exact, so every rounding is the plain product's own: the series' scale's.
+            int part = BinaryScale.ExponentOf(determinant);
+            determinant = BinaryScale.Of(determinant, -part);
+            exponent += part;
             Eliminate(working, order, pivot, head);
         }
 
-        return determinant;
+        return (determinant, exponent);
     }
 
     /// <summary>Moves the largest remaining entry of the pivot's column onto the diagonal; false when a swap was needed.</summary>
-    private static bool Pivot(double[] working, int order, int pivot)
+    private static bool Pivot(double[] working, int[] rowExponents, int pivot)
     {
+        int order = rowExponents.Length;
         int largest = pivot;
         for (int row = pivot + 1; row < order; row++)
         {
-            if (Math.Abs(working[(row * order) + pivot]) > Math.Abs(working[(largest * order) + pivot]))
+            // Compared as the series' scale holds them, row r times 2^-kᵣ, so the elimination pivots as it did there.
+            if (LargerAtScale(working[(row * order) + pivot], rowExponents[row], working[(largest * order) + pivot], rowExponents[largest]))
             {
                 largest = row;
             }
@@ -241,7 +381,28 @@ public static class VectorAutoregression
                 (working[(largest * order) + column], working[(pivot * order) + column]);
         }
 
+        (rowExponents[pivot], rowExponents[largest]) = (rowExponents[largest], rowExponents[pivot]);
         return false;
+    }
+
+    /// <summary>Whether <c>|a|·2^-ka</c> exceeds <c>|b|·2^-kb</c>, by exponent and then mantissa, so neither side leaves the doubles.</summary>
+    private static bool LargerAtScale(double a, int aExponent, double b, int bExponent)
+    {
+        double left = Math.Abs(a);
+        double right = Math.Abs(b);
+        // S1244: a zero entry exceeds nothing, and every other entry exceeds a zero one.
+#pragma warning disable S1244
+        if (left == 0.0 || right == 0.0)
+#pragma warning restore S1244
+        {
+            return left > right;
+        }
+
+        long leftExponent = (long)BinaryScale.ExponentOf(left) - aExponent;
+        long rightExponent = (long)BinaryScale.ExponentOf(right) - bExponent;
+        return leftExponent != rightExponent
+            ? leftExponent > rightExponent
+            : BinaryScale.Of(left, -BinaryScale.ExponentOf(left)) > BinaryScale.Of(right, -BinaryScale.ExponentOf(right));
     }
 
     /// <summary>Clears the pivot's column below the diagonal.</summary>

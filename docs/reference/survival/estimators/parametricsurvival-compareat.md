@@ -13,7 +13,9 @@ public static TestResult CompareAt(double time, ParametricSummary fitA, Parametr
 two fits from [`ParametricSurvival`](parametricsurvival.md), of the same model or not.
 
 **Returns** — a [`TestResult`](../../stats/tests/testresult.md): the chi-squared statistic on one
-degree of freedom and its upper-tail p-value.
+degree of freedom, the square of the gap over its error, and its p-value read off that ratio's two-sided normal
+tail, the statistic's upper tail without the rounding of the square — or, where the variance is not positive, the
+statistic `gap²/variance` and its chi-squared tail, as lifelines reads them.
 
 **Exceptions** — `ArgumentNullException` when a fit is `null`. `ArgumentOutOfRangeException` when
 `time` is not positive and finite.

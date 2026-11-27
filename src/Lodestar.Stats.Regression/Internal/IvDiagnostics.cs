@@ -238,10 +238,11 @@ internal static class IvDiagnostics
         return new WaldTest(statistic, Distributions.ChiSquaredSf(statistic, df), df, null);
     }
 
+    // The normal tail itself, not the χ²₁ tail of t², whose rounding cost up to 504 ulps at |t| near 38 (#1218).
     private static double TwoSided(double t, bool debiased, int residualDf) =>
         debiased
             ? Math.Min(1.0, 2.0 * Distributions.StudentSf(Math.Abs(t), residualDf))
-            : Distributions.ChiSquaredSf(t * t, 1.0);
+            : 2.0 * Distributions.NormalSf(Math.Abs(t));
 
     /// <summary><c>bᵀC⁻¹b</c> over the selected coefficients; NaN when their covariance is singular, where the reference inverts noise.</summary>
     private static double Quadratic(double[] coefficients, double[] covariance, int k, int[] selected, int largestRank)

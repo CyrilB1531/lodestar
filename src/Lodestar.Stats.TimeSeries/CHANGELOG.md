@@ -7,10 +7,18 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 
 ### Changed
 
+- `VectorAutoregression.Fit` reads its deterministic terms from `VarOptions.Trend`, which replaces `VarOptions.WithIntercept` in the next `Lodestar.Abstractions`. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
 - `Lodestar.Stats.TimeSeries` needs the next `Lodestar.Stats`, for the upper normal quantile its band multiplier reads. ([#1729](https://github.com/CyrilB1531/lodestar/issues/1729))
+- `Lodestar.Stats.TimeSeries` needs the next `Lodestar.Stats` for the normal tails its p-values read, too. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
 
 ### Fixed
 
+- `SerialCorrelation.PartialAutocorrelation` reads `NaN` at each lag whose Yule-Walker system is singular as computed, past a prediction error of exactly zero, shown so by its predictor or by a zero pivot, and solves the first regular one after, where it read an infinity or `NaN` at every lag from there, and refuses naming `lagCount` a lag above 512 that needs a direct solve. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
+- `VectorAutoregression.Fit` reads each variable at unit scale, so a series at `2^52` or `2^-600`, or one variable at `2^50` beside another at one, is fitted as at scale one, where it was refused as collinear. ([#1791](https://github.com/CyrilB1531/lodestar/issues/1791))
+- `Stationarity.Kpss`, `Stationarity.AugmentedDickeyFuller` and the serial correlations read a series reaching `2^1023` at a factor of `2^-1022`, so its values from 1 to 2 stay normal. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
+- `VectorAutoregression.Fit` writes the non-finite value it refuses in the invariant culture, as the stationarity tests do. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
+- `Stationarity.Kpss` caps an automatic lag window past `int` at `n - 1` before the cast, where .NET Framework read `int.MinValue`, and refuses a NaN or infinite one with `ArgumentOutOfRangeException` naming `series`, where NaN read 0 and infinity a window that depended on the runtime. ([#1792](https://github.com/CyrilB1531/lodestar/issues/1792))
+- `Stationarity.AugmentedDickeyFuller` and `VectorAutoregression.Fit` read their p-values through `Lodestar.Stats`' normal tails rather than a chi-squared tail. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
 - `Stationarity.AugmentedDickeyFuller` reads a finite series at any scale, where one far from unit scale was called rank-deficient and one whose neighbours' difference overflowed was refused naming `response`. ([#1225](https://github.com/CyrilB1531/lodestar/issues/1225))
 - `Stationarity.Kpss`, `SerialCorrelation.Autocorrelation`, `PartialAutocorrelation` and `LjungBox` read a series far from unit scale at unit scale, so at 2^600 or 2^-1000 they answer their scale-1 values, where they read NaN. ([#1779](https://github.com/CyrilB1531/lodestar/issues/1779))
 - `Stationarity.AugmentedDickeyFuller` scales each value as it builds its design and copies the series only far from unit scale, bit-identical, where the copy cost 8% at 200 points. ([#1779](https://github.com/CyrilB1531/lodestar/issues/1779))

@@ -19,7 +19,7 @@ public sealed class VarSummary
     /// <summary>The standard errors, shaped as <see cref="Coefficients"/>.</summary>
     public IReadOnlyList<IReadOnlyList<double>> StandardErrors { get; init; } = [];
 
-    /// <summary>Each coefficient over its standard error.</summary>
+    /// <summary>Each coefficient over its standard error, read at unit scale, so finite where both round to 0 or ∞ at the series'.</summary>
     public IReadOnlyList<IReadOnlyList<double>> TStatistics { get; init; } = [];
 
     /// <summary>The two-sided p-values of <see cref="TStatistics"/>, read against the normal as the reference reads them.</summary>
@@ -31,7 +31,7 @@ public sealed class VarSummary
     /// <summary>The residual covariance <c>S / T</c>, which the criteria below read: the reference's <c>sigma_u_mle</c>.</summary>
     public IReadOnlyList<double> ResidualCovarianceMaximumLikelihood { get; init; } = [];
 
-    /// <summary>The Gaussian log-likelihood at the estimates.</summary>
+    /// <summary>The Gaussian log-likelihood at the estimates, finite where the covariance's determinant leaves the doubles.</summary>
     public double LogLikelihood { get; init; }
 
     /// <summary>Akaike's criterion, <c>log|Σ̂| + 2m/T</c>.</summary>

@@ -56,7 +56,7 @@ public static class SerialCorrelation
         };
     }
 
-    /// <summary>The partial autocorrelation function, with its confidence band.</summary>
+    /// <summary>The partial autocorrelation function and its band, <c>NaN</c> at each lag whose system is singular as computed (#1218).</summary>
     /// <param name="series">The observations, in time order.</param>
     /// <param name="lagCount">
     /// How many lags past zero to report, at most half the series length. The reference defaults
@@ -69,8 +69,8 @@ public static class SerialCorrelation
     /// and Bartlett's formula does not apply to a partial autocorrelation.
     /// </param>
     /// <exception cref="ArgumentException">
-    /// <paramref name="series"/> holds fewer than two points, is constant, or carries a non-finite
-    /// value; or <paramref name="lagCount"/> is above half the series length.
+    /// <paramref name="series"/> holds fewer than two points, is constant, or carries a non-finite value; or
+    /// <paramref name="lagCount"/> is above half the series length or asks a direct solve past lag 512 beyond a zero error.
     /// </exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="lagCount"/> is below one.</exception>
     public static AutocorrelationResult PartialAutocorrelation(

@@ -194,7 +194,7 @@ public sealed class QuantileTransformer
 
     private double Backward(double value, double[] quantiles)
     {
-        double rank = _output == QuantileOutput.Normal ? NormalCdf(value) : value;
+        double rank = _output == QuantileOutput.Normal ? Distributions.NormalCdf(value) : value;
 
         // The same endpoint test the forward map uses, and for the same reason: on the normal
         // output a value clipped to the bound reads back as a rank a threshold away from zero
@@ -214,21 +214,6 @@ public sealed class QuantileTransformer
         }
 
         return Interpolate(rank, _references, quantiles);
-    }
-
-    /// <summary>The standard normal's distribution function, through the chi-squared tail it is.</summary>
-    /// <remarks>
-    /// A chi-squared variable with one degree of freedom is a standard normal squared, so
-    /// <c>P(X² &gt; x²)</c> is twice the normal tail beyond <c>|x|</c>. That identity reaches the
-    /// function through <see cref="Distributions.ChiSquaredSf"/>, which <c>Lodestar.Stats</c>
-    /// publishes, rather than through its own <c>Normal.Sf</c>, which it does not — and rather
-    /// than writing a second error function here, the duplication #763 decided against.
-    /// </remarks>
-    private static double NormalCdf(double value)
-    {
-        double half = 0.5 * Distributions.ChiSquaredSf(value * value, 1.0);
-
-        return value >= 0.0 ? 1.0 - half : half;
     }
 
     /// <summary>Linear interpolation of <paramref name="ys"/> at <paramref name="x"/> over ascending <paramref name="xs"/>, clamped.</summary>

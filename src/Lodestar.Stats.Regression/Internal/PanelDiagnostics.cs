@@ -185,10 +185,11 @@ internal static class PanelDiagnostics
         return total > 0.0 ? 1.0 - (PanelCore.Dot(residuals, residuals) / total) : 0.0;
     }
 
+    // The normal tail itself, not the χ²₁ tail of t², whose rounding cost up to 504 ulps at |t| near 38 (#1218).
     private static double TwoSided(double t, bool debiased, int residualDf) =>
         debiased
             ? Math.Min(1.0, 2.0 * Distributions.StudentSf(Math.Abs(t), residualDf))
-            : Distributions.ChiSquaredSf(t * t, 1.0);
+            : 2.0 * Distributions.NormalSf(Math.Abs(t));
 
     /// <summary>The homoskedastic F of every coefficient but the constant, from the regression's own sums of squares.</summary>
     private static WaldTest? ClassicalF(PanelFit fit, bool hasConstant, bool vanishes, bool noVariance)
