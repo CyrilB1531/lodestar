@@ -193,22 +193,23 @@ public static class MannWhitney
         double deviation = u - mean;
 
         double correction = continuity == Continuity.Applied ? 0.5 : 0.0;
-        double z = alternative switch
+        double numerator = alternative switch
         {
-            Alternative.Less => (deviation + correction) / Math.Sqrt(variance),
-            Alternative.Greater => (deviation - correction) / Math.Sqrt(variance),
+            Alternative.Less => deviation + correction,
+            Alternative.Greater => deviation - correction,
             // scipy's sign(deviation) correction: none at a deviation of zero, so a zero variance reads 0/0, NaN (#1704's Review A).
-            Alternative.TwoSided => (Math.Abs(deviation) > 0.0 ? Math.Abs(deviation) - correction : 0.0) / Math.Sqrt(variance),
+            Alternative.TwoSided => Math.Abs(deviation) > 0.0 ? Math.Abs(deviation) - correction : 0.0,
             _ => throw new ArgumentOutOfRangeException(nameof(alternative), alternative, null),
         };
 
+        // The tail at numerator/√variance, the quotient held past a double, which the tail amplifies about z²-fold (#1854).
         return alternative switch
         {
-            // Sf(-z), not 1 - Sf(z): the far tail is exactly where 1 - (a
-            // value near 1) cancels the bits a corpus case at 1e-14 needs.
-            Alternative.Less => Normal.Sf(-z),
-            Alternative.Greater => Normal.Sf(z),
-            Alternative.TwoSided => Math.Min(1.0, 2.0 * Normal.Sf(z)),
+            // The upper tail at −numerator, not one minus the tail at numerator: the far tail is exactly where
+            // 1 − (a value near 1) cancels the bits a corpus case at 1e-14 needs.
+            Alternative.Less => SquaredRatioTail.NormalUpperTailOverRoot(-numerator, variance),
+            Alternative.Greater => SquaredRatioTail.NormalUpperTailOverRoot(numerator, variance),
+            Alternative.TwoSided => Math.Min(1.0, 2.0 * SquaredRatioTail.NormalUpperTailOverRoot(numerator, variance)),
             _ => throw new ArgumentOutOfRangeException(nameof(alternative), alternative, null),
         };
     }

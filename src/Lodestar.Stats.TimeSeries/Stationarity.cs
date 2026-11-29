@@ -180,7 +180,7 @@ public static class Stationarity
         double gamma = 1.1447 * Math.Pow(ratio * ratio, 1.0 / 3.0);
         double window = gamma * Math.Pow(n, 1.0 / 3.0);
 
-        // s0 exactly zero leaves the window ±∞ or NaN, which the reference's int() refuses too (#1792).
+        // s0 exactly zero leaves the window +∞ or NaN, which the reference's int() refuses too (#1792).
         if (double.IsNaN(window) || double.IsInfinity(window))
         {
             throw new ArgumentOutOfRangeException(

@@ -16,9 +16,6 @@ namespace Lodestar.Stats.TimeSeries;
 /// </remarks>
 public static class VectorAutoregression
 {
-    /// <summary>2⁻¹⁰²², the smallest normal double, below which a determinant has lost digits.</summary>
-    private const double SmallestNormal = 2.2250738585072014e-308;
-
     /// <summary>Fits a VAR of the given lag order and reports what a summary table holds.</summary>
     /// <param name="series">The observations, row-major in time: <paramref name="variableCount"/> values each, oldest first.</param>
     /// <param name="variableCount">How many variables each observation carries; at least two.</param>
@@ -176,9 +173,9 @@ public static class VectorAutoregression
             {
                 double statistic = fit.Estimates[equation][column] / fit.Errors[equation][column];
                 z[equation][column] = statistic;
-                // The reference reads these against the normal, not Student's t; through z², the χ²₁ tail lost up to
-                // 504 ulps at |z| near 38, the square's rounding exponentiated (#1218).
-                p[equation][column] = 2.0 * Distributions.NormalSf(Math.Abs(statistic));
+                // The reference reads these against the normal, not Student's t; the ratio is held past a double, since
+                // the tail exponentiates its rounding about z²-fold (#1218, #1854).
+                p[equation][column] = SquaredRatioTail.TwoSidedOverError(fit.Estimates[equation][column], fit.Errors[equation][column]);
             }
         }
 
@@ -266,16 +263,31 @@ public static class VectorAutoregression
         long shift = exponent - (2L * exponents.Sum(value => (long)value));
         int clamped = (int)Math.Max(-(1L << 20), Math.Min(1L << 20, shift));
         double determinant = BinaryScale.Of(mantissa, clamped);
-        bool normal = determinant >= SmallestNormal && !double.IsInfinity(determinant);
+        bool normal = determinant >= DoubleLimits.SmallestNormal && !double.IsInfinity(determinant);
         double logarithm = normal ? Math.Log(determinant) : Math.Log(mantissa) + (shift * Math.Log(2.0));
         (double factor, long factorExponent) = Split(predictionRatio, exponents.Length);
         long errorShift = Math.Max(-(1L << 20), Math.Min(1L << 20, shift + factorExponent));
-        return (logarithm, BinaryScale.Of(mantissa * factor, (int)errorShift));
+        return (logarithm, FinalPredictionError(mantissa, factor, (int)errorShift));
+    }
+
+    /// <summary><c>mantissa·factor·2^shift</c>, rounded once from the product's double-double, a subnormal error too.</summary>
+    internal static double FinalPredictionError(double mantissa, double factor, int shift)
+    {
+        double product = mantissa * factor;
+        if (double.IsNaN(product) || double.IsInfinity(product))
+        {
+            return BinaryScale.Of(product, shift);
+        }
+
+        return BinaryScale.OfSum(product, ExactProduct.ProductError(product, mantissa, factor), shift);
     }
 
     /// <summary><c>((T + m)/(T − m))^K</c> as <c>f·2^e</c>, <c>f</c> in <c>[1, 2)</c>, so a factor past the doubles stays one.</summary>
-    /// <remarks>Math.Pow's own bits wherever it is finite, moved apart exactly; past it, a product renormalized each step.</remarks>
-    private static (double Mantissa, long Exponent) Split(double ratio, int power)
+    /// <remarks>
+    /// Math.Pow's own bits wherever it is finite, moved apart exactly; past it, squarings in double-double, renormalized
+    /// each step, since K rounded products erred by up to K/2 ulps (#1854).
+    /// </remarks>
+    internal static (double Mantissa, long Exponent) Split(double ratio, int power)
     {
         double whole = Math.Pow(ratio, power);
         if (!double.IsInfinity(whole))
@@ -284,17 +296,44 @@ public static class VectorAutoregression
             return (BinaryScale.Of(whole, -exponent), exponent);
         }
 
-        double mantissa = 1.0;
-        long total = 0;
-        for (int step = 0; step < power; step++)
+        if (double.IsInfinity(ratio))
         {
-            mantissa *= ratio;
-            int part = BinaryScale.ExponentOf(mantissa);
-            mantissa = BinaryScale.Of(mantissa, -part);
-            total += part;
+            // Fit hands no such ratio on; the factor stays the infinity the chained products read, −∞ to an even power +∞.
+            return (ratio < 0.0 && (power & 1) == 0 ? double.PositiveInfinity : ratio, 0);
         }
 
-        return (mantissa, total);
+        int baseExponent = BinaryScale.ExponentOf(ratio);
+        var power2 = (High: BinaryScale.Of(ratio, -baseExponent), Low: 0.0, Exponent: (long)baseExponent);
+        var result = (High: 1.0, Low: 0.0, Exponent: 0L);
+        for (int remaining = power; remaining > 0; remaining >>= 1)
+        {
+            if ((remaining & 1) != 0)
+            {
+                result = Multiply(result, power2);
+            }
+
+            if (remaining > 1)
+            {
+                power2 = Multiply(power2, power2);
+            }
+        }
+
+        double mantissa = result.High + result.Low;
+        int part = BinaryScale.ExponentOf(mantissa);
+        return (BinaryScale.Of(mantissa, -part), result.Exponent + part);
+    }
+
+    /// <summary>The product of two double-doubles <c>(h + l)·2^e</c>, its high part brought back into <c>[1, 2)</c>.</summary>
+    private static (double High, double Low, long Exponent) Multiply(
+        (double High, double Low, long Exponent) left, (double High, double Low, long Exponent) right)
+    {
+        double product = left.High * right.High;
+        double error = ExactProduct.ProductError(product, left.High, right.High)
+            + (left.High * right.Low) + (left.Low * right.High);
+        double high = product + error;
+        double low = error - (high - product);
+        int part = BinaryScale.ExponentOf(high);
+        return (BinaryScale.Of(high, -part), BinaryScale.Of(low, -part), left.Exponent + right.Exponent + part);
     }
 
     /// <summary><c>residualᵀresidual</c>, row-major and symmetric.</summary>

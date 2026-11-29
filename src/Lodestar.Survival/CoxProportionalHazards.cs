@@ -88,7 +88,7 @@ public static class CoxProportionalHazards
     /// <param name="eventObserved">Each subject's event flag, as fitted.</param>
     /// <param name="fit">The model fitted on these subjects.</param>
     /// <param name="transform">The time scale the residuals are correlated with; the rank of the event by default, as lifelines'.</param>
-    /// <returns>One chi-squared test on one degree of freedom per covariate, in the design's column order.</returns>
+    /// <returns>One chi-squared test on one degree of freedom per covariate, in the design's column order, its p-value the equal normal tail of the statistic's root, or its chi-squared tail where the residuals' cross product is zero, infinite or NaN, or the deaths, the standard error or the times' spread is zero, negative, infinite or NaN.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="fit"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The spans disagree with each other or with the fit's covariate count, a value is not finite, or no event is observed, or the design is more cells than one array holds.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="transform"/> names no time scale.</exception>
@@ -108,7 +108,7 @@ public static class CoxProportionalHazards
     /// <param name="strata">The strata the model was fitted with, or empty.</param>
     /// <param name="fit">The model fitted on these subjects.</param>
     /// <param name="transform">The time scale the residuals are correlated with.</param>
-    /// <returns>One chi-squared test on one degree of freedom per covariate, in the design's column order.</returns>
+    /// <returns>One chi-squared test on one degree of freedom per covariate, in the design's column order, its p-value the equal normal tail of the statistic's root, or its chi-squared tail where the residuals' cross product is zero, infinite or NaN, or the deaths, the standard error or the times' spread is zero, negative, infinite or NaN.</returns>
     /// <exception cref="ArgumentNullException"><paramref name="fit"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">As the unweighted overload, or a weight or stratum span is neither empty nor one value per subject, or the strata are not the fit's, or the fit is a time-varying one.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="transform"/> names no time scale.</exception>
@@ -142,8 +142,7 @@ public static class CoxProportionalHazards
         CheckFitMatches(fit, strata);
         CoxData data = CoxData.Build(design, durations, eventObserved, weights, strata, [], featureCount);
         data.UseDesignAsGiven(design);
-        return [.. Schoenfeld.Statistics(data, fit, fit.ModelCovariance, transform)
-            .Select(statistic => new TestResult(statistic, Distributions.ChiSquaredSf(statistic, 1.0)))];
+        return Schoenfeld.Statistics(data, fit, fit.ModelCovariance, transform);
     }
 
     /// <summary>Refuses a time-varying fit, and strata that are not the ones the fit was stratified by.</summary>

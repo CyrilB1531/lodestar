@@ -1,4 +1,4 @@
-namespace Lodestar.Stats.TimeSeries.Internal;
+namespace Lodestar.Internal;
 
 /// <summary><c>value·2^exponent</c>, rounded once, which two multiplications by powers of two are not.</summary>
 /// <remarks>
@@ -38,6 +38,45 @@ internal static class BinaryScale
         int exact = Math.Max(target, -1022);
         return Steps(value, exact - own) * PowerOf(target - exact);
 #endif
+    }
+
+    /// <summary>
+    /// <c>(high + low)·2^exponent</c>, <paramref name="low"/> at most half an ulp of <paramref name="high"/>, rounded once.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="Of"/> of <paramref name="high"/> alone rounds twice into the subnormals, <paramref name="high"/> being a
+    /// rounding already: where it lands on a subnormal tie, <paramref name="low"/>'s sign is what breaks it (#1854).
+    /// Any exponent and any finite <paramref name="high"/> are taken: past ±2,200 every finite value scales to ±0 or ±∞,
+    /// and the tie is read at a quarter of <paramref name="high"/>'s scale where it exceeds one, so nothing overflows.
+    /// </remarks>
+    internal static double OfSum(double high, double low, int exponent)
+    {
+        double rounded = Of(high, exponent);
+        // S1244: an exact zero low part leaves high's rounding the only one.
+#pragma warning disable S1244
+        if (low == 0.0 || double.IsNaN(rounded) || double.IsInfinity(rounded) || Math.Abs(rounded) > DoubleLimits.SmallestNormal
+            || exponent < -2200 || exponent > 2200)
+#pragma warning restore S1244
+        {
+            return rounded;
+        }
+
+        // Exact: what the subnormal rounding dropped, against half a subnormal ulp, at high's scale or a quarter of it,
+        // since a rounding up near the largest double scales back past it (OfSum(1.75·2^1023, −ε, −2098)).
+        int quarter = Math.Abs(high) > 1.0 ? 2 : 0;
+        double rest = Of(high, -quarter) - Of(rounded, -exponent - quarter);
+        double half = Of(double.Epsilon, -exponent - quarter) * 0.5;
+        // S1244: a tie is the exact half, and any other value is not one, however near.
+#pragma warning disable S1244
+        bool tie = half > 0.0 && half <= double.MaxValue && Math.Abs(rest) == half;
+#pragma warning restore S1244
+        if (!tie || (rest > 0.0) != (low > 0.0))
+        {
+            return rounded;
+        }
+
+        double step = rest > 0.0 ? double.Epsilon : -double.Epsilon;
+        return rounded + step;
     }
 
     /// <summary>The <c>k</c> with <c>2^k ≤ |value| &lt; 2^(k+1)</c> for a finite value, and 0 for zero, which has none.</summary>

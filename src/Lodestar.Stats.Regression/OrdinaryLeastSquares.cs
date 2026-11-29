@@ -279,6 +279,13 @@ public static class OrdinaryLeastSquares
             : RobustCovariance.Wald(sandwich, coefficients, settings.WithIntercept);
 
         int denominatorDegreesOfFreedom = clusterDegreesOfFreedom ?? residualDegreesOfFreedom;
+        // A robust F of one restriction is one slope's square: F(1, df)'s tail is Student's at the slope over its error,
+        // held past a double (#1854). The homoskedastic F reads sums of squares, no square of a quotient.
+        int offset = settings.WithIntercept ? 1 : 0;
+        double? single = covariance is not null && numeratorDegreesOfFreedom == 1 && parameterCount - offset == 1
+            ? CoefficientTail.OneRestriction(
+                coefficients[offset], covariance[(offset * parameterCount) + offset], fStatistic, student: true, denominatorDegreesOfFreedom)
+            : null;
 
         return new OlsSummary
         {
@@ -298,7 +305,7 @@ public static class OrdinaryLeastSquares
             // Rank zero, an exact fit's zero covariance, leaves no numerator degree of freedom to read a tail on.
             FPValue = numeratorDegreesOfFreedom < 1
                 ? double.NaN
-                : Distributions.FisherSf(fStatistic, numeratorDegreesOfFreedom, denominatorDegreesOfFreedom),
+                : single ?? Distributions.FisherSf(fStatistic, numeratorDegreesOfFreedom, denominatorDegreesOfFreedom),
             FNumeratorDegreesOfFreedom = numeratorDegreesOfFreedom,
             ResidualDegreesOfFreedom = residualDegreesOfFreedom,
             ResidualStandardError = residualStandardError,
@@ -337,10 +344,10 @@ public static class OrdinaryLeastSquares
         }
 
         double t = coefficient / error;
-        // The normal tail itself: through t², the χ²₁ tail lost up to 504 ulps at |t| near 38 (#1218).
+        // The tail of the ratio held past a double, which the tail amplifies about t²-fold (#1218, #1854).
         return (t, robust
-            ? 2.0 * Distributions.NormalSf(Math.Abs(t))
-            : 2.0 * Distributions.StudentSf(Math.Abs(t), residualDegreesOfFreedom));
+            ? CoefficientTail.Normal(coefficient, error)
+            : CoefficientTail.Student(coefficient, error, residualDegreesOfFreedom));
     }
 
     /// <summary>The robust covariance a fit asked for: its filling, the shared bread, and the type's small-sample factor.</summary>

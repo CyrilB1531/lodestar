@@ -13,7 +13,10 @@ flag. `groups` holds one label per subject, any integers, at least two distinct.
 the weighting, its exponents and the truncation; `null` runs the log-rank test.
 
 **Returns** — one [`PairwiseLogRankResult`](pairwiselogrankresult.md) per pair of labels, the labels
-ascending and each pair lower label first: lifelines' row order.
+ascending and each pair lower label first: lifelines' row order. Each pair's p-value is the normal tail
+[`Distributions.NormalSf`](../../stats/tails/distributions-normalsf.md) of its statistic's root, the
+chi-squared tail on one degree of freedom it equals, held past a double
+([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)), where the observed-less-expected difference is non-zero and finite and its variance positive and finite; otherwise [`Distributions.ChiSquaredSf`](../../stats/tails/distributions-chisquaredsf.md) of the statistic.
 
 **Exceptions** — `ArgumentException` when the spans differ in length, the sample is empty, a
 duration is negative or `NaN`, fewer than two groups appear, or a pair's distinct durations times

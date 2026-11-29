@@ -151,8 +151,8 @@ public static class MultinomialLogit
                 coefficients[j][k] = estimate;
                 errors[j][k] = error;
                 z[j][k] = estimate / error;
-                // The normal tail itself, as GeneralizedLinearModel reads it, not the χ²₁ tail of z² (#1218).
-                p[j][k] = 2.0 * Distributions.NormalSf(Math.Abs(z[j][k]));
+                // The normal tail of the ratio held past a double, as GeneralizedLinearModel reads it (#1218, #1854).
+                p[j][k] = SquaredRatioTail.TwoSidedOverError(estimate, error);
                 lower[j][k] = estimate - (multiplier * error);
                 upper[j][k] = estimate + (multiplier * error);
             }

@@ -36,7 +36,7 @@ internal static class LogRankFamily
         return Statistic(sums.ObservedTotals, sums.ExpectedTotals, sums.Products, sums.CrossTotal, groupCount);
     }
 
-    /// <summary>The quadratic form over every group but the last, and its chi-squared tail on <c>k − 1</c>.</summary>
+    /// <summary>The quadratic form over every group but the last, and its chi-squared tail on <c>k − 1</c>, normal for two groups.</summary>
     private static LogRankResult Statistic(
         double[] observedTotals, double[] expectedTotals, double[] products, double[] crossTotal, int k)
     {
@@ -52,6 +52,13 @@ internal static class LogRankFamily
             }
 
             covariance[(g * size) + g] += crossTotal[g];
+        }
+
+        if (size == 1 && SquaredRatioTail.CanHold(difference[0], covariance[0]))
+        {
+            // Two groups: d²/v is the square of one z, whose normal tail is read off the ratio held past a double (#1854).
+            (double square, double pValue) = SquaredRatioTail.TwoSided(difference[0], covariance[0], double.NaN);
+            return new LogRankResult(square, pValue, size);
         }
 
         double statistic = SymmetricPseudoInverse.QuadraticForm(covariance, difference, size);

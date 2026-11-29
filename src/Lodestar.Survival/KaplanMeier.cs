@@ -156,7 +156,7 @@ public static class KaplanMeier
     /// <param name="time">The time both curves are read at; non-negative.</param>
     /// <param name="curveA">The first curve, from <see cref="Estimate"/>.</param>
     /// <param name="curveB">The second curve, from <see cref="Estimate"/>.</param>
-    /// <returns>The chi-squared statistic on one degree of freedom, and its p-value off the gap's two-sided normal tail, or its chi-squared tail where the variance is not positive.</returns>
+    /// <returns>The chi-squared statistic on one degree of freedom, and its p-value off the gap's two-sided normal tail, its ratio held past a double, or its chi-squared tail where the variance is not positive or is infinite, or the gap is zero or not finite.</returns>
     /// <exception cref="ArgumentNullException">A curve is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">A curve holds no step, or not one estimate per step, or is not a right-censored
     /// curve from <see cref="Estimate"/>.</exception>
@@ -187,16 +187,10 @@ public static class KaplanMeier
         double logB = Math.Log(survivalB);
         double gap = Math.Log(-logA) - Math.Log(-logB);
         double variance = (varianceA / (logA * logA)) + (varianceB / (logB * logB));
-        if (!(variance > 0.0))
-        {
-            // A variance that rounds to zero or below has no z; the statistic and its tail are read as lifelines reads them.
-            double statistic = gap * gap / variance;
-            return new TestResult(statistic, Distributions.ChiSquaredSf(statistic, 1.0));
-        }
-
-        // Statistic and p-value from one z: through z², the χ²₁ tail lost digits far out (#1218).
-        double z = Math.Abs(gap) / Math.Sqrt(variance);
-        return new TestResult(z * z, 2.0 * Distributions.NormalSf(z));
+        // The tail of the ratio held past a double; a variance not positive or infinite, or a gap zero or not finite,
+        // reads lifelines' gap²/variance and its χ²₁ tail (#1218, #1854).
+        (double statistic, double pValue) = SquaredRatioTail.TwoSided(gap, variance, gap * gap / variance);
+        return new TestResult(statistic, pValue);
     }
 
     /// <summary>The running product past a step with an event, as <see cref="Estimate"/> forms it and

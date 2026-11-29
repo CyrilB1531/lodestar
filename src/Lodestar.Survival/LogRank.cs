@@ -8,7 +8,9 @@ namespace Lodestar.Survival;
 /// Reference behavior: <c>lifelines.statistics</c> 0.30.3 — <c>logrank_test</c>, <c>multivariate_logrank_test</c> and
 /// <c>pairwise_logrank_test</c>, the Mantel-Haenszel form with the hypergeometric variance under ties. The p-value
 /// is a chi-squared upper tail taken from <see cref="Distributions.ChiSquaredSf"/> rather than re-derived here —
-/// decision 0003 published that member for exactly this call. Thread-safe.
+/// decision 0003 published that member for exactly this call — and for two groups the equal normal tail
+/// <see cref="Distributions.NormalSf"/> of the statistic's root, held past a double, wherever the difference is non-zero and
+/// finite and its variance positive and finite (#1854). Thread-safe.
 /// </remarks>
 public static class LogRank
 {

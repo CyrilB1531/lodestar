@@ -24,6 +24,7 @@
        TableLength one by one below. -->
   <ItemGroup Condition="'$(LodestarIncludesSharedHelpers)' != 'false'">
     <Compile Include="$(MSBuildThisFileDirectory)Shared/GlobalUsings.cs" Link="Internal/GlobalUsings.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/DoubleLimits.cs" Link="Internal/DoubleLimits.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shared/Guard.cs" Link="Internal/Guard.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shared/Guard.Disposal.cs" Link="Internal/Guard.Disposal.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Shared/MapEquality.cs" Link="Internal/MapEquality.cs" />
@@ -160,10 +161,28 @@
   </ItemGroup>
 
   <!-- A product's exact rounding, a fused multiply-add on net10.0 and Dekker's split product on
-       netstandard2.0: Lodestar.Stats' incomplete beta takes its shape exponent with it, and its normal
-       tail the exact exponent past z = 6 (#1690). -->
+       netstandard2.0. Included by Lodestar.Stats, for its incomplete beta's shape exponent and its normal tail's
+       exact exponent past z = 6 (#1690) and for SquaredRatioTail; by Lodestar.Stats.Regression and
+       Lodestar.Survival, for SquaredRatioTail; and by Lodestar.Stats.TimeSeries, for SquaredRatioTail and the
+       VAR's double-double power and final prediction error (#1854). -->
   <ItemGroup Condition="'$(LodestarIncludesExactProduct)' == 'true'">
     <Compile Include="$(MSBuildThisFileDirectory)Shared/ExactProduct.cs" Link="Internal/ExactProduct.cs" />
+  </ItemGroup>
+
+  <!-- A value times a power of two, rounded once, and its binary exponent. Included by Lodestar.Stats.TimeSeries,
+       which reads each variable at unit scale with it (#1791), and by every package that includes SquaredRatioTail,
+       which brings a quotient's operands into [1, 2) with it: Lodestar.Stats, Lodestar.Stats.Regression,
+       Lodestar.Stats.TimeSeries and Lodestar.Survival (#1854). -->
+  <ItemGroup Condition="'$(LodestarIncludesBinaryScale)' == 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/BinaryScale.cs" Link="Internal/BinaryScale.cs" />
+  </ItemGroup>
+
+  <!-- The normal and Student tails of a quotient held past a double, a²/Πb's root, a/b or a/√b (#1854); it needs
+       ExactProduct and BinaryScale. Included by Lodestar.Stats (the t-tests, the rank tests and Shapiro-Wilk),
+       Lodestar.Stats.Regression (every coefficient test, normal or Student), Lodestar.Stats.TimeSeries (the VAR
+       summary) and Lodestar.Survival (its tests and summaries). -->
+  <ItemGroup Condition="'$(LodestarIncludesSquaredRatioTail)' == 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)Shared/SquaredRatioTail.cs" Link="Internal/SquaredRatioTail.cs" />
   </ItemGroup>
 
   <!-- Persistence plumbing, compiled only into the libraries that ship artifacts

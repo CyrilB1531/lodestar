@@ -67,6 +67,10 @@ algorithm does.
 Omission runs before this test's own requirements, which are unchanged by it — a sample left too
 short, or left with a range below `1e-19`, is refused exactly as it would be if passed directly.
 
+The p-value is the normal tail at Royston's `(y − μ)/σ`, that quotient held past a double, since the
+tail amplifies its rounding about `z²`-fold
+([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`KolmogorovSmirnov.TwoSample`](kolmogorovsmirnov-twosample.md), the

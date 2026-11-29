@@ -30,8 +30,9 @@ length; the two groups need not be the same size as each other. `weightsA` and `
 positive, finite weight per subject of their group, or are empty for ones. `options` is the
 [`LogRankOptions`](logrankoptions.md): the weighting, its exponents and the truncation.
 
-**Returns** — a `LogRankResult` carrying the statistic, its upper-tail chi-squared p-value, and the
-degrees of freedom, which are one for a two-sample comparison.
+**Returns** — a `LogRankResult` carrying the statistic, its upper-tail chi-squared p-value, read as
+the equal normal tail of the statistic's root where the observed-less-expected difference is non-zero and finite and its variance positive and finite; otherwise [`Distributions.ChiSquaredSf`](../../stats/tails/distributions-chisquaredsf.md) of the statistic, and the degrees of freedom, which are one for a
+two-sample comparison.
 
 **Exceptions** — `ArgumentException` when a group's spans differ in length, a group is empty, a
 duration is negative or `NaN`, a weight span is neither empty nor one positive, finite value per
@@ -74,4 +75,6 @@ the pooled curve Fleming-Harrington weighs by, which counts subjects unweighted,
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`LogRank`](logrank.md),
-[`Distributions.ChiSquaredSf`](../../stats/tails/distributions-chisquaredsf.md).
+[`Distributions.ChiSquaredSf`](../../stats/tails/distributions-chisquaredsf.md),
+[`Distributions.NormalSf`](../../stats/tails/distributions-normalsf.md), whose tail of the statistic's root the
+p-value reads ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).

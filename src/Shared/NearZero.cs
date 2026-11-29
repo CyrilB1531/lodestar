@@ -14,7 +14,7 @@ internal static class NearZero
     internal const double MachineEpsilon = 2.220446049250313e-16;
 
     /// <summary><c>np.finfo(float).smallest_normal</c>, <c>2⁻¹⁰²²</c>.</summary>
-    internal const double SmallestNormal = 2.2250738585072014e-308;
+    internal const double SmallestNormal = DoubleLimits.SmallestNormal;
 
     /// <summary><c>log(1 + x)</c>, within an ulp for a small <paramref name="x"/>, where the plain form loses it all.</summary>
     /// <remarks>Inlined, and branch-free past the zero test: Metrics' residual loop ran 1.14 times its own copy's time with a branch, 1.05 without (#1682).</remarks>

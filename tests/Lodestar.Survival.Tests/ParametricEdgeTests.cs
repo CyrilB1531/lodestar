@@ -710,4 +710,47 @@ public sealed class ParametricEdgeTests
 
         Assert.Equal(whole.LogLikelihood, tiny.LogLikelihood / scale, 1e-7);
     }
+
+    /// <summary>
+    /// Two exponential fits of 120 evenly spread deaths, means 1 and 20, compared at 1: mpmath at 80 digits on the gap
+    /// and variance pinned below reads 3.7443701263772086e-227, which the plain <c>2·NormalSf(|gap|/√variance)</c> of
+    /// main misses by 809 ulps, 3.7443701263768294e-227 (#1854).
+    /// </summary>
+    [Fact]
+    public void Two_fits_compared_at_a_time_read_their_far_tail_to_eight_ulps()
+    {
+        const int n = 120;
+        bool[] events = [.. Enumerable.Repeat(true, n)];
+        ParametricSummary a = ParametricSurvival.Fit(
+            [.. Enumerable.Range(0, n).Select(i => 2.0 * (i + 0.5) / n)], events, ParametricModel.Exponential);
+        ParametricSummary b = ParametricSurvival.Fit(
+            [.. Enumerable.Range(0, n).Select(i => 40.0 * (i + 0.5) / n)], events, ParametricModel.Exponential);
+        (double survivalA, double varianceA) = a.SurvivalWithVariance(1.0);
+        (double survivalB, double varianceB) = b.SurvivalWithVariance(1.0);
+        double logA = Math.Log(survivalA);
+        double logB = Math.Log(survivalB);
+
+        Lodestar.Stats.TestResult result = ParametricSurvival.CompareAt(1.0, a, b);
+
+        // The parts CompareAt forms, pinned so a change to their arithmetic asks for the reference to be recomputed.
+        Assert.Equal(2.9957322735539913, Math.Log(-logA) - Math.Log(-logB));
+        Assert.Equal(0.008668105843938106, (varianceA / (logA * logA)) + (varianceB / (logB * logB)));
+        Assert.Equal(1035.3371332087586, result.Statistic, Math.BitIncrement(1035.3371332087586) - 1035.3371332087586);
+        Assert.Equal(3.7443701263772086e-227, result.PValue, 8.0 * (Math.BitIncrement(3.7443701263772086e-227) - 3.7443701263772086e-227));
+    }
+
+    /// <summary>
+    /// An exponential fit of 1,100 evenly spread deaths of mean one: mpmath at 80 digits on the rate and error pinned
+    /// below reads 3.302818832505514e-241, which main's <c>2·NormalSf(|gap/se|)</c> misses by 215 ulps (#1854).
+    /// </summary>
+    [Fact]
+    public void A_parameter_reads_its_far_tail_to_eight_ulps()
+    {
+        const int n = 1100;
+        ParametricSummary fit = ParametricSurvival.Fit(
+            [.. Enumerable.Range(0, n).Select(i => 2.0 * (i + 0.5) / n)], [.. Enumerable.Repeat(true, n)], ParametricModel.Exponential);
+
+        Assert.Equal((1.0, 0.030151134457776348), (fit.Parameters[0], fit.StandardErrors[0]));
+        Assert.Equal(3.302818832505514e-241, fit.PValues[0], 8.0 * (Math.BitIncrement(3.302818832505514e-241) - 3.302818832505514e-241));
+    }
 }

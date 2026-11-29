@@ -21,7 +21,11 @@ The second overload takes the weights and strata a fit was made with.
 [`CoxTimeTransform`](coxtimetransform.md) the residuals are correlated with, the rank by default.
 
 **Returns** — one [`TestResult`](../../stats/tests/testresult.md) per covariate, in the design's column
-order: a chi-squared statistic on one degree of freedom and its p-value.
+order: a chi-squared statistic on one degree of freedom and its p-value, read as the equal normal tail
+[`Distributions.NormalSf`](../../stats/tails/distributions-normalsf.md) of the statistic's root, that root held past a double so the far tail keeps its digits
+([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)). Where the residuals' cross product is zero, infinite
+or `NaN`, or the deaths, the standard error or the times' spread is zero, negative, infinite or `NaN`, it is
+[`Distributions.ChiSquaredSf`](../../stats/tails/distributions-chisquaredsf.md) of the statistic.
 
 **Exceptions** — `ArgumentNullException` when `fit` is `null`. `ArgumentException` when the spans
 disagree with each other or with the fit's covariate count, a value is not finite, no event is

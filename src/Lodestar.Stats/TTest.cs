@@ -89,7 +89,7 @@ public static class TTest
         }
 
         double difference = meanA - meanB;
-        return Build(difference / standardError, difference, standardError, df, alternative);
+        return Build(difference, difference, standardError, df, alternative);
     }
 
     /// <summary>The paired t-test: a one-sample test on the differences.</summary>
@@ -199,11 +199,9 @@ public static class TTest
     {
         (double mean, double variance) = MeanAndVariance(values);
         double standardError = Math.Sqrt(variance / values.Length);
-        double statistic = (mean - populationMean) / standardError;
-
         // A confidence interval centres on the sample mean, not the statistic's
         // offset from populationMean: scipy brackets the population mean itself.
-        return Build(statistic, mean, standardError, nanKept ? double.NaN : values.Length - 1, alternative);
+        return Build(mean - populationMean, mean, standardError, nanKept ? double.NaN : values.Length - 1, alternative);
     }
 
     /// <summary>The result of a test with no value to read: a mean of nothing is undefined, NaN as decision 0010 rules.</summary>
@@ -240,9 +238,10 @@ public static class TTest
     // estimate is what a confidence interval centres on; it is not always the
     // statistic's numerator -- OneSample's is offset by a value the interval ignores.
     private static TTestResult Build(
-        double statistic, double estimate, double standardError, double df, Alternative alternative)
+        double numerator, double estimate, double standardError, double df, Alternative alternative)
     {
-        double pValue = PValue(statistic, df, alternative);
+        double statistic = numerator / standardError;
+        double pValue = PValue(numerator, standardError, df, alternative);
 
         return new TTestResult(statistic, pValue, df)
         {
@@ -252,9 +251,11 @@ public static class TTest
         };
     }
 
-    internal static double PValue(double statistic, double df, Alternative alternative)
+    /// <summary>The tail at <c>numerator/standardError</c>, the quotient held past a double, which the tail amplifies about
+    /// <c>(df + 1)·t²/(df + t²)</c>-fold (#1854).</summary>
+    private static double PValue(double numerator, double standardError, double df, Alternative alternative)
     {
-        if (double.IsNaN(statistic))
+        if (double.IsNaN(numerator / standardError))
         {
             return double.NaN;
         }
@@ -263,10 +264,14 @@ public static class TTest
         {
             // Twice the tail at |t|, not one minus the tail at -t: the latter
             // cancels to zero exactly where the former is 1e-53.
-            Alternative.TwoSided => 2.0 * Beta.StudentSf(Math.Abs(statistic), df),
-            Alternative.Greater => Beta.StudentSf(statistic, df),
-            Alternative.Less => Beta.StudentSf(-statistic, df),
+            Alternative.TwoSided => 2.0 * Tail(Math.Abs(numerator), standardError, df),
+            Alternative.Greater => Tail(numerator, standardError, df),
+            Alternative.Less => Tail(-numerator, standardError, df),
             _ => throw new ArgumentOutOfRangeException(nameof(alternative), alternative, null),
         };
     }
+
+    private static double Tail(double numerator, double standardError, double df) =>
+        SquaredRatioTail.UpperTailOfQuotient(
+            numerator, standardError, df, static (t, d) => Beta.StudentSf(t, d), static (t, d) => Densities.Student(t, d));
 }

@@ -552,21 +552,22 @@ public static class Wilcoxon
             return double.NaN;
         }
 
-        double z = alternative switch
+        double numerator = alternative switch
         {
-            Alternative.Less => (deviation + correction) / Math.Sqrt(variance),
-            Alternative.Greater => (deviation - correction) / Math.Sqrt(variance),
-            Alternative.TwoSided => (Math.Abs(deviation) - correction) / Math.Sqrt(variance),
+            Alternative.Less => deviation + correction,
+            Alternative.Greater => deviation - correction,
+            Alternative.TwoSided => Math.Abs(deviation) - correction,
             _ => throw new ArgumentOutOfRangeException(nameof(alternative), alternative, null),
         };
 
+        // The tail at numerator/√variance, the quotient held past a double, which the tail amplifies about z²-fold (#1854).
         return alternative switch
         {
-            // Sf(-z), not 1 - Sf(z): the far tail is exactly where 1 - (a
-            // value near 1) cancels the bits a corpus case at 1e-14 needs.
-            Alternative.Less => Normal.Sf(-z),
-            Alternative.Greater => Normal.Sf(z),
-            Alternative.TwoSided => Math.Min(1.0, 2.0 * Normal.Sf(z)),
+            // The upper tail at −numerator, not one minus the tail at numerator: the far tail is exactly where
+            // 1 − (a value near 1) cancels the bits a corpus case at 1e-14 needs.
+            Alternative.Less => SquaredRatioTail.NormalUpperTailOverRoot(-numerator, variance),
+            Alternative.Greater => SquaredRatioTail.NormalUpperTailOverRoot(numerator, variance),
+            Alternative.TwoSided => Math.Min(1.0, 2.0 * SquaredRatioTail.NormalUpperTailOverRoot(numerator, variance)),
             _ => throw new ArgumentOutOfRangeException(nameof(alternative), alternative, null),
         };
     }

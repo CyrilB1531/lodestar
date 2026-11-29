@@ -36,7 +36,7 @@ internal static class PanelDiagnostics
         {
             errors[j] = Math.Sqrt(fit.Covariance[(j * k) + j]);
             t[j] = exact ? double.NaN : fit.Coefficients[j] / errors[j];
-            p[j] = exact ? double.NaN : TwoSided(t[j], debiased, residualDf);
+            p[j] = exact ? double.NaN : CoefficientTail.TwoSided(fit.Coefficients[j], errors[j], debiased, residualDf);
             lower[j] = fit.Coefficients[j] - (quantile * errors[j]);
             upper[j] = fit.Coefficients[j] + (quantile * errors[j]);
         }
@@ -185,12 +185,6 @@ internal static class PanelDiagnostics
         return total > 0.0 ? 1.0 - (PanelCore.Dot(residuals, residuals) / total) : 0.0;
     }
 
-    // The normal tail itself, not the χ²₁ tail of t², whose rounding cost up to 504 ulps at |t| near 38 (#1218).
-    private static double TwoSided(double t, bool debiased, int residualDf) =>
-        debiased
-            ? Math.Min(1.0, 2.0 * Distributions.StudentSf(Math.Abs(t), residualDf))
-            : 2.0 * Distributions.NormalSf(Math.Abs(t));
-
     /// <summary>The homoskedastic F of every coefficient but the constant, from the regression's own sums of squares.</summary>
     private static WaldTest? ClassicalF(PanelFit fit, bool hasConstant, bool vanishes, bool noVariance)
     {
@@ -263,9 +257,11 @@ internal static class PanelDiagnostics
         }
 
         double statistic = CovarianceRank.QuadraticForm(b, block, m, fit.LargestRank);
+        // One restriction is one coefficient's square: its row's p-value, held past a double (#1854).
+        double? single = m == 1 ? CoefficientTail.OneRestriction(b[0], block[0], statistic, debiased, df) : null;
         return debiased
-            ? new WaldTest(statistic / m, Distributions.FisherSf(statistic / m, m, df), m, df)
-            : new WaldTest(statistic, Distributions.ChiSquaredSf(statistic, m), m, null);
+            ? new WaldTest(statistic / m, single ?? Distributions.FisherSf(statistic / m, m, df), m, df)
+            : new WaldTest(statistic, single ?? Distributions.ChiSquaredSf(statistic, m), m, null);
     }
 
     /// <summary>The Wald form's answer where its covariance is zero or its response has nothing to explain, else null.</summary>

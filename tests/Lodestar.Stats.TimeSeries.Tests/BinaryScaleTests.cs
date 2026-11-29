@@ -1,4 +1,4 @@
-using Lodestar.Stats.TimeSeries.Internal;
+using Lodestar.Internal;
 using Xunit;
 
 namespace Lodestar.Stats.TimeSeries.Tests;
@@ -44,4 +44,53 @@ public sealed class BinaryScaleTests
     public void Zero_has_exponent_zero_and_a_subnormal_its_own() =>
         Assert.Equal((0, 0, -1074, -1023), (BinaryScale.ExponentOf(0.0), BinaryScale.ExponentOf(-0.0),
             BinaryScale.ExponentOf(double.Epsilon), BinaryScale.ExponentOf(Math.ScaleB(1.0, -1023))));
+
+    /// <summary>
+    /// A sum whose high part lands on a subnormal tie at a shift of only −40, where half a subnormal ulp is itself a
+    /// subnormal double: the low part's sign breaks it, against <c>Fraction</c>'s exact rounding, in units of 2^-1074 (#1854).
+    /// </summary>
+    [Theory]
+    [InlineData(1, 1, 17179869185L)]
+    [InlineData(1, -1, 17179869184L)]
+    [InlineData(3, -1, 17179869185L)]
+    [InlineData(3, 1, 17179869186L)]
+    public void A_sum_on_a_subnormal_tie_rounds_once_at_a_short_shift(int units, int sign, long expected)
+    {
+        double high = Math.ScaleB(1.0 + (units * Math.ScaleB(1.0, -35)), -1000);
+        double low = sign * Math.ScaleB(1.0, -1060);
+
+        Assert.Equal(expected * double.Epsilon, BinaryScale.OfSum(high, low, -40));
+    }
+
+    /// <summary>Past ±2,200, where netstandard2.0's steps clamp, every finite sum scales to ±0 or ±∞, with no false tie.</summary>
+    [Theory]
+    [InlineData(1.5, 1e-17, -2300, 0.0)]
+    [InlineData(1.5, -1e-17, 2300, double.PositiveInfinity)]
+    [InlineData(-1.5, 1e-17, 2300, double.NegativeInfinity)]
+    [InlineData(4.9e-324, 4.9e-324, -2201, 0.0)]
+    [InlineData(1e300, 1e283, -2201, 0.0)]
+    public void A_sum_past_the_clamp_scales_to_zero_or_infinity(double high, double low, int exponent, double expected)
+    {
+        Assert.Equal(expected, BinaryScale.OfSum(high, low, exponent));
+    }
+
+    /// <summary>
+    /// A high part near the largest double, scaled into the smallest subnormals: scaled back, its rounding passes the
+    /// largest double, so the tie is read at a quarter of its scale; the expected values are the exact sums rounded once,
+    /// in units of 2^-1074 (#1854).
+    /// </summary>
+    [Theory]
+    [InlineData(1.75, 1023, -1, -2098, 1L)]
+    [InlineData(1.0, 1023, 1, -2098, 1L)]
+    [InlineData(1.0, 1023, -1, -2098, 0L)]
+    [InlineData(1.5, 1023, -1, -2097, 1L)]
+    [InlineData(1.5, 1023, 1, -2097, 2L)]
+    public void A_sum_near_the_largest_double_rounds_once_into_the_subnormals(
+        double mantissa, int scale, int sign, int exponent, long expected)
+    {
+        double high = Math.ScaleB(mantissa, scale);
+        double low = sign * Math.ScaleB(1.0, 900);
+
+        Assert.Equal(expected * double.Epsilon, BinaryScale.OfSum(high, low, exponent));
+    }
 }
