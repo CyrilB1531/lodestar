@@ -19,7 +19,7 @@ amends `0004`'s row to say so). Forecasting stays delegated to `Microsoft.ML.Tim
 | --- | --- |
 | [`VectorAutoregression`](var/vectorautoregression.md) | Fits the model and builds the table. |
 | [`VarSummary`](var/varsummary.md) | The coefficients per equation, their inference, and the whole-model numbers. |
-| [`VarOptions`](var/varoptions.md) | Whether each equation carries a constant. |
+| [`VarOptions`](var/varoptions.md) | The deterministic terms each equation carries. |
 
 ## See also
 

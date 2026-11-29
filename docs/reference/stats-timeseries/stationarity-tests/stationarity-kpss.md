@@ -17,7 +17,10 @@ and whether the p-value was clamped at the end of its table.
 **Exceptions** — `ArgumentException` when `series` carries a non-finite value, is constant, or lies
 on one straight line under `TrendTerms.ConstantAndTrend` — its least-squares residuals within `n·ε`
 of its largest observation *and* its largest second difference within eight ulps of it; or when
-`options` fixes a window at or above the series length.
+`options` fixes a window at or above the series length. `ArgumentOutOfRangeException` naming `series` when, under
+`KpssLagRule.Automatic`, its residuals leave Hobijn's window NaN or infinite, as the reference's `int()` of it raises:
+`1, -1, 0, 0`, whose autocovariances cancel to exactly zero, or a series whose cancel so near it that the window
+overflows.
 
 **Example** — the drifting series
 [`AugmentedDickeyFuller`](stationarity-augmenteddickeyfuller.md) reads, around a level and around a

@@ -14,10 +14,12 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 ### Changed
 
 - `Lodestar.Stats.Regression` needs the next `Lodestar.Stats`, for the upper normal and Student quantiles its interval multipliers read. ([#1729](https://github.com/CyrilB1531/lodestar/issues/1729))
+- `Lodestar.Stats.Regression` needs the next `Lodestar.Stats` for the normal tail its normal p-values read, too. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
 - `Lodestar.Stats.Regression` no longer depends on `Lodestar.Decomposition`, whose QR its robust covariance last called. ([#1223](https://github.com/CyrilB1531/lodestar/issues/1223))
 
 ### Fixed
 
+- `OrdinaryLeastSquares`, `WeightedLeastSquares` and `GeneralizedLeastSquares` under a robust covariance, `GeneralizedLinearModel`, `MultinomialLogit`, and the instrumental-variables and panel fits without `Debiased` read their two-sided normal p-values off the normal tail rather than the chi-squared tail of `z²`. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
 - `OrdinaryLeastSquares`, `WeightedLeastSquares` and `GeneralizedLeastSquares` refuse a NaN or infinite regressor or response naming its cell, and `GeneralizedLinearModel` a NaN or infinite regressor, where the fit answered a table of NaN or blamed a rank-deficient design. ([#1225](https://github.com/CyrilB1531/lodestar/issues/1225))
 - `InstrumentalVariables`, `PanelRegression` and `MultinomialLogit` refuse a NaN or infinite value naming its block and cell, where they blamed collinearity or separation. ([#1268](https://github.com/CyrilB1531/lodestar/issues/1268))
 - `OrdinaryLeastSquares`, `WeightedLeastSquares` and `GeneralizedLeastSquares` read a singular robust covariance's F through its pseudo-inverse, taken from the covariance's factors, and on its rank, and `InstrumentalVariables` and `PanelRegression` report `NaN` for a model test on a singular block, where each read an inverse of noise or refused it as collinear. ([#1223](https://github.com/CyrilB1531/lodestar/issues/1223))

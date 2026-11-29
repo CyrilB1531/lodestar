@@ -254,6 +254,45 @@ public sealed class StationarityEdgeTests
         Assert.Equal(expected.LagCount, result.LagCount);
     }
 
+    /// <summary>
+    /// Residuals 1, -1, 0, 0 hold s0 at exactly 2/4 - 1/2 = 0 and s1 at -1/2, so Hobijn's window is +∞; it is refused
+    /// naming series, as statsmodels 0.15.0's int(inf) raises OverflowError, where it cast or capped (#1792).
+    /// </summary>
+    [Fact]
+    public void Kpss_refuses_an_infinite_automatic_window()
+    {
+        ArgumentOutOfRangeException error =
+            Assert.Throws<ArgumentOutOfRangeException>(() => Stationarity.Kpss([1.0, -1.0, 0.0, 0.0]));
+
+        Assert.Equal("series", error.ParamName);
+        Assert.Contains("Infinity", error.Message, StringComparison.Ordinal);
+    }
+
+    /// <summary>A fixed window reads the same series: only the automatic rule is undefined there (#1792).</summary>
+    [Fact]
+    public void Kpss_answers_that_series_at_a_fixed_window() =>
+        Assert.True(double.IsFinite(
+            Stationarity.Kpss([1.0, -1.0, 0.0, 0.0], new KpssOptions { LagRule = KpssLagRule.Fixed, LagCount = 3 }).Statistic));
+
+    /// <summary>
+    /// Residuals 1, -1, 0, 2^-25 hold s0 at exactly 2^-52 and s1 at -1/2, so Hobijn's window is near 3e10, finite but
+    /// past int: capped at n - 1 before the cast, as statsmodels' min(int(window), n - 1), where .NET Framework's cast
+    /// read int.MinValue (#1792).
+    /// </summary>
+    [Fact]
+    public void Kpss_caps_a_window_past_int_at_n_minus_one()
+    {
+        double[] residuals = [1.0, -1.0, 0.0, Math.ScaleB(1.0, -25)];
+
+        Assert.Equal(3, Stationarity.HobijnLag(residuals, "series"));
+    }
+
+    /// <summary>Zero residuals leave s0 and s1 both zero and the window 0/0, which is refused (#1792).</summary>
+    [Fact]
+    public void A_nan_window_is_refused() =>
+        Assert.Contains("NaN", Assert.Throws<ArgumentOutOfRangeException>(
+            () => Stationarity.HobijnLag(new double[6], "series")).Message, StringComparison.Ordinal);
+
     [Fact]
     public void Kpss_refuses_a_constant_series()
     {

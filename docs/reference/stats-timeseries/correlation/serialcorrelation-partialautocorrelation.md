@@ -19,7 +19,8 @@ zero to report, at most half the series length — required rather than defaulte
 each lag from zero upward, and a flat band around them.
 
 **Exceptions** — `ArgumentException` when `series` holds fewer than two points, is constant, or
-carries a non-finite value; or when `lagCount` is above half the series length. `ArgumentOutOfRangeException` when
+carries a non-finite value; or when `lagCount` is above half the series length, or reaches, past a prediction error of
+exactly zero, a lag above 512 that needs a direct solve. `ArgumentOutOfRangeException` when
 `lagCount` is below one.
 
 **Example** — the same sawtooth series [`Autocorrelation`](serialcorrelation-autocorrelation.md)
@@ -44,6 +45,23 @@ and the only method shipped; the reference offers seven other estimators — `yw
 the adjusted autocovariance, solved by the Levinson-Durbin recursion, is what a caller gets by not
 choosing, and it is the reference's default too. Widening this to an options enum is a later
 change, not a reason to hold this one back.
+
+**A lag whose Yule-Walker system is singular reads `NaN`**, by
+[decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md): the recursion's prediction
+error reaches exactly zero there, and the predictor leaves every row of the system exactly zero, and the coefficient is `0/0` or `x/0`;
+an error that only rounds to zero is solved directly. The reference answers `pinv`'s minimum-norm
+solution instead — `0.5`, `-1/3`, `0.25` from lag 2 of an alternating `±1` series, `NaN` here. Past such a lag, each
+system shown singular by the last regular order's predictor reads `NaN` too, at a cost linear in that order, and the
+first one not shown so is solved on its own by Gaussian elimination, as the reference solves every lag, at `O(k³)`
+for lag `k` and `k²` doubles, until one is regular — up to lag 512, 2 MB a system, past which the call is refused
+naming `lagCount` rather than reading a defined lag `NaN`: it answers its number, `1.0` at lag 3 of `0, 1, 0, 1, 0, 1, 0`,
+which the adjusted autocovariance, not positive semi-definite, allows, and the recursion resumes from it. The
+refusal comes after the solves it bounds, up to 5.7e9 multiply-adds, seconds of work it discards: no lag tells in
+advance whether a regular one follows, so ask for no more lags than the analysis reads. An error
+near zero is not guarded, and the recursion carries its rounding into the later lags, where the reference's per-lag
+solve keeps it to the ill-conditioned ones: an alternating `±1` series of 41 points, whose error rounds near zero
+rather than to it, reads numbers past `1e10` where 40 points read `NaN`
+([#1218](https://github.com/CyrilB1531/lodestar/issues/1218)).
 
 **The band does not use Bartlett's formula.** Its variance is `1/n` at every lag past zero —
 Quenouille's result, that a partial autocorrelation past the true order is asymptotically

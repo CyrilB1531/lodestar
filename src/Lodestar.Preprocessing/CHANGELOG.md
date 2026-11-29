@@ -12,6 +12,7 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 
 ### Changed
 
+- `Lodestar.Preprocessing` needs the next `Lodestar.Stats`, for the normal CDF `QuantileTransformer` reads. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
 - `RobustScaler`'s unit-variance scale and `QuantileTransformer`'s normal output take `Lodestar.Stats`' normal quantile, now scipy's `ndtri`, so they reach scikit-learn's last bit where they parted by up to 5.5e-13. ([#1684](https://github.com/CyrilB1531/lodestar/issues/1684))
 - `Normalizer.Transform(CsrMatrix)` refuses a NaN or infinite stored value, as `normalize` does, where it scaled it; every refusal the previous release made keeps its words and order. ([#1230](https://github.com/CyrilB1531/lodestar/issues/1230))
 - `PolynomialFeatures` builds each term from one of the degree below, in scikit-learn's order, so a term of degree 3 or more can differ from the previous release in its last bits. ([#1230](https://github.com/CyrilB1531/lodestar/issues/1230))
@@ -26,6 +27,7 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 
 ### Fixed
 
+- `QuantileTransformer`'s normal output reads `Lodestar.Stats`' normal CDF rather than the chi-squared tail of `x²`. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
 - A refusal naming a value — an unseen category, a non-positive Box-Cox value, a non-finite sample dense or sparse, a sparse cell's duplicate sum, a percentile or feature range, a split order's out-of-range row — prints it in the invariant culture, so the message no longer changes with the machine's locale. ([#1683](https://github.com/CyrilB1531/lodestar/issues/1683))
 - Before .NET 6 — on .NET Framework, .NET Core and .NET 5, and on legacy Mono, held there unmeasured — the refusals of an array past the largest one read those runtimes' bound for elements wider than a byte, `0x7FEFFFFF`, where a count between it and `Array.MaxLength` passed them and failed to allocate. ([#1614](https://github.com/CyrilB1531/lodestar/issues/1614))
 - `KBinsDiscretizer` places its uniform edges and quantile levels with `np.linspace` and reads each percentile through numpy's own `_lerp`, so a value on an edge lands in scikit-learn's bin and a collapsed edge collapses. ([#1226](https://github.com/CyrilB1531/lodestar/issues/1226), [#1237](https://github.com/CyrilB1531/lodestar/issues/1237))

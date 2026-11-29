@@ -8,7 +8,8 @@ internal static class Autocovariance
     /// <paramref name="adjusted"/> false divides every lag by <c>n</c>, which is the reference's
     /// default and the estimator that keeps the sequence positive semi-definite; true divides lag
     /// <c>k</c> by <c>n - k</c> instead. Lag zero divides by <c>n</c> either way, because
-    /// <c>n - 0</c> is <c>n</c>.
+    /// <c>n - 0</c> is <c>n</c>. A direct sum of <c>n·lagCount</c> products, which #1218's spec prices against the
+    /// reference's FFT.
     /// </remarks>
     internal static double[] Of(ReadOnlySpan<double> given, int lagCount, bool adjusted)
     {

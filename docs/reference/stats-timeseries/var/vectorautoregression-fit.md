@@ -10,19 +10,20 @@ public static VarSummary Fit(ReadOnlySpan<double> series, int variableCount, int
 
 **Parameters** — `series` is the observations, row-major in time: `variableCount` values each, oldest first.
 `variableCount` is how many variables an observation carries, at least two. `lagOrder` is how many lags enter each
-equation, at least one. `options` chooses whether each equation carries a constant; `null` fits one, the reference's
-`trend="c"`.
+equation, at least one. `options` chooses the deterministic terms each equation carries, a constant or none; `null` fits a
+constant, the reference's `trend="c"`.
 
 **Returns** — [`VarSummary`](varsummary.md): the coefficients per equation with their standard errors, t statistics and
 p-values, the two residual covariances, the log-likelihood and the four criteria.
 
 **Exceptions** — `ArgumentOutOfRangeException` when `variableCount` is below two — one variable is
-an autoregression rather than a vector one — or when `lagOrder` is below one. `ArgumentException`
-when `series` is empty or not a whole number of observations, when it holds a value that is not
+an autoregression rather than a vector one — or when `lagOrder` is below one, and naming `options` when its
+[`Trend`](varoptions.md) is neither `TrendTerms.Constant` nor `TrendTerms.None`, checked once `series` has been read.
+`ArgumentException` when `series` is empty or not a whole number of observations, when it holds a value that is not
 finite, or when the lags leave no residual degree of freedom: `n − lagOrder` usable rows must exceed
 the `(1 or 0) + variableCount·lagOrder` parameters each equation fits. Also when the lagged design
 is collinear — a variable proportional to another, for instance — with a smallest singular value at
-or below `σmax·max(n, p)·ε`, `numpy.linalg.matrix_rank`'s tolerance and the one
+or below `σmax·max(n, p)·ε` once each variable is read at unit scale, `numpy.linalg.matrix_rank`'s tolerance and the one
 `Lodestar.Stats.Regression`'s fits refuse at. `ArgumentException` naming `series` also when the
 lagged design, usable rows by parameters, is more cells than one array holds
 ([#1614](https://github.com/CyrilB1531/lodestar/issues/1614)).
@@ -49,6 +50,15 @@ on the 14 usable observations these 15 rows leave at lag 1.
 
 **Remarks** — **the parameters run in the reference's own order**: the constant when one was fitted, then lag 1's
 coefficient for every variable, then lag 2's. Equation `j` explains variable `j`.
+
+**The design is read at unit scale.** Each variable is multiplied by the power of two that brings its largest
+magnitude into `[1, 2)`, or into `[2, 4)` past `2^1023`; an all-subnormal variable is lifted first. A power of two moves
+no value's bits, except that a value more than `2^1022` below its variable's largest reads its subnormal rounding. The
+estimates, errors and covariances are then scaled back, each by its one power of two, exactly wherever the result is a
+normal double. So a series and the same series times `2^52` or `2^-600`, or with one variable at `2^50` beside another
+at one, are fitted alike, where the column of ones beside lags of `2^52` was refused as collinear
+([#1791](https://github.com/CyrilB1531/lodestar/issues/1791)) and `statsmodels` 0.15.0 answers a constant near zero at
+`2^52` and lag coefficients of zero at `2^-60`.
 
 **The tests read the normal, not Student's t**, which is what `statsmodels` does for this model, and **no intervals are
 reported** because the reference publishes none — its `VARResults` has no `conf_int`.

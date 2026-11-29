@@ -109,7 +109,7 @@ public sealed class AftSummary
         {
             errors[j] = Math.Sqrt(covariance[(j * k) + j]);
             z[j] = theta[j] / errors[j];
-            p[j] = Distributions.ChiSquaredSf(z[j] * z[j], 1.0);
+            p[j] = 2.0 * Distributions.NormalSf(Math.Abs(z[j]));
             lower[j] = theta[j] - (critical * errors[j]);
             upper[j] = theta[j] + (critical * errors[j]);
         }

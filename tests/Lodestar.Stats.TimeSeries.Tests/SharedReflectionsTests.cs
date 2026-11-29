@@ -82,8 +82,8 @@ public sealed class SharedReflectionsTests
             }
         }
 
-        VarSummary summary = VectorAutoregression.Fit(series, variables, lags, new VarOptions { WithIntercept = withIntercept });
-        double[] design = LagDesign.Stack(series, variables, lags, withIntercept, out double[][] responses);
+        VarSummary summary = VectorAutoregression.Fit(series, variables, lags, new VarOptions { Trend = withIntercept ? TrendTerms.Constant : TrendTerms.None });
+        double[] design = LagDesign.Stack(series, variables, lags, withIntercept, [.. Enumerable.Repeat(1.0, variables)], out double[][] responses);
         int parameters = (withIntercept ? 1 : 0) + (variables * lags);
         for (int equation = 0; equation < variables; equation++)
         {

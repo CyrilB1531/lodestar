@@ -17,6 +17,7 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 - `CoxBaseline` and `CoxTimeTransform` in `Lodestar.Survival`, the Cox baselines and the proportional hazards test's time scale. ([#1171](https://github.com/CyrilB1531/lodestar/issues/1171))
 - `ParametricModel`, `AftModel` and `SurvivalCurve` in `Lodestar.Survival`, the parametric models and the Breslow-Fleming-Harrington curve. ([#1172](https://github.com/CyrilB1531/lodestar/issues/1172))
 - `PorterStemmerMode` in `Lodestar.Text.Stemming`, which `PorterStemmer.Stem` takes. ([#1193](https://github.com/CyrilB1531/lodestar/issues/1193))
+- `VarOptions.Trend`, a `TrendTerms` taking `Constant`, the default, or `None`, in place of `WithIntercept`. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
 
 ### Changed
 
@@ -28,6 +29,7 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 
 ### Removed
 
+- `VarOptions.WithIntercept` is gone, a breaking change that `Lodestar.Stats.TimeSeries` 0.1.0 meets as `MissingMethodException`, so take this release with the next `Lodestar.Stats.TimeSeries`. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
 - `GpuSearchResult`, which duplicated `SearchResult`, removed with no forward, so code built against it fails to load ([#1299](https://github.com/CyrilB1531/lodestar/issues/1299)); take this release with the next `Lodestar.Gpu`, which returns `SearchResult`. ([#1214](https://github.com/CyrilB1531/lodestar/issues/1214))
 
 ### Fixed

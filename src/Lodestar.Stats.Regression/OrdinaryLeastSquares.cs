@@ -337,10 +337,9 @@ public static class OrdinaryLeastSquares
         }
 
         double t = coefficient / error;
-        // The square of a standard normal is chi-squared on one degree of freedom, so the
-        // two-sided normal p-value is a tail this package already publishes (decision 0004).
+        // The normal tail itself: through t², the χ²₁ tail lost up to 504 ulps at |t| near 38 (#1218).
         return (t, robust
-            ? Distributions.ChiSquaredSf(t * t, 1.0)
+            ? 2.0 * Distributions.NormalSf(Math.Abs(t))
             : 2.0 * Distributions.StudentSf(Math.Abs(t), residualDegreesOfFreedom));
     }
 

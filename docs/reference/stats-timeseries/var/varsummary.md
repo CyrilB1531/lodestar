@@ -12,11 +12,14 @@ public sealed class VarSummary
 
 - **The coefficient table.** `Coefficients`, `StandardErrors`, `TStatistics` and `PValues` are indexed by equation
   first, then by parameter. Equation `j` explains variable `j`; its parameters are the constant when one was fitted,
-  then lag 1's coefficient for every variable, then lag 2's.
+  then lag 1's coefficient for every variable, then lag 2's. `TStatistics` are read at each variable's unit scale, so
+  they stay finite where a coefficient and its error both round to 0 or ∞ at the series' scale.
 - **The residuals' covariance.** `ResidualCovariance` is `S/(T − k)`, the reference's `sigma_u`, and
   `ResidualCovarianceMaximumLikelihood` is `S/T`, its `sigma_u_mle`. Both are row-major and symmetric.
 - **The whole model.** `LogLikelihood`, then `Akaike`, `Bayesian`, `HannanQuinn` and `FinalPredictionError`, each read
-  off the maximum-likelihood covariance as the reference reads them.
+  off the maximum-likelihood covariance as the reference reads them. The first four take its determinant's logarithm
+  from each variable's unit scale, so they stay finite where the determinant itself rounds to 0 or ∞, and
+  `FinalPredictionError` leaves the doubles only where it does itself.
 - **The shape of the fit.** `LagOrder`, `VariableCount`, `ObservationsUsed` (`n − LagOrder`), `ModelDegreesOfFreedom`
   (parameters per equation), `ResidualDegreesOfFreedom` and `HasIntercept`.
 

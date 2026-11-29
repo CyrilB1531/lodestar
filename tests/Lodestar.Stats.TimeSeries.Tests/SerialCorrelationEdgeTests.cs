@@ -171,6 +171,88 @@ public sealed class SerialCorrelationEdgeTests
         Assert.Equal("lagCount", refusal.ParamName);
     }
 
+    /// <summary>
+    /// Lag 1 leaves a prediction error of exactly zero on an alternating series, so every later system is singular and
+    /// reads NaN by decision 0010, where statsmodels' pinv answers 0.5, -1/3, 0.25 (#1218).
+    /// </summary>
+    [Fact]
+    public void A_partial_autocorrelation_whose_system_is_singular_is_nan()
+    {
+        double[] alternating = [.. Enumerable.Range(0, 20).Select(i => i % 2 == 0 ? 1.0 : -1.0)];
+
+        AutocorrelationResult result = SerialCorrelation.PartialAutocorrelation(alternating, lagCount: 5);
+
+        Assert.Equal([1.0, -1.0], result.Values.Take(2));
+        Assert.All(result.Values.Skip(2), value => Assert.True(double.IsNaN(value), $"{value}"));
+    }
+
+    /// <summary>The zero error met a non-zero numerator, which divided to -∞ (#1218).</summary>
+    [Fact]
+    public void A_singular_system_is_nan_rather_than_an_infinity()
+    {
+        AutocorrelationResult result = SerialCorrelation.PartialAutocorrelation([0.0, 2.0, 0.0, 1.0], lagCount: 2);
+
+        Assert.True(double.IsNaN(result.Values[2]), $"{result.Values[2]}");
+    }
+
+    /// <summary>
+    /// The adjusted autocovariance is not positive semi-definite, so a system past the zero error can be regular, and is
+    /// solved as the reference solves it: 1.0 at lag 3 here, statsmodels 0.15.0's value (#1218).
+    /// </summary>
+    [Fact]
+    public void A_regular_system_past_a_zero_error_is_solved()
+    {
+        AutocorrelationResult result =
+            SerialCorrelation.PartialAutocorrelation([0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0], lagCount: 3);
+
+        Assert.Equal(-1.0, result.Values[1]);
+        Assert.True(double.IsNaN(result.Values[2]), $"{result.Values[2]}");
+        Assert.Equal(1.0, result.Values[3], 12);
+    }
+
+    /// <summary>
+    /// Lag 2 reads NaN, its system singular as computed; lag 3 is solved directly, 1.0, and the recursion resumes from
+    /// it: lags 4 to 7 are statsmodels 0.15.0's own, which solves each afresh (#1218).
+    /// </summary>
+    [Fact]
+    public void The_recursion_resumes_after_a_solved_lag()
+    {
+        double[] series = [.. Enumerable.Range(0, 15).Select(i => i % 2 == 0 ? 0.3 : -0.1)];
+        double[] reference = [1.0, 0.4088879173042305, 0.41955933856456556, 0.09842631972777577, 0.3443687120095909];
+
+        AutocorrelationResult result = SerialCorrelation.PartialAutocorrelation(series, lagCount: 7);
+
+        Assert.True(double.IsNaN(result.Values[2]), $"{result.Values[2]}");
+        for (int lag = 3; lag <= 7; lag++)
+        {
+            Assert.Equal(reference[lag - 3], result.Values[lag], 1e-9);
+        }
+    }
+
+    /// <summary>
+    /// An alternating autocovariance broken at lag 599 leaves its predictor certifying every lag to 599 and the next a
+    /// direct solve past the bound of 512, refused naming lagCount; broken at lag 5, the solves stay inside it (#1218).
+    /// </summary>
+    [Theory]
+    [InlineData(5, false)]
+    [InlineData(599, true)]
+    public void A_direct_solve_past_its_bound_is_refused(int broken, bool refused)
+    {
+        double[] covariance = [.. Enumerable.Range(0, 700).Select(lag => lag % 2 == 0 ? 1.0 : -1.0)];
+        covariance[broken] = 0.5;
+
+        if (refused)
+        {
+            Assert.Equal("lagCount", Assert.Throws<ArgumentException>(
+                () => Lodestar.Stats.TimeSeries.Internal.LevinsonDurbin.ReflectionCoefficients(covariance, 699)).ParamName);
+        }
+        else
+        {
+            double[] reflection = Lodestar.Stats.TimeSeries.Internal.LevinsonDurbin.ReflectionCoefficients(covariance, 8);
+            Assert.True(double.IsNaN(reflection[2]), string.Join(", ", reflection));
+        }
+    }
+
     [Fact]
     public void A_partial_lag_count_at_half_the_series_is_allowed()
     {

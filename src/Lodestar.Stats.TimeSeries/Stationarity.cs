@@ -1,3 +1,4 @@
+using System.Globalization;
 using Lodestar.Stats.TimeSeries.Internal;
 
 namespace Lodestar.Stats.TimeSeries;
@@ -81,6 +82,10 @@ public static class Stationarity
     /// <see cref="TrendTerms.ConstantAndTrend"/>; or <paramref name="options"/> fixes a window at or above the
     /// series length.
     /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// <paramref name="series"/> leaves Hobijn's automatic window NaN or infinite, its autocovariances cancelling to or
+    /// near zero.
+    /// </exception>
     public static KpssResult Kpss(ReadOnlySpan<double> series, KpssOptions? options = null)
     {
         KpssOptions settings = options ?? new KpssOptions();
@@ -100,7 +105,7 @@ public static class Stationarity
         int lagCount = settings.LagRule switch
         {
             KpssLagRule.Legacy => Math.Min(SchwertLag(n), n - 1),
-            KpssLagRule.Automatic => Math.Min(HobijnLag(residuals), n - 1),
+            KpssLagRule.Automatic => HobijnLag(residuals, nameof(series)),
             // The setter admits only the three declared rules, so what is left is Fixed (#984).
             _ when settings.LagCount < n => settings.LagCount,
             _ => throw new ArgumentException(
@@ -154,8 +159,11 @@ public static class Stationarity
         return residuals;
     }
 
-    /// <summary>Hobijn, Franses and Ooms' window, as the reference writes it.</summary>
-    private static int HobijnLag(double[] residuals)
+    /// <summary>Hobijn, Franses and Ooms' window, as the reference writes it, at most <c>n - 1</c>.</summary>
+    /// <param name="residuals">The fit's residuals.</param>
+    /// <param name="seriesName">The public parameter an undefined window is blamed on.</param>
+    /// <exception cref="ArgumentOutOfRangeException">The window is NaN or infinite.</exception>
+    internal static int HobijnLag(double[] residuals, string seriesName)
     {
         int n = residuals.Length;
         int covariances = (int)Math.Pow(n, 2.0 / 9.0);
@@ -172,9 +180,18 @@ public static class Stationarity
         double gamma = 1.1447 * Math.Pow(ratio * ratio, 1.0 / 3.0);
         double window = gamma * Math.Pow(n, 1.0 / 3.0);
 
-        // A NaN cast to int is 0 here and int.MinValue on .NET Framework, so a fit whose mean overflowed
-        // would report a window that depended on the runtime beside its NaN statistic (#874, #1080).
-        return window >= 0.0 ? (int)window : 0;
+        // s0 exactly zero leaves the window ±∞ or NaN, which the reference's int() refuses too (#1792).
+        if (double.IsNaN(window) || double.IsInfinity(window))
+        {
+            throw new ArgumentOutOfRangeException(
+                seriesName,
+                $"Hobijn's automatic window reads {window.ToString(CultureInfo.InvariantCulture)}: the series' autocovariances "
+                + "cancel s0 to zero, or so near it that the window overflows.");
+        }
+
+        // The reference caps int(window) at n - 1 after the cast; capped before it, since past int a cast reads int.MinValue
+        // on .NET Framework (#1792).
+        return window < n - 1 ? (int)window : n - 1;
     }
 
     /// <summary>The Newey-West long-run variance with a Bartlett kernel.</summary>

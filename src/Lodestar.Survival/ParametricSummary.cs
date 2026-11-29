@@ -41,7 +41,7 @@ public sealed class ParametricSummary
         {
             errors[j] = Math.Sqrt(_covariance[(j * k) + j]);
             z[j] = (parameters[j] - compare[j]) / errors[j];
-            p[j] = Distributions.ChiSquaredSf(z[j] * z[j], 1.0);
+            p[j] = 2.0 * Distributions.NormalSf(Math.Abs(z[j]));
             lower[j] = parameters[j] - (_z * errors[j]);
             upper[j] = parameters[j] + (_z * errors[j]);
         }
