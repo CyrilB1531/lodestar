@@ -16095,3 +16095,153 @@ date,commit,cpu,class,parameters,method,ratio
 2026-11-28,52d30eae62e4222014d789d30dd0de8c5e07bb4d,AMD EPYC 9V45,WeightedLeastSquaresBenchmarks,SampleSize=20000,MathNet_Wls,1.74
 2026-11-28,52d30eae62e4222014d789d30dd0de8c5e07bb4d,AMD EPYC 9V45,WeightedLeastSquaresBenchmarks,SampleSize=200000,Lodestar_Wls,1.0
 2026-11-28,52d30eae62e4222014d789d30dd0de8c5e07bb4d,AMD EPYC 9V45,WeightedLeastSquaresBenchmarks,SampleSize=200000,MathNet_Wls,2.2
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=2000, Width=32, Device=CPUAc(...) GPU) [26]",RoundTripped,1.003
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=2000, Width=32, Device=CPUAc(...) GPU) [26]",Chained,1.039
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=2000, Width=32, Device=CPUAc(...) GPU) [26]",CpuBaseline,0.001
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=2000, Width=128, Device=CPUAc(...) GPU) [26]",RoundTripped,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=2000, Width=128, Device=CPUAc(...) GPU) [26]",Chained,1.027
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=2000, Width=128, Device=CPUAc(...) GPU) [26]",CpuBaseline,0.001
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=20000, Width=32, Device=CPUAc(...) GPU) [26]",RoundTripped,1.001
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=20000, Width=32, Device=CPUAc(...) GPU) [26]",Chained,0.995
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=20000, Width=32, Device=CPUAc(...) GPU) [26]",CpuBaseline,0.001
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=20000, Width=128, Device=CPUAc(...) GPU) [26]",RoundTripped,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=20000, Width=128, Device=CPUAc(...) GPU) [26]",Chained,0.992
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,ChainedProductBenchmarks,"Rows=20000, Width=128, Device=CPUAc(...) GPU) [26]",CpuBaseline,0.001
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmBenchmarks,"SampleSize=200, Regressors=1",Lodestar_Glm,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmBenchmarks,"SampleSize=200, Regressors=1",Accord_Glm,1.48
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmBenchmarks,"SampleSize=200, Regressors=3",Lodestar_Glm,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmBenchmarks,"SampleSize=200, Regressors=3",Accord_Glm,2.57
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmBenchmarks,"SampleSize=2000, Regressors=1",Lodestar_Glm,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmBenchmarks,"SampleSize=2000, Regressors=1",Accord_Glm,1.11
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmBenchmarks,"SampleSize=2000, Regressors=3",Lodestar_Glm,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmBenchmarks,"SampleSize=2000, Regressors=3",Accord_Glm,1.82
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmOffsetBenchmarks,SampleSize=200,Poisson,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmOffsetBenchmarks,SampleSize=200,PoissonWithExposure,2.09
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmOffsetBenchmarks,SampleSize=20000,Poisson,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlmOffsetBenchmarks,SampleSize=20000,PoissonWithExposure,1.95
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlsBenchmarks,SampleSize=50,Lodestar_Gls,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlsBenchmarks,SampleSize=50,MathNet_Gls,2.04
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlsBenchmarks,SampleSize=200,Lodestar_Gls,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlsBenchmarks,SampleSize=200,MathNet_Gls,3.11
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlsBenchmarks,SampleSize=500,Lodestar_Gls,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlsBenchmarks,SampleSize=500,MathNet_Gls,3.17
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlsBenchmarks,SampleSize=1000,Lodestar_Gls,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,GlsBenchmarks,SampleSize=1000,MathNet_Gls,2.65
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,HacClusterBenchmarks,"SampleSize=100, Lags=4",Nonrobust,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,HacClusterBenchmarks,"SampleSize=100, Lags=4",Hc0,0.27
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,HacClusterBenchmarks,"SampleSize=100, Lags=4",Hac,0.55
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,HacClusterBenchmarks,"SampleSize=100, Lags=4",Cluster,0.24
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,HacClusterBenchmarks,"SampleSize=10000, Lags=4",Nonrobust,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,HacClusterBenchmarks,"SampleSize=10000, Lags=4",Hc0,1.89
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,HacClusterBenchmarks,"SampleSize=10000, Lags=4",Hac,4.15
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,HacClusterBenchmarks,"SampleSize=10000, Lags=4",Cluster,1.63
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,LeastSquaresRoutingBenchmarks,Regressors=4,Lodestar_Estimate,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,LeastSquaresRoutingBenchmarks,Regressors=4,Lodestar_Fit,1.43
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,LeastSquaresRoutingBenchmarks,Regressors=4,MathNet_Qr,4.43
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,LeastSquaresRoutingBenchmarks,Regressors=250,Lodestar_Estimate,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,LeastSquaresRoutingBenchmarks,Regressors=250,Lodestar_Fit,4.76
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,LeastSquaresRoutingBenchmarks,Regressors=250,MathNet_Qr,8.03
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,MultinomialLogitBenchmarks,SampleSize=200,Lodestar,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,MultinomialLogitBenchmarks,SampleSize=200,Accord,6.72
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,MultinomialLogitBenchmarks,SampleSize=2000,Lodestar,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,MultinomialLogitBenchmarks,SampleSize=2000,Accord,5.55
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,OlsBenchmarks,SampleSize=100,Lodestar_Ols,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,OlsBenchmarks,SampleSize=100,Accord_Ols,7.11
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,OlsBenchmarks,SampleSize=100,MathNet_Ols,0.81
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,OlsBenchmarks,SampleSize=10000,Lodestar_Ols,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,OlsBenchmarks,SampleSize=10000,Accord_Ols,10.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,OlsBenchmarks,SampleSize=10000,MathNet_Ols,3.43
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=200,LodestarAutocorrelation,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=200,CortexAutocorrelation,2.6
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=200,LodestarPartialAutocorrelation,1.18
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=200,CortexPartialAutocorrelation,2.73
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=200,LodestarLjungBox,1.14
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=200,CortexLjungBox,2.62
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=2000,LodestarAutocorrelation,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=2000,CortexAutocorrelation,2.45
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=2000,LodestarPartialAutocorrelation,1.01
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=2000,CortexPartialAutocorrelation,2.46
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=2000,LodestarLjungBox,1.02
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SerialCorrelationBenchmarks,SampleSize=2000,CortexLjungBox,2.45
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=200,LodestarAugmentedDickeyFuller,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=200,LodestarAdfAutolag,3.86
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=200,CortexAugmentedDickeyFuller,3.23
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=200,LodestarKpss,0.51
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=200,CortexKpss,0.52
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=200,LodestarDecompose,0.2
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=200,CortexDecompose,0.37
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=2000,LodestarAugmentedDickeyFuller,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=2000,LodestarAdfAutolag,7.95
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=2000,CortexAugmentedDickeyFuller,2.52
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=2000,LodestarKpss,0.82
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=2000,CortexKpss,0.84
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=2000,LodestarDecompose,0.12
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,StationarityBenchmarks,SampleSize=2000,CortexDecompose,0.27
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,WeightedLeastSquaresBenchmarks,SampleSize=200,Lodestar_Wls,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,WeightedLeastSquaresBenchmarks,SampleSize=200,MathNet_Wls,0.41
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,WeightedLeastSquaresBenchmarks,SampleSize=2000,Lodestar_Wls,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,WeightedLeastSquaresBenchmarks,SampleSize=2000,MathNet_Wls,0.88
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,WeightedLeastSquaresBenchmarks,SampleSize=20000,Lodestar_Wls,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,WeightedLeastSquaresBenchmarks,SampleSize=20000,MathNet_Wls,1.74
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,WeightedLeastSquaresBenchmarks,SampleSize=200000,Lodestar_Wls,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,WeightedLeastSquaresBenchmarks,SampleSize=200000,MathNet_Wls,1.9
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=4",KaplanMeierEstimate,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=4",NelsonAalenEstimate,0.88
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=4",LogRankTest,1.32
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=100",KaplanMeierEstimate,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=100",NelsonAalenEstimate,0.41
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=100",LogRankTest,0.83
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=4",KaplanMeierEstimate,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=4",NelsonAalenEstimate,0.97
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=4",LogRankTest,1.14
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=100",KaplanMeierEstimate,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=100",NelsonAalenEstimate,0.81
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=100",LogRankTest,1.07
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Normalize,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Polynomial,1.57
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Discretize,3.42
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Discretize_64Bins,4.95
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Discretize_Fit,18.3
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Quantile,28.41
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Quantile_Fit,19.47
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Power,3.94
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Power_Fit,33.51
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_KnnImpute,247.2
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",MlNet_NormalizeLpNorm_Read,22.6
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",MlNet_NormalizeBinning_Read,54.42
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Normalize,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Polynomial,6.03
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Discretize,9.88
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Discretize_64Bins,5.46
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Discretize_Fit,5.22
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Quantile,33.75
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Quantile_Fit,14.85
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Power,10.28
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Power_Fit,51.37
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_KnnImpute,631.89
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",MlNet_NormalizeLpNorm_Read,19.64
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",MlNet_NormalizeBinning_Read,73.86
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Normalize,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Polynomial,3.37
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Discretize,7.43
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Discretize_64Bins,9.26
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Discretize_Fit,22.78
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Quantile,22.2
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Quantile_Fit,23.55
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Power,6.21
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Power_Fit,28.91
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_KnnImpute,19.78
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",MlNet_NormalizeLpNorm_Read,23.44
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=Job-OJIJKZ, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",MlNet_NormalizeBinning_Read,58.47
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Normalize,1.0
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Polynomial,1.01
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Discretize,4.58
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Discretize_64Bins,2.78
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Discretize_Fit,8.37
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Quantile,15.05
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Quantile_Fit,8.58
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Power,4.73
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Power_Fit,19.37
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_KnnImpute,13.18
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_NormalizeLpNorm_Read,3.42
+2026-11-30,ee55277ce346b53065b27c3a55c6aca503d06dd9,AMD EPYC 7763,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_NormalizeBinning_Read,15.54
