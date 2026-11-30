@@ -190,6 +190,10 @@ public static class MannWhitney
         // information about the ordering than distinct ones do.
         double tieTerm = tieCorrection / (total * (total - 1.0));
         double variance = (double)n * m / 12.0 * (total + 1.0 - tieTerm);
+        // The same variance from the counts, held as two doubles, so the tail reads none of its divisions' rounding (#1858).
+        DoubleDouble held = DoubleDouble.Product(n, m) / new DoubleDouble(12.0, 0.0)
+            * (new DoubleDouble(total + 1.0, 0.0) - (new DoubleDouble(tieCorrection, 0.0) / DoubleDouble.Product(total, total - 1.0)));
+        double error = Math.Sqrt(variance);
         double deviation = u - mean;
 
         double correction = continuity == Continuity.Applied ? 0.5 : 0.0;
@@ -207,9 +211,9 @@ public static class MannWhitney
         {
             // The upper tail at −numerator, not one minus the tail at numerator: the far tail is exactly where
             // 1 − (a value near 1) cancels the bits a corpus case at 1e-14 needs.
-            Alternative.Less => SquaredRatioTail.NormalUpperTailOverRoot(-numerator, variance),
-            Alternative.Greater => SquaredRatioTail.NormalUpperTailOverRoot(numerator, variance),
-            Alternative.TwoSided => Math.Min(1.0, 2.0 * SquaredRatioTail.NormalUpperTailOverRoot(numerator, variance)),
+            Alternative.Less => SquaredRatioTail.NormalUpperTailOverRoot(-numerator, held.High, held.Low, error),
+            Alternative.Greater => SquaredRatioTail.NormalUpperTailOverRoot(numerator, held.High, held.Low, error),
+            Alternative.TwoSided => Math.Min(1.0, 2.0 * SquaredRatioTail.NormalUpperTailOverRoot(numerator, held.High, held.Low, error)),
             _ => throw new ArgumentOutOfRangeException(nameof(alternative), alternative, null),
         };
     }

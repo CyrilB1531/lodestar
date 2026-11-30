@@ -98,5 +98,89 @@ public sealed class SquaredRatioTailTests
         Assert.Equal(0.002699796063260189, pValue, Ulps(0.002699796063260189, 8.0));
     }
 
+    /// <summary>
+    /// A variance or error of −0, +0 or below zero, the numerator zero or not, on every path that cannot hold its
+    /// quotient: each reads the plain formula its callers read before #1858, bit for bit, never a two-sided 2 (#1858).
+    /// </summary>
+    [Theory]
+    [InlineData(0.5, "-0.0")]
+    [InlineData(0.5, "0.0")]
+    [InlineData(0.5, "-1.0")]
+    [InlineData(-0.5, "-0.0")]
+    [InlineData(0.0, "-0.0")]
+    [InlineData(0.0, "0.0")]
+    [InlineData(0.0, "-1.0")]
+    public void A_variance_that_is_not_positive_reads_the_plain_formula(double numerator, string written)
+    {
+        double variance = double.Parse(written, System.Globalization.CultureInfo.InvariantCulture);
+        double error = Math.Sqrt(variance);
+
+        Assert.Equal(2.0 * Distributions.NormalSf(Math.Abs(numerator / error)), SquaredRatioTail.TwoSidedNormalOverRoot(numerator, variance, 0.0, error));
+        Assert.Equal(Distributions.NormalSf(numerator / error), SquaredRatioTail.NormalUpperTailOverRoot(numerator, variance));
+        Assert.Equal(Distributions.NormalSf(numerator / error), SquaredRatioTail.NormalUpperTailOverRoot(numerator, variance, 1e-30, error));
+        Assert.Equal(
+            Distributions.StudentSf(numerator / error, 5.0),
+            SquaredRatioTail.UpperTailOverRoot(numerator, variance, 0.0, Math.Sqrt(variance), 5.0, static (x, d) => Distributions.StudentSf(x, d), static (x, d) => Distributions.StudentPdf(x, d)));
+        Assert.Equal(
+            Distributions.StudentSf(numerator / variance, 5.0),
+            SquaredRatioTail.UpperTailOfQuotient(numerator, variance, 5.0, static (x, d) => Distributions.StudentSf(x, d), static (x, d) => Distributions.StudentPdf(x, d)));
+        Assert.False(SquaredRatioTail.TwoSidedNormalOverRoot(numerator, variance, 0.0, error) > 1.0);
+    }
+
+    /// <summary>
+    /// A subnormal variance has lost the bits holding its root would save: every root path reads the quotient over the
+    /// standard error held past a double instead, as its callers read it before #1858.
+    /// </summary>
+    [Theory]
+    [InlineData(1e-160, 4.9e-321)]
+    [InlineData(9.013672501553654e-162, 1.6e-322)]
+    [InlineData(-3e-162, 2e-310)]
+    public void A_subnormal_variance_reads_the_quotient_over_its_error(double numerator, double variance)
+    {
+        double error = Math.Sqrt(variance);
+        double z = numerator / error;
+
+        Assert.Equal(SquaredRatioTail.TwoSided(numerator, [error, error], z * z).PValue, SquaredRatioTail.TwoSidedNormalOverRoot(numerator, variance, 0.0, error));
+        Assert.Equal(
+            SquaredRatioTail.UpperTailOfQuotient(numerator, error, 5.0, static (x, d) => Distributions.StudentSf(x, d), static (x, d) => Distributions.StudentPdf(x, d)),
+            SquaredRatioTail.UpperTailOverRoot(numerator, variance, 0.0, Math.Sqrt(variance), 5.0, static (x, d) => Distributions.StudentSf(x, d), static (x, d) => Distributions.StudentPdf(x, d)));
+    }
+
+    /// <summary>
+    /// A held variance that is positive beside a reported error that is not, zero, infinite or NaN: the error decides, as
+    /// the caller's own arithmetic did, so the p-value never contradicts the reported statistic (#1858).
+    /// </summary>
+    [Theory]
+    [InlineData("0.0")]
+    [InlineData("-0.0")]
+    [InlineData("Infinity")]
+    [InlineData("NaN")]
+    public void An_error_that_is_not_positive_and_finite_decides(string written)
+    {
+        double error = double.Parse(written, System.Globalization.CultureInfo.InvariantCulture);
+
+        Assert.Equal(Distributions.NormalSf(0.5 / error), SquaredRatioTail.NormalUpperTailOverRoot(0.5, 0.5, 0.0, error));
+        Assert.Equal(2.0 * Distributions.NormalSf(Math.Abs(0.5 / error)), SquaredRatioTail.TwoSidedNormalOverRoot(0.5, 0.5, 0.0, error));
+    }
+
+    /// <summary>
+    /// A dispersion quotient that lands subnormal, RSS/df at 1e-318 beside a squared norm of 1e14, has lost bits no
+    /// remainder restores: its low part reads NaN, and the tail the caller's standard error gives, as before #1858.
+    /// </summary>
+    [Fact]
+    public void A_subnormal_dispersion_quotient_reads_the_caller_error()
+    {
+        (double high, double low) = SquaredRatioTail.HeldProduct(1e14, 1e-318, 3.0);
+        double error = Math.Sqrt(high);
+        double numerator = 20.0 * error;
+        double z = numerator / error;
+
+        Assert.True(double.IsNaN(low));
+        Assert.Equal(SquaredRatioTail.TwoSided(numerator, [error, error], z * z).PValue, SquaredRatioTail.TwoSidedNormalOverRoot(numerator, high, low, error));
+        Assert.Equal(
+            SquaredRatioTail.UpperTailOfQuotient(numerator, error, 5.0, static (x, d) => Distributions.StudentSf(x, d), static (x, d) => Distributions.StudentPdf(x, d)),
+            SquaredRatioTail.UpperTailOverRoot(numerator, high, low, error, 5.0, static (x, d) => Distributions.StudentSf(x, d), static (x, d) => Distributions.StudentPdf(x, d)));
+    }
+
     private static double Ulps(double value, double count) => count * (Math.BitIncrement(Math.Abs(value)) - Math.Abs(value));
 }

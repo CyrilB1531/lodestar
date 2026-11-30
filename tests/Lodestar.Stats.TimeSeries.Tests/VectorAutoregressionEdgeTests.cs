@@ -160,8 +160,9 @@ public sealed class VectorAutoregressionEdgeTests
 
     /// <summary>
     /// A two-variable VAR(1) of 2,000 seeded draws, the first variable's own lag at 0.5: mpmath at 80 digits on the
-    /// coefficient and error pinned below reads 2.919745416043279e-154, which main's <c>2·NormalSf(|z|)</c> misses by
-    /// 296 ulps (#1854).
+    /// coefficient pinned below over the root of its variance, the squared norm times RSS/(n − k) the fit forms held as
+    /// 3.760192520537728e-4 plus −1.2955555112628364e-20, reads 2.9197454160430695e-154, which main's tail at the
+    /// coefficient over its rounded standard error misses by 633 ulps (#1854, #1858).
     /// </summary>
     [Fact]
     public void A_coefficient_reads_its_far_tail_to_eight_ulps()
@@ -181,6 +182,6 @@ public sealed class VectorAutoregressionEdgeTests
         VarSummary fit = VectorAutoregression.Fit(series, 2, 1);
 
         Assert.Equal((0.5130608045816061, 0.01939121584774335), (fit.Coefficients[0][1], fit.StandardErrors[0][1]));
-        Assert.Equal(2.919745416043279e-154, fit.PValues[0][1], 8.0 * (Math.BitIncrement(2.919745416043279e-154) - 2.919745416043279e-154));
+        Assert.Equal(2.9197454160430695e-154, fit.PValues[0][1], 8.0 * (Math.BitIncrement(2.9197454160430695e-154) - 2.9197454160430695e-154));
     }
 }

@@ -187,9 +187,13 @@ public static class KaplanMeier
         double logB = Math.Log(survivalB);
         double gap = Math.Log(-logA) - Math.Log(-logB);
         double variance = (varianceA / (logA * logA)) + (varianceB / (logB * logB));
-        // The tail of the ratio held past a double; a variance not positive or infinite, or a gap zero or not finite,
-        // reads lifelines' gap²/variance and its χ²₁ tail (#1218, #1854).
-        (double statistic, double pValue) = SquaredRatioTail.TwoSided(gap, variance, gap * gap / variance);
+        // The ratio held past a double, the variance's quotients and sum too (#1858); a variance not positive or infinite,
+        // or a gap zero or not finite, reads lifelines' gap²/variance and its χ²₁ tail, as before (#1218, #1854).
+        (double heldHigh, double heldLow) = SquaredRatioTail.SumOverSquares(varianceA, logA, varianceB, logB);
+        bool held = variance > 0.0 && variance <= double.MaxValue && heldHigh > 0.0 && heldHigh <= double.MaxValue;
+        (double statistic, double pValue) = held
+            ? SquaredRatioTail.TwoSided(gap, heldHigh, heldLow, gap * gap / variance)
+            : SquaredRatioTail.TwoSided(gap, variance, gap * gap / variance);
         return new TestResult(statistic, pValue);
     }
 

@@ -36,7 +36,8 @@ internal static class PanelDiagnostics
         {
             errors[j] = Math.Sqrt(fit.Covariance[(j * k) + j]);
             t[j] = exact ? double.NaN : fit.Coefficients[j] / errors[j];
-            p[j] = exact ? double.NaN : CoefficientTail.TwoSided(fit.Coefficients[j], errors[j], debiased, residualDf);
+            (double high, double low) = fit.HeldVariances is { } held ? held[j] : (fit.Covariance[(j * k) + j], 0.0);
+            p[j] = exact ? double.NaN : CoefficientTail.TwoSided(fit.Coefficients[j], high, low, errors[j], debiased, residualDf);
             lower[j] = fit.Coefficients[j] - (quantile * errors[j]);
             upper[j] = fit.Coefficients[j] + (quantile * errors[j]);
         }
@@ -257,8 +258,9 @@ internal static class PanelDiagnostics
         }
 
         double statistic = CovarianceRank.QuadraticForm(b, block, m, fit.LargestRank);
-        // One restriction is one coefficient's square: its row's p-value, held past a double (#1854).
-        double? single = m == 1 ? CoefficientTail.OneRestriction(b[0], block[0], statistic, debiased, df) : null;
+        // One restriction is one coefficient's square: its row's tail at the coefficient over the root of its variance (#1858).
+        (double High, double Low) held = fit.HeldVariances is { } variances && m == 1 ? variances[tested[0]] : (block[0], 0.0);
+        double? single = m == 1 ? CoefficientTail.OneRestriction(b[0], held.High, held.Low, Math.Sqrt(block[0]), statistic, debiased, df) : null;
         return debiased
             ? new WaldTest(statistic / m, single ?? Distributions.FisherSf(statistic / m, m, df), m, df)
             : new WaldTest(statistic, single ?? Distributions.ChiSquaredSf(statistic, m), m, null);

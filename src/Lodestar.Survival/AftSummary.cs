@@ -109,7 +109,7 @@ public sealed class AftSummary
         {
             errors[j] = Math.Sqrt(covariance[(j * k) + j]);
             z[j] = theta[j] / errors[j];
-            p[j] = SquaredRatioTail.TwoSidedOverError(theta[j], errors[j]);
+            p[j] = SquaredRatioTail.TwoSidedNormalOverRoot(theta[j], covariance[(j * k) + j], 0.0, errors[j]);
             lower[j] = theta[j] - (critical * errors[j]);
             upper[j] = theta[j] + (critical * errors[j]);
         }

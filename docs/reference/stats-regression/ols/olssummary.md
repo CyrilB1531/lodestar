@@ -20,8 +20,8 @@ nothing to explain: `RSquared` and `AdjustedRSquared` are `NaN`, its residuals e
 ([#1779](https://github.com/CyrilB1531/lodestar/issues/1779)).
 [`CovarianceType`](covariancetype.md) echoes the estimator that produced the standard errors, and
 is what tells a reader holding only this summary whether `TStatistics` and `PValues` are *t*
-against Student's or *z* against the normal, either read off each coefficient over its error held past a
-double ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+against Student's or *z* against the normal, either read off each coefficient over the root of its variance held
+past a double, the root not rounded first ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)).
 
 **Example** — the whole-model half of the table.
 
@@ -52,7 +52,8 @@ regressor than there are parameters, read the zero covariance first, whatever th
 read the ordinary formulas, as statsmodels' do ([#1784](https://github.com/CyrilB1531/lodestar/issues/1784)).
 
 **`FStatistic` and `FPValue` test every slope at once**, not the intercept; under a robust covariance one slope's
-`FPValue` is Student's tail at that slope over its error, held past a double ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)). With a fitted intercept
+`FPValue` is Student's tail at that slope over the root of its variance, held past a double ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)), where its row
+in `PValues` reads the normal tail, as statsmodels' `f_pvalue` and `pvalues` do. With a fitted intercept
 the null is that all `featureCount` slopes are zero; without one the intercept is not there to
 exclude and the test gains a degree of freedom. Without a robust covariance the F is `+∞`, with `FPValue` 0, wherever
 the residuals are exactly zero, `y = 0` included, as the IV unadjusted model and first-stage tests and the panel's model

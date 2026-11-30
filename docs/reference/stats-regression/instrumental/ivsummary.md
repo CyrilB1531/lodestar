@@ -15,8 +15,8 @@ chosen, else `null`) and `ConfidenceLevel` echo how they were computed. `HasCons
 the regressors hold a constant, which centres `RSquared`, `NaN` with `AdjustedRSquared` on a response that does not vary
 under it ([#1779](https://github.com/CyrilB1531/lodestar/issues/1779)); `AdjustedRSquared` and
 `ResidualDegreesOfFreedom` follow. `ModelTest` is the joint test that every coefficient but the
-constant is zero, a [`WaldTest`](../common/waldtest.md); of one coefficient, its p-value is that coefficient's own
-([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)). `Kappa` is the `k`-class parameter, `null` for GMM.
+constant is zero, a [`WaldTest`](../common/waldtest.md); of one coefficient, its p-value is that coefficient's row in
+`PValues`, bit for bit wherever its statistic is positive, a square past the doubles included, but on residuals exactly zero, where the test answers its own `+∞` and 0 or NaN and the row its 0 or NaN, a coefficient exactly zero reading NaN ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)). `Kappa` is the `k`-class parameter, `null` for GMM.
 `FirstStage` holds one [`IvFirstStage`](ivfirststage.md) per endogenous regressor. A test whose
 covariance block is singular, as with at most as many clusters as coefficients tested, or on an exact fit under a robust, kernel or clustered covariance, reports a `NaN`
 statistic and p-value; under an overidentified LIML, whose `κ ≠ 1` leaves its scores a nonzero total, the cluster
@@ -62,8 +62,9 @@ double exogenousP = summary.PValues[1];          // => 0.3990498032…
 **Remarks** — **p-values are the precise tail.** The reference computes `2 − 2·cdf`, which returns
 zero below `1e-16`; this returns the tail itself, and the two agree to `1e-15` absolute. Under
 `Debiased` the model test is an F and the coefficients read Student's t with
-`ResidualDegreesOfFreedom`; otherwise a χ² and the normal; either tail read off each coefficient over its error
-held past a double ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+`ResidualDegreesOfFreedom`; otherwise a χ² and the normal; either tail read off each coefficient over the root of
+its variance held past a double, the root not rounded first ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)). Each first stage's test of one instrument
+reads Student's tail under the unadjusted covariance and the normal under the others, whatever `Debiased` says.
 
 The per-coefficient lists are the fit's own arrays, taken and exposed as they are, not copied: a
 caller casting one back to its array and writing to it changes this summary, and every holder of

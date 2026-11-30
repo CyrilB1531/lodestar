@@ -13,7 +13,8 @@ public sealed class MultinomialLogitSummary
 - **Categories:** `Categories` is the distinct labels in ascending order; the first is the reference category.
 - **The coefficient table.** `Coefficients`, `StandardErrors`, `ZStatistics`, `PValues`, `ConfidenceLower` and
   `ConfidenceUpper` are indexed by equation first, then by parameter. Equation `j` is `Categories[j + 1]` against
-  `Categories[0]`, and its first parameter is the intercept when one was fitted.
+  `Categories[0]`, and its first parameter is the intercept when one was fitted. `PValues` is the two-sided normal
+  tail at each coefficient over the root of its variance, held past a double ([#1858](https://github.com/CyrilB1531/lodestar/issues/1858)).
 - **The whole model:**
   - `LogLikelihood` is the fitted log-likelihood.
   - `NullLogLikelihood` is the constant-only model's, in closed form.

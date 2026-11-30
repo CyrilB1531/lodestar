@@ -23,7 +23,7 @@ among the regressors and a panel of one period, or of one row an entity, include
 ([#1779](https://github.com/CyrilB1531/lodestar/issues/1779), [#1789](https://github.com/CyrilB1531/lodestar/issues/1789)). `ModelTest` is the homoskedastic F that every coefficient but the
 constant is zero, `RobustModelTest` the same under the chosen covariance (a `NaN` statistic and p-value when its block is singular, as with at most as many clusters, the coarser of two nested clusterings counted, or kernel periods, as coefficients tested, or on an exact fit, every residual exactly zero, under a robust, clustered or Driscoll-Kraay covariance, which is then zero: each standard error 0, each interval the point estimate, each t statistic and p-value `NaN`; residuals of one rounding read the ordinary formulas ([#1784](https://github.com/CyrilB1531/lodestar/issues/1784)); the unadjusted covariance stays the homoskedastic one, its test the classical F's beside a constant column or none, and beside one the columns only span a test of other coefficients that reads the F's `+∞` and `NaN` below ([#1790](https://github.com/CyrilB1531/lodestar/issues/1790), [#1848](https://github.com/CyrilB1531/lodestar/issues/1848))), and `PoolabilityTest` fixed
 effects' F that the effects are zero, all [`WaldTest`](../common/waldtest.md)s or `null`; `RobustModelTest` of one
-coefficient reads that coefficient's own p-value ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)). The classical F is `+∞` where the
+coefficient reads that coefficient's row in `PValues`, bit for bit wherever its statistic is positive, a square past the doubles included, but on residuals exactly zero, where the test answers its own `+∞` and 0 or NaN and the row its 0 or NaN, a coefficient exactly zero reading NaN ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)). The classical F is `+∞` where the
 residuals are exactly zero; where they are not, a response the transform leaves nothing of reads `NaN`, read exactly
 on the rows as given, or on the entity means between: constant within each entity under entity effects or random effects, whose θ it leaves one in exact
 arithmetic, whatever θ the rounding computes ([#1787](https://github.com/CyrilB1531/lodestar/issues/1787)), each period under time effects, either under both, and
@@ -61,7 +61,8 @@ int entityCount = summary.EntityCount;             // => 4
 **Remarks** — **p-values are the precise tail.** The reference computes `2 − 2·cdf`, which returns
 zero below `1e-16`; this returns the tail itself, and the two agree to `1e-15` absolute. Under
 `Debiased` the tests are F and the coefficients read Student's t with `ResidualDegreesOfFreedom`;
-otherwise χ² and the normal; either tail read off each coefficient over its error held past a double ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+otherwise χ² and the normal; either tail read off each coefficient over the root of its variance held past a double, the
+root not rounded first ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)).
 
 The per-coefficient lists are the fit's own arrays, taken and exposed as they are, not copied: a
 caller casting one back to its array and writing to it changes this summary, and every holder of

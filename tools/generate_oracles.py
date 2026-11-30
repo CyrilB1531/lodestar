@@ -9234,6 +9234,62 @@ def _glm_offset_fixtures() -> list[dict]:
     ]
 
 
+def _rounded_power(ratio: float, power: int) -> tuple[float, int]:
+    """``ratio ** power`` exactly, by ``Fraction``, as ``m * 2**e`` with ``m`` in [1, 2), rounded once, ties to even."""
+    from fractions import Fraction
+
+    exact = Fraction(ratio) ** power
+    numerator, denominator = exact.numerator, exact.denominator
+    exponent = numerator.bit_length() - denominator.bit_length()
+    if Fraction(numerator, denominator) < Fraction(2) ** exponent:
+        exponent -= 1
+    scaled = exact / Fraction(2) ** exponent * 2**52
+    top, rest = divmod(scaled.numerator, scaled.denominator)
+    if 2 * rest > scaled.denominator or (2 * rest == scaled.denominator and top % 2 == 1):
+        top += 1
+    if top == 2**53:
+        top //= 2
+        exponent += 1
+    return top / 2**52, exponent
+
+
+def generate_stats_var_power() -> dict:
+    """The VAR's final-prediction-error factor ``((T + m)/(T - m)) ** K``, exact by ``Fraction`` and rounded once (#1861).
+
+    The ratios are those ``Fit`` forms on 2 to 400 rows and up to 12 parameters, sampled; each is raised to a spread
+    of powers and, where it leaves the doubles by K = 4,000, to the three powers around the first that does. The five
+    first cases are those glibc's ``pow`` rounds one ulp off, which ``Math.Pow`` inherits on Linux.
+    """
+    import math
+
+    pairs = [(41.0, 10), (1.0740740740740742, 10), (1.0930232558139534, 20),
+             (2.6129032258064515, 50), (1.3255813953488371, 50)]
+    for rows in range(2, 401, 13):
+        for parameters in (1, 2, 3, 5, 8, 12):
+            if parameters >= rows:
+                continue
+            ratio = (rows + parameters) / (rows - parameters)
+            pairs.extend((ratio, power) for power in (1, 5, 12, 40))
+            first = math.floor(1024 / math.log2(ratio)) + 1
+            if first <= 4000:
+                pairs.extend((ratio, power) for power in (first - 1, first, first + 1))
+    cases = []
+    for ratio, power in pairs:
+        mantissa, exponent = _rounded_power(ratio, power)
+        cases.append({CDIST_RATIO: ratio, "power": power, "mantissa": mantissa, "exponent": exponent})
+    return {
+        "metadata": {
+            "library": "python fractions",
+            # Fixed, not the interpreter's: the arithmetic is exact, so no Python release can move a number, and a version
+            # read off the interpreter would differ between the floor CI runs and a contributor's newer one.
+            "version": "exact",
+            FAMILY: "var_power",
+            "count": len(cases),
+        },
+        "cases": cases,
+    }
+
+
 def generate_regression_log_factorial() -> dict:
     """``scipy.special.gammaln(k + 1)``, the ``log(y!)`` statsmodels' Poisson log-likelihood reads (#665).
 
@@ -16945,6 +17001,7 @@ def main() -> None:
         "numpy_random_state.json": generate_numpy_random_state,
         "stats_glm.json": generate_stats_glm,
         "stats_var.json": generate_stats_var,
+        "stats_var_power.json": generate_stats_var_power,
         "stats_mnlogit.json": generate_stats_mnlogit,
         "regression_log_factorial.json": generate_regression_log_factorial,
         "regression_log_gamma.json": generate_regression_log_gamma,

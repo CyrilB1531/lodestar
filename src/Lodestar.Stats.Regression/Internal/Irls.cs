@@ -123,9 +123,19 @@ internal static class Irls
     public static double Scale(
         in FamilyShape shape, ReadOnlySpan<double> response, double[] mean, int residualDegreesOfFreedom)
     {
+        (double total, double count) = ScaleParts(shape, response, mean, residualDegreesOfFreedom);
+        return total / count;
+    }
+
+    /// <summary>
+    /// <see cref="Scale"/> as the sum and the count it divides, so a caller can hold the quotient past a double (#1858).
+    /// </summary>
+    public static (double Total, double Count) ScaleParts(
+        in FamilyShape shape, ReadOnlySpan<double> response, double[] mean, int residualDegreesOfFreedom)
+    {
         if (shape.Family != GlmFamily.Gamma)
         {
-            return 1.0;
+            return (1.0, 1.0);
         }
 
         double total = 0.0;
@@ -135,7 +145,7 @@ internal static class Irls
             total += residual * residual / Families.Variance(shape, mean[row]);
         }
 
-        return total / residualDegreesOfFreedom;
+        return (total, residualDegreesOfFreedom);
     }
 
     public static double Deviance(in FamilyShape shape, ReadOnlySpan<double> response, double[] mean)

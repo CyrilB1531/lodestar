@@ -1,0 +1,4816 @@
+{
+ "metadata": {
+  "library": "python fractions",
+  "version": "exact",
+  "family": "var_power",
+  "count": 801
+ },
+ "cases": [
+  {
+   "ratio": 41.0,
+   "power": 10,
+   "mantissa": 1.4902145417830415,
+   "exponent": 53
+  },
+  {
+   "ratio": 1.0740740740740742,
+   "power": 10,
+   "mantissa": 1.0216740007694953,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0930232558139534,
+   "power": 20,
+   "mantissa": 1.4809079200946051,
+   "exponent": 2
+  },
+  {
+   "ratio": 2.6129032258064515,
+   "power": 50,
+   "mantissa": 1.2164564105288487,
+   "exponent": 69
+  },
+  {
+   "ratio": 1.3255813953488371,
+   "power": 50,
+   "mantissa": 1.2581142788561912,
+   "exponent": 20
+  },
+  {
+   "ratio": 3.0,
+   "power": 1,
+   "mantissa": 1.5,
+   "exponent": 1
+  },
+  {
+   "ratio": 3.0,
+   "power": 5,
+   "mantissa": 1.8984375,
+   "exponent": 7
+  },
+  {
+   "ratio": 3.0,
+   "power": 12,
+   "mantissa": 1.0136432647705078,
+   "exponent": 19
+  },
+  {
+   "ratio": 3.0,
+   "power": 40,
+   "mantissa": 1.31813673030615,
+   "exponent": 63
+  },
+  {
+   "ratio": 3.0,
+   "power": 646,
+   "mantissa": 1.8477575463963107,
+   "exponent": 1023
+  },
+  {
+   "ratio": 3.0,
+   "power": 647,
+   "mantissa": 1.385818159797233,
+   "exponent": 1025
+  },
+  {
+   "ratio": 3.0,
+   "power": 648,
+   "mantissa": 1.0393636198479248,
+   "exponent": 1027
+  },
+  {
+   "ratio": 1.1428571428571428,
+   "power": 1,
+   "mantissa": 1.1428571428571428,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1428571428571428,
+   "power": 5,
+   "mantissa": 1.9496638305467955,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1428571428571428,
+   "power": 12,
+   "mantissa": 1.2412045884546623,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1428571428571428,
+   "power": 40,
+   "mantissa": 1.6310523843571694,
+   "exponent": 7
+  },
+  {
+   "ratio": 1.3076923076923077,
+   "power": 1,
+   "mantissa": 1.3076923076923077,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.3076923076923077,
+   "power": 5,
+   "mantissa": 1.9120438575464662,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.3076923076923077,
+   "power": 12,
+   "mantissa": 1.5629563389191692,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.3076923076923077,
+   "power": 40,
+   "mantissa": 1.395638135371288,
+   "exponent": 15
+  },
+  {
+   "ratio": 1.3076923076923077,
+   "power": 2645,
+   "mantissa": 1.5978817248257624,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.3076923076923077,
+   "power": 2646,
+   "mantissa": 1.0447688200783831,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.3076923076923077,
+   "power": 2647,
+   "mantissa": 1.3662361493332702,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.5,
+   "power": 1,
+   "mantissa": 1.5,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.5,
+   "power": 5,
+   "mantissa": 1.8984375,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.5,
+   "power": 12,
+   "mantissa": 1.0136432647705078,
+   "exponent": 7
+  },
+  {
+   "ratio": 1.5,
+   "power": 40,
+   "mantissa": 1.31813673030615,
+   "exponent": 23
+  },
+  {
+   "ratio": 1.5,
+   "power": 1750,
+   "mantissa": 1.607007054276627,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.5,
+   "power": 1751,
+   "mantissa": 1.2052552907074703,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.5,
+   "power": 1752,
+   "mantissa": 1.8078829360612054,
+   "exponent": 1024
+  },
+  {
+   "ratio": 2.0,
+   "power": 1,
+   "mantissa": 1.0,
+   "exponent": 1
+  },
+  {
+   "ratio": 2.0,
+   "power": 5,
+   "mantissa": 1.0,
+   "exponent": 5
+  },
+  {
+   "ratio": 2.0,
+   "power": 12,
+   "mantissa": 1.0,
+   "exponent": 12
+  },
+  {
+   "ratio": 2.0,
+   "power": 40,
+   "mantissa": 1.0,
+   "exponent": 40
+  },
+  {
+   "ratio": 2.0,
+   "power": 1024,
+   "mantissa": 1.0,
+   "exponent": 1024
+  },
+  {
+   "ratio": 2.0,
+   "power": 1025,
+   "mantissa": 1.0,
+   "exponent": 1025
+  },
+  {
+   "ratio": 2.0,
+   "power": 1026,
+   "mantissa": 1.0,
+   "exponent": 1026
+  },
+  {
+   "ratio": 3.2857142857142856,
+   "power": 1,
+   "mantissa": 1.6428571428571428,
+   "exponent": 1
+  },
+  {
+   "ratio": 3.2857142857142856,
+   "power": 5,
+   "mantissa": 1.4959222254864042,
+   "exponent": 8
+  },
+  {
+   "ratio": 3.2857142857142856,
+   "power": 12,
+   "mantissa": 1.5099328675873975,
+   "exponent": 20
+  },
+  {
+   "ratio": 3.2857142857142856,
+   "power": 40,
+   "mantissa": 1.5673000050142432,
+   "exponent": 68
+  },
+  {
+   "ratio": 3.2857142857142856,
+   "power": 596,
+   "mantissa": 1.814273885422944,
+   "exponent": 1022
+  },
+  {
+   "ratio": 3.2857142857142856,
+   "power": 597,
+   "mantissa": 1.4902964058831325,
+   "exponent": 1024
+  },
+  {
+   "ratio": 3.2857142857142856,
+   "power": 598,
+   "mantissa": 1.224172047689716,
+   "exponent": 1026
+  },
+  {
+   "ratio": 9.0,
+   "power": 1,
+   "mantissa": 1.125,
+   "exponent": 3
+  },
+  {
+   "ratio": 9.0,
+   "power": 5,
+   "mantissa": 1.802032470703125,
+   "exponent": 15
+  },
+  {
+   "ratio": 9.0,
+   "power": 12,
+   "mantissa": 1.0274726682146138,
+   "exponent": 38
+  },
+  {
+   "ratio": 9.0,
+   "power": 40,
+   "mantissa": 1.737484439782188,
+   "exponent": 126
+  },
+  {
+   "ratio": 9.0,
+   "power": 323,
+   "mantissa": 1.8477575463963107,
+   "exponent": 1023
+  },
+  {
+   "ratio": 9.0,
+   "power": 324,
+   "mantissa": 1.0393636198479248,
+   "exponent": 1027
+  },
+  {
+   "ratio": 9.0,
+   "power": 325,
+   "mantissa": 1.1692840723289153,
+   "exponent": 1030
+  },
+  {
+   "ratio": 1.0740740740740742,
+   "power": 1,
+   "mantissa": 1.0740740740740742,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0740740740740742,
+   "power": 5,
+   "mantissa": 1.4294572401925811,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0740740740740742,
+   "power": 12,
+   "mantissa": 1.1786390050029436,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0740740740740742,
+   "power": 40,
+   "mantissa": 1.0895555241253634,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.1538461538461537,
+   "power": 1,
+   "mantissa": 1.1538461538461537,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1538461538461537,
+   "power": 5,
+   "mantissa": 1.0226088291457147,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1538461538461537,
+   "power": 12,
+   "mantissa": 1.3922425084350478,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1538461538461537,
+   "power": 40,
+   "mantissa": 1.1958488897071617,
+   "exponent": 8
+  },
+  {
+   "ratio": 1.24,
+   "power": 1,
+   "mantissa": 1.24,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.24,
+   "power": 5,
+   "mantissa": 1.4658125311999999,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.24,
+   "power": 12,
+   "mantissa": 1.6518485823477245,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.24,
+   "power": 40,
+   "mantissa": 1.3320099178961744,
+   "exponent": 12
+  },
+  {
+   "ratio": 1.24,
+   "power": 3299,
+   "mantissa": 1.7557140556393354,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.24,
+   "power": 3300,
+   "mantissa": 1.088542714496388,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.24,
+   "power": 3301,
+   "mantissa": 1.349792965975521,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.434782608695652,
+   "power": 1,
+   "mantissa": 1.434782608695652,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.434782608695652,
+   "power": 5,
+   "mantissa": 1.5200942911215263,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.434782608695652,
+   "power": 12,
+   "mantissa": 1.1891955416339215,
+   "exponent": 6
+  },
+  {
+   "ratio": 1.434782608695652,
+   "power": 40,
+   "mantissa": 1.7817396354023691,
+   "exponent": 20
+  },
+  {
+   "ratio": 1.434782608695652,
+   "power": 1966,
+   "mantissa": 1.9399682628149946,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.434782608695652,
+   "power": 1967,
+   "mantissa": 1.3917163624542352,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.434782608695652,
+   "power": 1968,
+   "mantissa": 1.9968104330865113,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.8,
+   "power": 1,
+   "mantissa": 1.8,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.8,
+   "power": 5,
+   "mantissa": 1.1809800000000001,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.8,
+   "power": 12,
+   "mantissa": 1.1297181459240004,
+   "exponent": 10
+  },
+  {
+   "ratio": 1.8,
+   "power": 40,
+   "mantissa": 1.8919530165036298,
+   "exponent": 33
+  },
+  {
+   "ratio": 1.8,
+   "power": 1207,
+   "mantissa": 1.4461991283392328,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.8,
+   "power": 1208,
+   "mantissa": 1.3015792155053094,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.8,
+   "power": 1209,
+   "mantissa": 1.1714212939547786,
+   "exponent": 1025
+  },
+  {
+   "ratio": 2.5,
+   "power": 1,
+   "mantissa": 1.25,
+   "exponent": 1
+  },
+  {
+   "ratio": 2.5,
+   "power": 5,
+   "mantissa": 1.52587890625,
+   "exponent": 6
+  },
+  {
+   "ratio": 2.5,
+   "power": 12,
+   "mantissa": 1.8189894035458565,
+   "exponent": 15
+  },
+  {
+   "ratio": 2.5,
+   "power": 40,
+   "mantissa": 1.8367099231598243,
+   "exponent": 52
+  },
+  {
+   "ratio": 2.5,
+   "power": 774,
+   "mantissa": 1.1268890215635667,
+   "exponent": 1023
+  },
+  {
+   "ratio": 2.5,
+   "power": 775,
+   "mantissa": 1.4086112769544585,
+   "exponent": 1024
+  },
+  {
+   "ratio": 2.5,
+   "power": 776,
+   "mantissa": 1.760764096193073,
+   "exponent": 1025
+  },
+  {
+   "ratio": 1.05,
+   "power": 1,
+   "mantissa": 1.05,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.05,
+   "power": 5,
+   "mantissa": 1.2762815625000004,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.05,
+   "power": 12,
+   "mantissa": 1.79585632602213,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.05,
+   "power": 40,
+   "mantissa": 1.7599971780311645,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1025641025641026,
+   "power": 1,
+   "mantissa": 1.1025641025641026,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1025641025641026,
+   "power": 5,
+   "mantissa": 1.6293682252585036,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1025641025641026,
+   "power": 12,
+   "mantissa": 1.6136754319948399,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1025641025641026,
+   "power": 40,
+   "mantissa": 1.552401178651302,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.1578947368421053,
+   "power": 1,
+   "mantissa": 1.1578947368421053,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1578947368421053,
+   "power": 5,
+   "mantissa": 1.0406756757302518,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1578947368421053,
+   "power": 12,
+   "mantissa": 1.4520078593778454,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1578947368421053,
+   "power": 40,
+   "mantissa": 1.3756983914095706,
+   "exponent": 8
+  },
+  {
+   "ratio": 1.2777777777777777,
+   "power": 1,
+   "mantissa": 1.2777777777777777,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.2777777777777777,
+   "power": 5,
+   "mantissa": 1.7031255292214933,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.2777777777777777,
+   "power": 12,
+   "mantissa": 1.1839789696167358,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.2777777777777777,
+   "power": 40,
+   "mantissa": 1.1060972110321963,
+   "exponent": 14
+  },
+  {
+   "ratio": 1.2777777777777777,
+   "power": 2895,
+   "mantissa": 1.7159215661807732,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.2777777777777777,
+   "power": 2896,
+   "mantissa": 1.0962832228377162,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.2777777777777777,
+   "power": 2897,
+   "mantissa": 1.4008063402926372,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.4848484848484849,
+   "power": 1,
+   "mantissa": 1.4848484848484849,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.4848484848484849,
+   "power": 5,
+   "mantissa": 1.8044743347792624,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.4848484848484849,
+   "power": 12,
+   "mantissa": 1.794757214722182,
+   "exponent": 6
+  },
+  {
+   "ratio": 1.4848484848484849,
+   "power": 40,
+   "mantissa": 1.7564091925678604,
+   "exponent": 22
+  },
+  {
+   "ratio": 1.4848484848484849,
+   "power": 1795,
+   "mantissa": 1.6434481472369133,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.4848484848484849,
+   "power": 1796,
+   "mantissa": 1.2201357456758901,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.4848484848484849,
+   "power": 1797,
+   "mantissa": 1.8117167132763219,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.8275862068965518,
+   "power": 1,
+   "mantissa": 1.8275862068965518,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.8275862068965518,
+   "power": 5,
+   "mantissa": 1.2742932301110974,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.8275862068965518,
+   "power": 12,
+   "mantissa": 1.355921364680824,
+   "exponent": 10
+  },
+  {
+   "ratio": 1.8275862068965518,
+   "power": 40,
+   "mantissa": 1.7381810686134747,
+   "exponent": 34
+  },
+  {
+   "ratio": 1.8275862068965518,
+   "power": 1177,
+   "mantissa": 1.8904684281472817,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.8275862068965518,
+   "power": 1178,
+   "mantissa": 1.7274970119276887,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.8275862068965518,
+   "power": 1179,
+   "mantissa": 1.5785748557270258,
+   "exponent": 1025
+  },
+  {
+   "ratio": 1.0377358490566038,
+   "power": 1,
+   "mantissa": 1.0377358490566038,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0377358490566038,
+   "power": 5,
+   "mantissa": 1.2034667599825137,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0377358490566038,
+   "power": 12,
+   "mantissa": 1.5597027530110352,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0377358490566038,
+   "power": 40,
+   "mantissa": 1.1000509600991093,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0769230769230769,
+   "power": 1,
+   "mantissa": 1.0769230769230769,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0769230769230769,
+   "power": 5,
+   "mantissa": 1.4485164007939817,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0769230769230769,
+   "power": 12,
+   "mantissa": 1.2167075550898037,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0769230769230769,
+   "power": 40,
+   "mantissa": 1.2113436086369505,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.1176470588235294,
+   "power": 1,
+   "mantissa": 1.1176470588235294,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1176470588235294,
+   "power": 5,
+   "mantissa": 1.7439073089754815,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1176470588235294,
+   "power": 12,
+   "mantissa": 1.899442535518367,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1176470588235294,
+   "power": 40,
+   "mantissa": 1.3366177033233864,
+   "exponent": 6
+  },
+  {
+   "ratio": 1.2040816326530612,
+   "power": 1,
+   "mantissa": 1.2040816326530612,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.2040816326530612,
+   "power": 5,
+   "mantissa": 1.2654636141235864,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.2040816326530612,
+   "power": 12,
+   "mantissa": 1.1608635964874654,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.2040816326530612,
+   "power": 40,
+   "mantissa": 1.6441343689044097,
+   "exponent": 10
+  },
+  {
+   "ratio": 1.2040816326530612,
+   "power": 3821,
+   "mantissa": 1.7085556598259186,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.2040816326530612,
+   "power": 3822,
+   "mantissa": 1.0286202441809102,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.2040816326530612,
+   "power": 3823,
+   "mantissa": 1.2385427429933409,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.3478260869565217,
+   "power": 1,
+   "mantissa": 1.3478260869565217,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.3478260869565217,
+   "power": 5,
+   "mantissa": 1.1120115491048255,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.3478260869565217,
+   "power": 12,
+   "mantissa": 1.1231979845124345,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.3478260869565217,
+   "power": 40,
+   "mantissa": 1.1690804185458492,
+   "exponent": 17
+  },
+  {
+   "ratio": 1.3478260869565217,
+   "power": 2377,
+   "mantissa": 1.5345974280406618,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.3478260869565217,
+   "power": 2378,
+   "mantissa": 1.0341852232447937,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.3478260869565217,
+   "power": 2379,
+   "mantissa": 1.3939018226342872,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.5714285714285714,
+   "power": 1,
+   "mantissa": 1.5714285714285714,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.5714285714285714,
+   "power": 5,
+   "mantissa": 1.197797048848694,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.5714285714285714,
+   "power": 12,
+   "mantissa": 1.771437246917423,
+   "exponent": 7
+  },
+  {
+   "ratio": 1.5714285714285714,
+   "power": 40,
+   "mantissa": 1.0592681606147287,
+   "exponent": 26
+  },
+  {
+   "ratio": 1.5714285714285714,
+   "power": 1570,
+   "mantissa": 1.693976229189569,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.5714285714285714,
+   "power": 1571,
+   "mantissa": 1.3309813229346614,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.5714285714285714,
+   "power": 1572,
+   "mantissa": 1.0457710394486626,
+   "exponent": 1025
+  },
+  {
+   "ratio": 1.0303030303030303,
+   "power": 1,
+   "mantissa": 1.0303030303030303,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0303030303030303,
+   "power": 5,
+   "mantissa": 1.160980394396448,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0303030303030303,
+   "power": 12,
+   "mantissa": 1.4308026174985395,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0303030303030303,
+   "power": 40,
+   "mantissa": 1.650323526613313,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0615384615384615,
+   "power": 1,
+   "mantissa": 1.0615384615384615,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0615384615384615,
+   "power": 5,
+   "mantissa": 1.347965169502253,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0615384615384615,
+   "power": 12,
+   "mantissa": 1.023761547631773,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0615384615384615,
+   "power": 40,
+   "mantissa": 1.3625089909352577,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.09375,
+   "power": 1,
+   "mantissa": 1.09375,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.09375,
+   "power": 5,
+   "mantissa": 1.5652738511562347,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.09375,
+   "power": 12,
+   "mantissa": 1.4655032864570319,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.09375,
+   "power": 40,
+   "mantissa": 1.1260888618753373,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.1612903225806452,
+   "power": 1,
+   "mantissa": 1.1612903225806452,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1612903225806452,
+   "power": 5,
+   "mantissa": 1.056024609322156,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1612903225806452,
+   "power": 12,
+   "mantissa": 1.503937165702643,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1612903225806452,
+   "power": 40,
+   "mantissa": 1.546650947646766,
+   "exponent": 8
+  },
+  {
+   "ratio": 1.271186440677966,
+   "power": 1,
+   "mantissa": 1.271186440677966,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.271186440677966,
+   "power": 5,
+   "mantissa": 1.6596490553750218,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.271186440677966,
+   "power": 12,
+   "mantissa": 1.112733180258224,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.271186440677966,
+   "power": 40,
+   "mantissa": 1.7987885992955732,
+   "exponent": 13
+  },
+  {
+   "ratio": 1.271186440677966,
+   "power": 2958,
+   "mantissa": 1.9828100474672696,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.271186440677966,
+   "power": 2959,
+   "mantissa": 1.2602606233902136,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.271186440677966,
+   "power": 2960,
+   "mantissa": 1.6020262161740004,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.4363636363636363,
+   "power": 1,
+   "mantissa": 1.4363636363636363,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.4363636363636363,
+   "power": 5,
+   "mantissa": 1.5284879443157753,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.4363636363636363,
+   "power": 12,
+   "mantissa": 1.2050160947048252,
+   "exponent": 6
+  },
+  {
+   "ratio": 1.4363636363636363,
+   "power": 40,
+   "mantissa": 1.8619849166102747,
+   "exponent": 20
+  },
+  {
+   "ratio": 1.4363636363636363,
+   "power": 1960,
+   "mantissa": 1.9254930540064692,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.4363636363636363,
+   "power": 1961,
+   "mantissa": 1.3828541024228278,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.4363636363636363,
+   "power": 1962,
+   "mantissa": 1.9862813471164251,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.0253164556962024,
+   "power": 1,
+   "mantissa": 1.0253164556962024,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0253164556962024,
+   "power": 5,
+   "mantissa": 1.1331558310511156,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0253164556962024,
+   "power": 12,
+   "mantissa": 1.3498799012622325,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0253164556962024,
+   "power": 40,
+   "mantissa": 1.3592117112998023,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0512820512820513,
+   "power": 1,
+   "mantissa": 1.0512820512820513,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0512820512820513,
+   "power": 5,
+   "mantissa": 1.2840923198442584,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0512820512820513,
+   "power": 12,
+   "mantissa": 1.8223466649371065,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0512820512820513,
+   "power": 40,
+   "mantissa": 1.8480341673356449,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.077922077922078,
+   "power": 1,
+   "mantissa": 1.077922077922078,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.077922077922078,
+   "power": 5,
+   "mantissa": 1.4552474133607103,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.077922077922078,
+   "power": 12,
+   "mantissa": 1.2303209259459384,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.077922077922078,
+   "power": 40,
+   "mantissa": 1.2571141230172214,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.1333333333333333,
+   "power": 1,
+   "mantissa": 1.1333333333333333,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1333333333333333,
+   "power": 5,
+   "mantissa": 1.8697705349794236,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1333333333333333,
+   "power": 12,
+   "mantissa": 1.1226178840610248,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1333333333333333,
+   "power": 40,
+   "mantissa": 1.1670689728307087,
+   "exponent": 7
+  },
+  {
+   "ratio": 1.2222222222222223,
+   "power": 1,
+   "mantissa": 1.2222222222222223,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.2222222222222223,
+   "power": 5,
+   "mantissa": 1.3637064133177537,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.2222222222222223,
+   "power": 12,
+   "mantissa": 1.3890315863493865,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.2222222222222223,
+   "power": 40,
+   "mantissa": 1.4951235302018833,
+   "exponent": 11
+  },
+  {
+   "ratio": 1.2222222222222223,
+   "power": 3537,
+   "mantissa": 1.979183006956265,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.2222222222222223,
+   "power": 3538,
+   "mantissa": 1.2095007264732731,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.2222222222222223,
+   "power": 3539,
+   "mantissa": 1.4782786656895561,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.3529411764705883,
+   "power": 1,
+   "mantissa": 1.3529411764705883,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.3529411764705883,
+   "power": 5,
+   "mantissa": 1.133273104263317,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.3529411764705883,
+   "power": 12,
+   "mantissa": 1.1754306130793415,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.3529411764705883,
+   "power": 40,
+   "mantissa": 1.3603374655462528,
+   "exponent": 17
+  },
+  {
+   "ratio": 1.3529411764705883,
+   "power": 2348,
+   "mantissa": 1.946283087812144,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.3529411764705883,
+   "power": 2349,
+   "mantissa": 1.3166032652846857,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.3529411764705883,
+   "power": 2350,
+   "mantissa": 1.7812867706792808,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.0217391304347827,
+   "power": 1,
+   "mantissa": 1.0217391304347827,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0217391304347827,
+   "power": 5,
+   "mantissa": 1.1135254085666353,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0217391304347827,
+   "power": 12,
+   "mantissa": 1.2944352021131356,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0217391304347827,
+   "power": 40,
+   "mantissa": 1.1818736619386325,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.043956043956044,
+   "power": 1,
+   "mantissa": 1.043956043956044,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.043956043956044,
+   "power": 5,
+   "mantissa": 1.2399696771646327,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.043956043956044,
+   "power": 12,
+   "mantissa": 1.6756625193330597,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.043956043956044,
+   "power": 40,
+   "mantissa": 1.3971033286693757,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0666666666666667,
+   "power": 1,
+   "mantissa": 1.0666666666666667,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0666666666666667,
+   "power": 5,
+   "mantissa": 1.3808408230452673,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0666666666666667,
+   "power": 12,
+   "mantissa": 1.0847126064858064,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0666666666666667,
+   "power": 40,
+   "mantissa": 1.6521860731308111,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.1136363636363635,
+   "power": 1,
+   "mantissa": 1.1136363636363635,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1136363636363635,
+   "power": 5,
+   "mantissa": 1.712840872466252,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1136363636363635,
+   "power": 12,
+   "mantissa": 1.8192435626014138,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1136363636363635,
+   "power": 40,
+   "mantissa": 1.1575937350855277,
+   "exponent": 6
+  },
+  {
+   "ratio": 1.188235294117647,
+   "power": 1,
+   "mantissa": 1.188235294117647,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.188235294117647,
+   "power": 5,
+   "mantissa": 1.1843559458170787,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.188235294117647,
+   "power": 12,
+   "mantissa": 1.980475095392044,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.188235294117647,
+   "power": 40,
+   "mantissa": 1.9356550358156455,
+   "exponent": 9
+  },
+  {
+   "ratio": 1.2962962962962963,
+   "power": 1,
+   "mantissa": 1.2962962962962963,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.2962962962962963,
+   "power": 5,
+   "mantissa": 1.830169886807406,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.2962962962962963,
+   "power": 12,
+   "mantissa": 1.4071207897312676,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.2962962962962963,
+   "power": 40,
+   "mantissa": 1.9667595531906175,
+   "exponent": 14
+  },
+  {
+   "ratio": 1.2962962962962963,
+   "power": 2735,
+   "mantissa": 1.9611949167475353,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.2962962962962963,
+   "power": 2736,
+   "mantissa": 1.2711448534474765,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.2962962962962963,
+   "power": 2737,
+   "mantissa": 1.647780365580062,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.019047619047619,
+   "power": 1,
+   "mantissa": 1.019047619047619,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.019047619047619,
+   "power": 5,
+   "mantissa": 1.098935980829073,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.019047619047619,
+   "power": 12,
+   "mantissa": 1.2541045496381593,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.019047619047619,
+   "power": 40,
+   "mantissa": 1.0635285404234451,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0384615384615385,
+   "power": 1,
+   "mantissa": 1.0384615384615385,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0384615384615385,
+   "power": 5,
+   "mantissa": 1.2076805750445072,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0384615384615385,
+   "power": 12,
+   "mantissa": 1.5728416253058244,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0384615384615385,
+   "power": 40,
+   "mantissa": 1.1312449570819971,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.058252427184466,
+   "power": 1,
+   "mantissa": 1.058252427184466,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.058252427184466,
+   "power": 5,
+   "mantissa": 1.3272305393606436,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.058252427184466,
+   "power": 12,
+   "mantissa": 1.9727464876698806,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.058252427184466,
+   "power": 40,
+   "mantissa": 1.2035965727860483,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.099009900990099,
+   "power": 1,
+   "mantissa": 1.099009900990099,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.099009900990099,
+   "power": 5,
+   "mantissa": 1.6032750161995817,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.099009900990099,
+   "power": 12,
+   "mantissa": 1.552348635939473,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.099009900990099,
+   "power": 40,
+   "mantissa": 1.3643136423268099,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.163265306122449,
+   "power": 1,
+   "mantissa": 1.163265306122449,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.163265306122449,
+   "power": 5,
+   "mantissa": 1.0650350059519726,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.163265306122449,
+   "power": 12,
+   "mantissa": 1.534918485264986,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.163265306122449,
+   "power": 40,
+   "mantissa": 1.6554309115864116,
+   "exponent": 8
+  },
+  {
+   "ratio": 1.2553191489361701,
+   "power": 1,
+   "mantissa": 1.2553191489361701,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.2553191489361701,
+   "power": 5,
+   "mantissa": 1.5586218953526199,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.2553191489361701,
+   "power": 12,
+   "mantissa": 1.9140789955439783,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.2553191489361701,
+   "power": 40,
+   "mantissa": 1.0883691036143495,
+   "exponent": 13
+  },
+  {
+   "ratio": 1.2553191489361701,
+   "power": 3121,
+   "mantissa": 1.8114575180702375,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.2553191489361701,
+   "power": 3122,
+   "mantissa": 1.1369786549589787,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.2553191489361701,
+   "power": 3123,
+   "mantissa": 1.4272710775016966,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.0169491525423728,
+   "power": 1,
+   "mantissa": 1.0169491525423728,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0169491525423728,
+   "power": 5,
+   "mantissa": 1.0876676049305745,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0169491525423728,
+   "power": 12,
+   "mantissa": 1.2234630703060854,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0169491525423728,
+   "power": 40,
+   "mantissa": 1.958707334907831,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0341880341880343,
+   "power": 1,
+   "mantissa": 1.0341880341880343,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0341880341880343,
+   "power": 5,
+   "mantissa": 1.1830348623391098,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0341880341880343,
+   "power": 12,
+   "mantissa": 1.4969045305973967,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0341880341880343,
+   "power": 40,
+   "mantissa": 1.9184493919700711,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0517241379310345,
+   "power": 1,
+   "mantissa": 1.0517241379310345,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0517241379310345,
+   "power": 5,
+   "mantissa": 1.286794533365732,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0517241379310345,
+   "power": 12,
+   "mantissa": 1.8315639942517379,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0517241379310345,
+   "power": 40,
+   "mantissa": 1.8793759569688395,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.087719298245614,
+   "power": 1,
+   "mantissa": 1.087719298245614,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.087719298245614,
+   "power": 5,
+   "mantissa": 1.5225941930624491,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.087719298245614,
+   "power": 12,
+   "mantissa": 1.3714248364138744,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.087719298245614,
+   "power": 40,
+   "mantissa": 1.8053165785457181,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.1441441441441442,
+   "power": 1,
+   "mantissa": 1.1441441441441442,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1441441441441442,
+   "power": 5,
+   "mantissa": 1.9606664201473418,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1441441441441442,
+   "power": 12,
+   "mantissa": 1.2580819014309987,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1441441441441442,
+   "power": 40,
+   "mantissa": 1.706159847509348,
+   "exponent": 7
+  },
+  {
+   "ratio": 1.2242990654205608,
+   "power": 1,
+   "mantissa": 1.2242990654205608,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.2242990654205608,
+   "power": 5,
+   "mantissa": 1.375332146634811,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.2242990654205608,
+   "power": 12,
+   "mantissa": 1.4176212958042316,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.2242990654205608,
+   "power": 40,
+   "mantissa": 1.600187105602796,
+   "exponent": 11
+  },
+  {
+   "ratio": 1.2242990654205608,
+   "power": 3507,
+   "mantissa": 1.8528487057736887,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.2242990654205608,
+   "power": 3508,
+   "mantissa": 1.1342204694222113,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.2242990654205608,
+   "power": 3509,
+   "mantissa": 1.388625060694483,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.015267175572519,
+   "power": 1,
+   "mantissa": 1.015267175572519,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.015267175572519,
+   "power": 5,
+   "mantissa": 1.0787026025866908,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.015267175572519,
+   "power": 12,
+   "mantissa": 1.1994002740568799,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.015267175572519,
+   "power": 40,
+   "mantissa": 1.8332167320067079,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0307692307692307,
+   "power": 1,
+   "mantissa": 1.0307692307692307,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0307692307692307,
+   "power": 5,
+   "mantissa": 1.1636094250093585,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0307692307692307,
+   "power": 12,
+   "mantissa": 1.4385910454518502,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0307692307692307,
+   "power": 40,
+   "mantissa": 1.680458712420644,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0465116279069768,
+   "power": 1,
+   "mantissa": 1.0465116279069768,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0465116279069768,
+   "power": 5,
+   "mantissa": 1.25522127324347,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0465116279069768,
+   "power": 12,
+   "mantissa": 1.7255545704304975,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0465116279069768,
+   "power": 40,
+   "mantissa": 1.5406441403840019,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.078740157480315,
+   "power": 1,
+   "mantissa": 1.078740157480315,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.078740157480315,
+   "power": 5,
+   "mantissa": 1.4607780384819649,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.078740157480315,
+   "power": 12,
+   "mantissa": 1.2415727117044404,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.078740157480315,
+   "power": 40,
+   "mantissa": 1.2958474109599882,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.1290322580645162,
+   "power": 1,
+   "mantissa": 1.1290322580645162,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1290322580645162,
+   "power": 5,
+   "mantissa": 1.834559292379995,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1290322580645162,
+   "power": 12,
+   "mantissa": 1.0725467095839727,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1290322580645162,
+   "power": 40,
+   "mantissa": 1.0024069082151303,
+   "exponent": 7
+  },
+  {
+   "ratio": 1.2,
+   "power": 1,
+   "mantissa": 1.2,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.2,
+   "power": 5,
+   "mantissa": 1.2441599999999997,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.2,
+   "power": 12,
+   "mantissa": 1.1145125560319995,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.2,
+   "power": 40,
+   "mantissa": 1.435323796844809,
+   "exponent": 10
+  },
+  {
+   "ratio": 1.2,
+   "power": 3893,
+   "mantissa": 1.9902393065241728,
+   "exponent": 1023
+  },
+  {
+   "ratio": 1.2,
+   "power": 3894,
+   "mantissa": 1.1941435839145036,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.2,
+   "power": 3895,
+   "mantissa": 1.4329723006974042,
+   "exponent": 1024
+  },
+  {
+   "ratio": 1.0138888888888888,
+   "power": 1,
+   "mantissa": 1.0138888888888888,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0138888888888888,
+   "power": 5,
+   "mantissa": 1.071400435199507,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0138888888888888,
+   "power": 12,
+   "mantissa": 1.1800064040077156,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0138888888888888,
+   "power": 40,
+   "mantissa": 1.736259150421041,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.027972027972028,
+   "power": 1,
+   "mantissa": 1.027972027972028,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.027972027972028,
+   "power": 5,
+   "mantissa": 1.1479064242458719,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.027972027972028,
+   "power": 12,
+   "mantissa": 1.3924370401021178,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.027972027972028,
+   "power": 40,
+   "mantissa": 1.5073770391053127,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0422535211267605,
+   "power": 1,
+   "mantissa": 1.0422535211267605,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0422535211267605,
+   "power": 5,
+   "mantissa": 1.2298916558308441,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0422535211267605,
+   "power": 12,
+   "mantissa": 1.6431622623112219,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0422535211267605,
+   "power": 40,
+   "mantissa": 1.3088047097618354,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0714285714285714,
+   "power": 1,
+   "mantissa": 1.0714285714285714,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0714285714285714,
+   "power": 5,
+   "mantissa": 1.411939593621705,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0714285714285714,
+   "power": 12,
+   "mantissa": 1.1442704556332672,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0714285714285714,
+   "power": 40,
+   "mantissa": 1.9744173018798135,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.1167883211678833,
+   "power": 1,
+   "mantissa": 1.1167883211678833,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1167883211678833,
+   "power": 5,
+   "mantissa": 1.7372179907848175,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1167883211678833,
+   "power": 12,
+   "mantissa": 1.8820032465442547,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1167883211678833,
+   "power": 40,
+   "mantissa": 1.296147935544956,
+   "exponent": 6
+  },
+  {
+   "ratio": 1.1804511278195489,
+   "power": 1,
+   "mantissa": 1.1804511278195489,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1804511278195489,
+   "power": 5,
+   "mantissa": 1.1460671424170088,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1804511278195489,
+   "power": 12,
+   "mantissa": 1.8302741500411281,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1804511278195489,
+   "power": 40,
+   "mantissa": 1.4881629800592235,
+   "exponent": 9
+  },
+  {
+   "ratio": 1.0127388535031847,
+   "power": 1,
+   "mantissa": 1.0127388535031847,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0127388535031847,
+   "power": 5,
+   "mantissa": 1.065337855814713,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0127388535031847,
+   "power": 12,
+   "mantissa": 1.1640447137698575,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0127388535031847,
+   "power": 40,
+   "mantissa": 1.6592005249441053,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0256410256410255,
+   "power": 1,
+   "mantissa": 1.0256410256410255,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0256410256410255,
+   "power": 5,
+   "mantissa": 1.1349505025807982,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0256410256410255,
+   "power": 12,
+   "mantissa": 1.3550165873066733,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0256410256410255,
+   "power": 40,
+   "mantissa": 1.376529035111329,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.038709677419355,
+   "power": 1,
+   "mantissa": 1.038709677419355,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.038709677419355,
+   "power": 5,
+   "mantissa": 1.2091241328225213,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.038709677419355,
+   "power": 12,
+   "mantissa": 1.5773574972154771,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.038709677419355,
+   "power": 40,
+   "mantissa": 1.1421078672851186,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.065359477124183,
+   "power": 1,
+   "mantissa": 1.065359477124183,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.065359477124183,
+   "power": 5,
+   "mantissa": 1.3724005010214413,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.065359477124183,
+   "power": 12,
+   "mantissa": 1.0688680298011983,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.065359477124183,
+   "power": 40,
+   "mantissa": 1.5731022653394353,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.1066666666666667,
+   "power": 1,
+   "mantissa": 1.1066666666666667,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1066666666666667,
+   "power": 5,
+   "mantissa": 1.6599084849514405,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1066666666666667,
+   "power": 12,
+   "mantissa": 1.6872209220526735,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1066666666666667,
+   "power": 40,
+   "mantissa": 1.8010392647817484,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.1643835616438356,
+   "power": 1,
+   "mantissa": 1.1643835616438356,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1643835616438356,
+   "power": 5,
+   "mantissa": 1.0701639875782138,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1643835616438356,
+   "power": 12,
+   "mantissa": 1.5527187442737318,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1643835616438356,
+   "power": 40,
+   "mantissa": 1.7202939359129223,
+   "exponent": 8
+  },
+  {
+   "ratio": 1.011764705882353,
+   "power": 1,
+   "mantissa": 1.011764705882353,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.011764705882353,
+   "power": 5,
+   "mantissa": 1.0602239917963567,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.011764705882353,
+   "power": 12,
+   "mantissa": 1.1506793155605985,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.011764705882353,
+   "power": 40,
+   "mantissa": 1.5965444748866509,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0236686390532543,
+   "power": 1,
+   "mantissa": 1.0236686390532543,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0236686390532543,
+   "power": 5,
+   "mantissa": 1.1240794093608388,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0236686390532543,
+   "power": 12,
+   "mantissa": 1.3240755990915365,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0236686390532543,
+   "power": 40,
+   "mantissa": 1.274517916529786,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0357142857142858,
+   "power": 1,
+   "mantissa": 1.0357142857142858,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0357142857142858,
+   "power": 5,
+   "mantissa": 1.1917902627067596,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0357142857142858,
+   "power": 12,
+   "mantissa": 1.5236302926884011,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0357142857142858,
+   "power": 40,
+   "mantissa": 1.0175099644225303,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0602409638554218,
+   "power": 1,
+   "mantissa": 1.0602409638554218,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0602409638554218,
+   "power": 5,
+   "mantissa": 1.3397473258820605,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0602409638554218,
+   "power": 12,
+   "mantissa": 1.0088461979953387,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0602409638554218,
+   "power": 40,
+   "mantissa": 1.297457688600668,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.098159509202454,
+   "power": 1,
+   "mantissa": 1.098159509202454,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.098159509202454,
+   "power": 5,
+   "mantissa": 1.5970816981211844,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.098159509202454,
+   "power": 12,
+   "mantissa": 1.5379957070858161,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.098159509202454,
+   "power": 40,
+   "mantissa": 1.3227174551391077,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.150943396226415,
+   "power": 1,
+   "mantissa": 1.150943396226415,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.150943396226415,
+   "power": 5,
+   "mantissa": 1.0098103819115045,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.150943396226415,
+   "power": 12,
+   "mantissa": 1.3507892433591664,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.150943396226415,
+   "power": 40,
+   "mantissa": 1.081231403853683,
+   "exponent": 8
+  },
+  {
+   "ratio": 1.010928961748634,
+   "power": 1,
+   "mantissa": 1.010928961748634,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.010928961748634,
+   "power": 5,
+   "mantissa": 1.055852356073205,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.010928961748634,
+   "power": 12,
+   "mantissa": 1.139325096914575,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.010928961748634,
+   "power": 40,
+   "mantissa": 1.5446338461451279,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.021978021978022,
+   "power": 1,
+   "mantissa": 1.021978021978022,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.021978021978022,
+   "power": 5,
+   "mantissa": 1.1148277773231008,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.021978021978022,
+   "power": 12,
+   "mantissa": 1.2980716792978488,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.021978021978022,
+   "power": 40,
+   "mantissa": 1.1929775023562799,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0331491712707181,
+   "power": 1,
+   "mantissa": 1.0331491712707181,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0331491712707181,
+   "power": 5,
+   "mantissa": 1.1771048749785802,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0331491712707181,
+   "power": 12,
+   "mantissa": 1.4789598358399991,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0331491712707181,
+   "power": 40,
+   "mantissa": 1.8428554486791269,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0558659217877095,
+   "power": 1,
+   "mantissa": 1.0558659217877095,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0558659217877095,
+   "power": 5,
+   "mantissa": 1.312332444622743,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0558659217877095,
+   "power": 12,
+   "mantissa": 1.9200179032904316,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0558659217877095,
+   "power": 40,
+   "mantissa": 1.0996663626059355,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.0909090909090908,
+   "power": 1,
+   "mantissa": 1.0909090909090908,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0909090909090908,
+   "power": 5,
+   "mantissa": 1.5450509465945563,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0909090909090908,
+   "power": 12,
+   "mantissa": 1.420472188307743,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0909090909090908,
+   "power": 40,
+   "mantissa": 1.0148280373248064,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.1395348837209303,
+   "power": 1,
+   "mantissa": 1.1395348837209303,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1395348837209303,
+   "power": 5,
+   "mantissa": 1.9214899718378762,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1395348837209303,
+   "power": 12,
+   "mantissa": 1.1985923515695414,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1395348837209303,
+   "power": 40,
+   "mantissa": 1.451760608691621,
+   "exponent": 7
+  },
+  {
+   "ratio": 1.010204081632653,
+   "power": 1,
+   "mantissa": 1.010204081632653,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.010204081632653,
+   "power": 5,
+   "mantissa": 1.052072320126532,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.010204081632653,
+   "power": 12,
+   "mantissa": 1.129560317635957,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.010204081632653,
+   "power": 40,
+   "mantissa": 1.5009449231804997,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0205128205128204,
+   "power": 1,
+   "mantissa": 1.0205128205128204,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0205128205128204,
+   "power": 5,
+   "mantissa": 1.106859062496969,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0205128205128204,
+   "power": 12,
+   "mantissa": 1.2759145223552484,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0205128205128204,
+   "power": 40,
+   "mantissa": 1.1264414066035289,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0309278350515463,
+   "power": 1,
+   "mantissa": 1.0309278350515463,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0309278350515463,
+   "power": 5,
+   "mantissa": 1.1645049224465585,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0309278350515463,
+   "power": 12,
+   "mantissa": 1.4412495636117175,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0309278350515463,
+   "power": 40,
+   "mantissa": 1.6908326819883919,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0520833333333333,
+   "power": 1,
+   "mantissa": 1.0520833333333333,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0520833333333333,
+   "power": 5,
+   "mantissa": 1.2889934298678185,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0520833333333333,
+   "power": 12,
+   "mantissa": 1.8390845202837185,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0520833333333333,
+   "power": 40,
+   "mantissa": 1.9052222221394215,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0846560846560847,
+   "power": 1,
+   "mantissa": 1.0846560846560847,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0846560846560847,
+   "power": 5,
+   "mantissa": 1.5012751100901311,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0846560846560847,
+   "power": 12,
+   "mantissa": 1.3257898411760882,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0846560846560847,
+   "power": 40,
+   "mantissa": 1.61273233158293,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.1297297297297297,
+   "power": 1,
+   "mantissa": 1.1297297297297297,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1297297297297297,
+   "power": 5,
+   "mantissa": 1.840232890310543,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1297297297297297,
+   "power": 12,
+   "mantissa": 1.080524705432106,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.1297297297297297,
+   "power": 40,
+   "mantissa": 1.0274775433611516,
+   "exponent": 7
+  },
+  {
+   "ratio": 1.0095693779904307,
+   "power": 1,
+   "mantissa": 1.0095693779904307,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0095693779904307,
+   "power": 5,
+   "mantissa": 1.0487714248777436,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0095693779904307,
+   "power": 12,
+   "mantissa": 1.1210733539643911,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0095693779904307,
+   "power": 40,
+   "mantissa": 1.46368211946579,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0192307692307692,
+   "power": 1,
+   "mantissa": 1.0192307692307692,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0192307692307692,
+   "power": 5,
+   "mantissa": 1.0999238771881301,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0192307692307692,
+   "power": 12,
+   "mantissa": 1.2568119794839012,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0192307692307692,
+   "power": 40,
+   "mantissa": 1.071201181398215,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0289855072463767,
+   "power": 1,
+   "mantissa": 1.0289855072463767,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0289855072463767,
+   "power": 5,
+   "mantissa": 1.1535762068666817,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0289855072463767,
+   "power": 12,
+   "mantissa": 1.409000333104728,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0289855072463767,
+   "power": 40,
+   "mantissa": 1.5679792951264533,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.048780487804878,
+   "power": 1,
+   "mantissa": 1.048780487804878,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.048780487804878,
+   "power": 5,
+   "mantissa": 1.2688871353549735,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.048780487804878,
+   "power": 12,
+   "mantissa": 1.7709862377370795,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.048780487804878,
+   "power": 40,
+   "mantissa": 1.6800567934189619,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0792079207920793,
+   "power": 1,
+   "mantissa": 1.0792079207920793,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0792079207920793,
+   "power": 5,
+   "mantissa": 1.4639478992171442,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0792079207920793,
+   "power": 12,
+   "mantissa": 1.2480485907619072,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0792079207920793,
+   "power": 40,
+   "mantissa": 1.3185147230654963,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.121212121212121,
+   "power": 1,
+   "mantissa": 1.121212121212121,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.121212121212121,
+   "power": 5,
+   "mantissa": 1.7718988282550265,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.121212121212121,
+   "power": 12,
+   "mantissa": 1.9734376728261855,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.121212121212121,
+   "power": 40,
+   "mantissa": 1.5182084125965725,
+   "exponent": 6
+  },
+  {
+   "ratio": 1.009009009009009,
+   "power": 1,
+   "mantissa": 1.009009009009009,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.009009009009009,
+   "power": 5,
+   "mantissa": 1.0458640123879954,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.009009009009009,
+   "power": 12,
+   "mantissa": 1.1136289864889155,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.009009009009009,
+   "power": 40,
+   "mantissa": 1.431534290210083,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0180995475113122,
+   "power": 1,
+   "mantissa": 1.0180995475113122,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0180995475113122,
+   "power": 5,
+   "mantissa": 1.0938335052509192,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0180995475113122,
+   "power": 12,
+   "mantissa": 1.240174887824401,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0180995475113122,
+   "power": 40,
+   "mantissa": 1.0246599965781351,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0272727272727273,
+   "power": 1,
+   "mantissa": 1.0272727272727273,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0272727272727273,
+   "power": 5,
+   "mantissa": 1.1440072891816881,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0272727272727273,
+   "power": 12,
+   "mantissa": 1.3811126397985092,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0272727272727273,
+   "power": 40,
+   "mantissa": 1.4668994216387778,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0458715596330275,
+   "power": 1,
+   "mantissa": 1.0458715596330275,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0458715596330275,
+   "power": 5,
+   "mantissa": 1.2513873687382817,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0458715596330275,
+   "power": 12,
+   "mantissa": 1.712932465693444,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0458715596330275,
+   "power": 40,
+   "mantissa": 1.5033986104575536,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0744186046511628,
+   "power": 1,
+   "mantissa": 1.0744186046511628,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0744186046511628,
+   "power": 5,
+   "mantissa": 1.4317513453857884,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0744186046511628,
+   "power": 12,
+   "mantissa": 1.18318387990333,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0744186046511628,
+   "power": 40,
+   "mantissa": 1.103623187061073,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.113744075829384,
+   "power": 1,
+   "mantissa": 1.113744075829384,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.113744075829384,
+   "power": 5,
+   "mantissa": 1.713669372437432,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.113744075829384,
+   "power": 12,
+   "mantissa": 1.8213561982346802,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.113744075829384,
+   "power": 40,
+   "mantissa": 1.1620807442988914,
+   "exponent": 6
+  },
+  {
+   "ratio": 1.0085106382978724,
+   "power": 1,
+   "mantissa": 1.0085106382978724,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0085106382978724,
+   "power": 5,
+   "mantissa": 1.0432836917449875,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0085106382978724,
+   "power": 12,
+   "mantissa": 1.1070463512432003,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0085106382978724,
+   "power": 40,
+   "mantissa": 1.4035224039954068,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.017094017094017,
+   "power": 1,
+   "mantissa": 1.017094017094017,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.017094017094017,
+   "power": 5,
+   "mantissa": 1.0884425176982995,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.017094017094017,
+   "power": 12,
+   "mantissa": 1.225556099501458,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.017094017094017,
+   "power": 40,
+   "mantissa": 1.9698991184911345,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0257510729613735,
+   "power": 1,
+   "mantissa": 1.0257510729613735,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0257510729613735,
+   "power": 5,
+   "mantissa": 1.135559512280544,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0257510729613735,
+   "power": 12,
+   "mantissa": 1.3567622737971738,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0257510729613735,
+   "power": 40,
+   "mantissa": 1.3824492627083793,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0432900432900434,
+   "power": 1,
+   "mantissa": 1.0432900432900434,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0432900432900434,
+   "power": 5,
+   "mantissa": 1.236019474333104,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0432900432900434,
+   "power": 12,
+   "mantissa": 1.6628793959894868,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0432900432900434,
+   "power": 40,
+   "mantissa": 1.3618915208939177,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0701754385964912,
+   "power": 1,
+   "mantissa": 1.0701754385964912,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0701754385964912,
+   "power": 5,
+   "mantissa": 1.4037019288755543,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0701754385964912,
+   "power": 12,
+   "mantissa": 1.1283134272368158,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0701754385964912,
+   "power": 40,
+   "mantissa": 1.8841227196864403,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.1071428571428572,
+   "power": 1,
+   "mantissa": 1.1071428571428572,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1071428571428572,
+   "power": 5,
+   "mantissa": 1.6634827913034753,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1071428571428572,
+   "power": 12,
+   "mantissa": 1.6959535536232477,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1071428571428572,
+   "power": 40,
+   "mantissa": 1.8322997458489705,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.0080645161290323,
+   "power": 1,
+   "mantissa": 1.0080645161290323,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0080645161290323,
+   "power": 5,
+   "mantissa": 1.0409782109045187,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0080645161290323,
+   "power": 12,
+   "mantissa": 1.1011841054829488,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0080645161290323,
+   "power": 40,
+   "mantissa": 1.3789010866081166,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0161943319838056,
+   "power": 1,
+   "mantissa": 1.0161943319838056,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0161943319838056,
+   "power": 5,
+   "mantissa": 1.0836370394791184,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0161943319838056,
+   "power": 12,
+   "mantissa": 1.2126102045450773,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0161943319838056,
+   "power": 40,
+   "mantissa": 1.9013879132369063,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.024390243902439,
+   "power": 1,
+   "mantissa": 1.024390243902439,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.024390243902439,
+   "power": 5,
+   "mantissa": 1.1280469312125987,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.024390243902439,
+   "power": 12,
+   "mantissa": 1.3353195399095996,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.024390243902439,
+   "power": 40,
+   "mantissa": 1.3109536934410457,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.040983606557377,
+   "power": 1,
+   "mantissa": 1.040983606557377,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.040983606557377,
+   "power": 5,
+   "mantissa": 1.2224171983068508,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.040983606557377,
+   "power": 12,
+   "mantissa": 1.6192976416640916,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.040983606557377,
+   "power": 40,
+   "mantissa": 1.2465095780331312,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.066390041493776,
+   "power": 1,
+   "mantissa": 1.066390041493776,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.066390041493776,
+   "power": 5,
+   "mantissa": 1.379051242125905,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.066390041493776,
+   "power": 12,
+   "mantissa": 1.0813417555576361,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.066390041493776,
+   "power": 40,
+   "mantissa": 1.635133601559264,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.1012658227848102,
+   "power": 1,
+   "mantissa": 1.1012658227848102,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1012658227848102,
+   "power": 5,
+   "mantissa": 1.6197978069624592,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.1012658227848102,
+   "power": 12,
+   "mantissa": 1.5910211036971909,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.1012658227848102,
+   "power": 40,
+   "mantissa": 1.4809366285025927,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.0076628352490422,
+   "power": 1,
+   "mantissa": 1.0076628352490422,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0076628352490422,
+   "power": 5,
+   "mantissa": 1.038905883495408,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0076628352490422,
+   "power": 12,
+   "mantissa": 1.095930197692481,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0076628352490422,
+   "power": 40,
+   "mantissa": 1.3570931115104174,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0153846153846153,
+   "power": 1,
+   "mantissa": 1.0153846153846153,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0153846153846153,
+   "power": 5,
+   "mantissa": 1.0793266350833437,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0153846153846153,
+   "power": 12,
+   "mantissa": 1.2010662039130533,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0153846153846153,
+   "power": 40,
+   "mantissa": 1.8417180986813053,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0231660231660231,
+   "power": 1,
+   "mantissa": 1.0231660231660231,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0231660231660231,
+   "power": 5,
+   "mantissa": 1.1213225326924001,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0231660231660231,
+   "power": 12,
+   "mantissa": 1.3162952626329625,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0231660231660231,
+   "power": 40,
+   "mantissa": 1.2497248297834318,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.038910505836576,
+   "power": 1,
+   "mantissa": 1.038910505836576,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.038910505836576,
+   "power": 5,
+   "mantissa": 1.2102934701619448,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.038910505836576,
+   "power": 12,
+   "mantissa": 1.5810210651203427,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.038910505836576,
+   "power": 40,
+   "mantissa": 1.1509740444847893,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.062992125984252,
+   "power": 1,
+   "mantissa": 1.062992125984252,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.062992125984252,
+   "power": 5,
+   "mantissa": 1.3572199590909437,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.062992125984252,
+   "power": 12,
+   "mantissa": 1.0407120300791013,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.062992125984252,
+   "power": 40,
+   "mantissa": 1.439169394096041,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.096,
+   "power": 1,
+   "mantissa": 1.096,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.096,
+   "power": 5,
+   "mantissa": 1.5814401870069765,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.096,
+   "power": 12,
+   "mantissa": 1.502092418511966,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.096,
+   "power": 40,
+   "mantissa": 1.222565644959014,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.0072992700729928,
+   "power": 1,
+   "mantissa": 1.0072992700729928,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0072992700729928,
+   "power": 5,
+   "mantissa": 1.0370330470182938,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0072992700729928,
+   "power": 12,
+   "mantissa": 1.0911946573253584,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0072992700729928,
+   "power": 40,
+   "mantissa": 1.337644689714937,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0146520146520146,
+   "power": 1,
+   "mantissa": 1.0146520146520146,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0146520146520146,
+   "power": 5,
+   "mantissa": 1.0754385748795132,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0146520146520146,
+   "power": 12,
+   "mantissa": 1.1907085284830574,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0146520146520146,
+   "power": 40,
+   "mantissa": 1.7893070823845416,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0220588235294117,
+   "power": 1,
+   "mantissa": 1.0220588235294117,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0220588235294117,
+   "power": 5,
+   "mantissa": 1.1152685600857861,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0220588235294117,
+   "power": 12,
+   "mantissa": 1.2993037820457831,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0220588235294117,
+   "power": 40,
+   "mantissa": 1.1967561823488717,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.037037037037037,
+   "power": 1,
+   "mantissa": 1.037037037037037,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.037037037037037,
+   "power": 5,
+   "mantissa": 1.1994201370181015,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.037037037037037,
+   "power": 12,
+   "mantissa": 1.547145669994876,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.037037037037037,
+   "power": 40,
+   "mantissa": 1.0708057534785114,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0599250936329587,
+   "power": 1,
+   "mantissa": 1.0599250936329587,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0599250936329587,
+   "power": 5,
+   "mantissa": 1.33775280661002,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0599250936329587,
+   "power": 12,
+   "mantissa": 1.005245399544885,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0599250936329587,
+   "power": 40,
+   "mantissa": 1.282085473201025,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.091254752851711,
+   "power": 1,
+   "mantissa": 1.091254752851711,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.091254752851711,
+   "power": 5,
+   "mantissa": 1.5475002976348327,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.091254752851711,
+   "power": 12,
+   "mantissa": 1.4258826456426779,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.091254752851711,
+   "power": 40,
+   "mantissa": 1.0277700348235401,
+   "exponent": 5
+  },
+  {
+   "ratio": 1.0069686411149825,
+   "power": 1,
+   "mantissa": 1.0069686411149825,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0069686411149825,
+   "power": 5,
+   "mantissa": 1.0353322210812004,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0069686411149825,
+   "power": 12,
+   "mantissa": 1.0869044135258892,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0069686411149825,
+   "power": 40,
+   "mantissa": 1.3201942622119132,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.013986013986014,
+   "power": 1,
+   "mantissa": 1.013986013986014,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.013986013986014,
+   "power": 5,
+   "mantissa": 1.0719137054953454,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.013986013986014,
+   "power": 12,
+   "mantissa": 1.181363578043167,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.013986013986014,
+   "power": 40,
+   "mantissa": 1.7429245643986204,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0210526315789474,
+   "power": 1,
+   "mantissa": 1.0210526315789474,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0210526315789474,
+   "power": 5,
+   "mantissa": 1.1097895852467938,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0210526315789474,
+   "power": 12,
+   "mantissa": 1.28403702796907,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0210526315789474,
+   "power": 40,
+   "mantissa": 1.1505226248745104,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0353356890459364,
+   "power": 1,
+   "mantissa": 1.0353356890459364,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0353356890459364,
+   "power": 5,
+   "mantissa": 1.1896136099409262,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0353356890459364,
+   "power": 12,
+   "mantissa": 1.5169603099126001,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0353356890459364,
+   "power": 40,
+   "mantissa": 1.00273783487652,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0571428571428572,
+   "power": 1,
+   "mantissa": 1.0571428571428572,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0571428571428572,
+   "power": 5,
+   "mantissa": 1.3202871565419172,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0571428571428572,
+   "power": 12,
+   "mantissa": 1.9480681980193808,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0571428571428572,
+   "power": 40,
+   "mantissa": 1.1541365683167413,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.0869565217391304,
+   "power": 1,
+   "mantissa": 1.0869565217391304,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0869565217391304,
+   "power": 5,
+   "mantissa": 1.5172629861397997,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0869565217391304,
+   "power": 12,
+   "mantissa": 1.359928502545996,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0869565217391304,
+   "power": 40,
+   "mantissa": 1.7553629336218988,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.0066666666666666,
+   "power": 1,
+   "mantissa": 1.0066666666666666,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0066666666666666,
+   "power": 5,
+   "mantissa": 1.0337807506304524,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0066666666666666,
+   "power": 12,
+   "mantissa": 1.0829995068075098,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0066666666666666,
+   "power": 40,
+   "mantissa": 1.3044502775195452,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0133779264214047,
+   "power": 1,
+   "mantissa": 1.0133779264214047,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0133779264214047,
+   "power": 5,
+   "mantissa": 1.068703424168056,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0133779264214047,
+   "power": 12,
+   "mantissa": 1.1728899962364885,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0133779264214047,
+   "power": 40,
+   "mantissa": 1.7016005102136365,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0201342281879195,
+   "power": 1,
+   "mantissa": 1.0201342281879195,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0201342281879195,
+   "power": 5,
+   "mantissa": 1.1048074589621122,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0201342281879195,
+   "power": 12,
+   "mantissa": 1.270245995312134,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0201342281879195,
+   "power": 40,
+   "mantissa": 1.109846164825853,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0337837837837838,
+   "power": 1,
+   "mantissa": 1.0337837837837838,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0337837837837838,
+   "power": 5,
+   "mantissa": 1.1807245059315559,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0337837837837838,
+   "power": 12,
+   "mantissa": 1.4898981643380833,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0337837837837838,
+   "power": 40,
+   "mantissa": 1.8886810429359895,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0546075085324231,
+   "power": 1,
+   "mantissa": 1.0546075085324231,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0546075085324231,
+   "power": 5,
+   "mantissa": 1.3045306741241383,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0546075085324231,
+   "power": 12,
+   "mantissa": 1.892737160700468,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0546075085324231,
+   "power": 40,
+   "mantissa": 1.0484419170023915,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.0830449826989619,
+   "power": 1,
+   "mantissa": 1.0830449826989619,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0830449826989619,
+   "power": 5,
+   "mantissa": 1.4901585327832183,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0830449826989619,
+   "power": 12,
+   "mantissa": 1.3023506820498585,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0830449826989619,
+   "power": 40,
+   "mantissa": 1.5196368242104976,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.0063897763578276,
+   "power": 1,
+   "mantissa": 1.0063897763578276,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0063897763578276,
+   "power": 5,
+   "mantissa": 1.0323597914512015,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0063897763578276,
+   "power": 12,
+   "mantissa": 1.0794302756768754,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0063897763578276,
+   "power": 40,
+   "mantissa": 1.2901750817090123,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0128205128205128,
+   "power": 1,
+   "mantissa": 1.0128205128205128,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0128205128205128,
+   "power": 5,
+   "mantissa": 1.0657674275251807,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0128205128205128,
+   "power": 12,
+   "mantissa": 1.1651715266188518,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0128205128205128,
+   "power": 40,
+   "mantissa": 1.664560344319264,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0192926045016077,
+   "power": 1,
+   "mantissa": 1.0192926045016077,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0192926045016077,
+   "power": 5,
+   "mantissa": 1.1002575717057843,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0192926045016077,
+   "power": 12,
+   "mantissa": 1.2577272726468278,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0192926045016077,
+   "power": 40,
+   "mantissa": 1.073803788754909,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0323624595469256,
+   "power": 1,
+   "mantissa": 1.0323624595469256,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0323624595469256,
+   "power": 5,
+   "mantissa": 1.172630046955462,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0323624595469256,
+   "power": 12,
+   "mantissa": 1.4655020948991322,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0323624595469256,
+   "power": 40,
+   "mantissa": 1.7875497992603513,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0522875816993464,
+   "power": 1,
+   "mantissa": 1.0522875816993464,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0522875816993464,
+   "power": 5,
+   "mantissa": 1.290245122752532,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0522875816993464,
+   "power": 12,
+   "mantissa": 1.843373511503608,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0522875816993464,
+   "power": 40,
+   "mantissa": 1.920073338721955,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0794701986754967,
+   "power": 1,
+   "mantissa": 1.0794701986754967,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0794701986754967,
+   "power": 5,
+   "mantissa": 1.465727666679577,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0794701986754967,
+   "power": 12,
+   "mantissa": 1.2516931907583415,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0794701986754967,
+   "power": 40,
+   "mantissa": 1.3313930997035612,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.0061349693251533,
+   "power": 1,
+   "mantissa": 1.0061349693251533,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0061349693251533,
+   "power": 5,
+   "mantissa": 1.031053541274169,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0061349693251533,
+   "power": 12,
+   "mantissa": 1.0761552376145442,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0061349693251533,
+   "power": 40,
+   "mantissa": 1.2771730498814502,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0123076923076924,
+   "power": 1,
+   "mantissa": 1.0123076923076924,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0123076923076924,
+   "power": 5,
+   "mantissa": 1.0630720130550744,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0123076923076924,
+   "power": 12,
+   "mantissa": 1.158111685310441,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0123076923076924,
+   "power": 40,
+   "mantissa": 1.6311784636487972,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0185185185185186,
+   "power": 1,
+   "mantissa": 1.0185185185185186,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0185185185185186,
+   "power": 5,
+   "mantissa": 1.0960860446548302,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0185185185185186,
+   "power": 12,
+   "mantissa": 1.2463130889209153,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0185185185185186,
+   "power": 40,
+   "mantissa": 1.0416628871398403,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.031055900621118,
+   "power": 1,
+   "mantissa": 1.031055900621118,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.031055900621118,
+   "power": 5,
+   "mantissa": 1.1652283971523862,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.031055900621118,
+   "power": 12,
+   "mantissa": 1.4433994786568987,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.031055900621118,
+   "power": 40,
+   "mantissa": 1.6992547189574512,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0501567398119123,
+   "power": 1,
+   "mantissa": 1.0501567398119123,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0501567398119123,
+   "power": 5,
+   "mantissa": 1.277234438045474,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0501567398119123,
+   "power": 12,
+   "mantissa": 1.7990759077335616,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0501567398119123,
+   "power": 40,
+   "mantissa": 1.7705368408041688,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0761904761904761,
+   "power": 1,
+   "mantissa": 1.0761904761904761,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0761904761904761,
+   "power": 5,
+   "mantissa": 1.4435961730035567,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0761904761904761,
+   "power": 12,
+   "mantissa": 1.2068123260708643,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0761904761904761,
+   "power": 40,
+   "mantissa": 1.1788153811670339,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.0058997050147493,
+   "power": 1,
+   "mantissa": 1.0058997050147493,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0058997050147493,
+   "power": 5,
+   "mantissa": 1.029848649812936,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0058997050147493,
+   "power": 12,
+   "mantissa": 1.0731394724407612,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0058997050147493,
+   "power": 40,
+   "mantissa": 1.2652817139021326,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0118343195266273,
+   "power": 1,
+   "mantissa": 1.0118343195266273,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0118343195266273,
+   "power": 5,
+   "mantissa": 1.0605887812203034,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0118343195266273,
+   "power": 12,
+   "mantissa": 1.1516297337735946,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0118343195266273,
+   "power": 40,
+   "mantissa": 1.600944332867178,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0178041543026706,
+   "power": 1,
+   "mantissa": 1.0178041543026706,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0178041543026706,
+   "power": 5,
+   "mantissa": 1.0922475918300423,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0178041543026706,
+   "power": 12,
+   "mantissa": 1.235863853110037,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0178041543026706,
+   "power": 40,
+   "mantissa": 1.012835164596417,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0298507462686568,
+   "power": 1,
+   "mantissa": 1.0298507462686568,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0298507462686568,
+   "power": 5,
+   "mantissa": 1.158434385740225,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0298507462686568,
+   "power": 12,
+   "mantissa": 1.4232836369563489,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0298507462686568,
+   "power": 40,
+   "mantissa": 1.6215917485679945,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0481927710843373,
+   "power": 1,
+   "mantissa": 1.0481927710843373,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0481927710843373,
+   "power": 5,
+   "mantissa": 1.265335816185941,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0481927710843373,
+   "power": 12,
+   "mantissa": 1.759113748604288,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0481927710843373,
+   "power": 40,
+   "mantissa": 1.642806522092031,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0731707317073171,
+   "power": 1,
+   "mantissa": 1.0731707317073171,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0731707317073171,
+   "power": 5,
+   "mantissa": 1.4234561687380034,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0731707317073171,
+   "power": 12,
+   "mantissa": 1.166798444652047,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0731707317073171,
+   "power": 40,
+   "mantissa": 1.0534957987096354,
+   "exponent": 4
+  },
+  {
+   "ratio": 1.0056818181818181,
+   "power": 1,
+   "mantissa": 1.0056818181818181,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0056818181818181,
+   "power": 5,
+   "mantissa": 1.0287337609691543,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0056818181818181,
+   "power": 12,
+   "mantissa": 1.0703533744303677,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0056818181818181,
+   "power": 40,
+   "mantissa": 1.254365041379071,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0113960113960114,
+   "power": 1,
+   "mantissa": 1.0113960113960114,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0113960113960114,
+   "power": 5,
+   "mantissa": 1.0582936321541974,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0113960113960114,
+   "power": 12,
+   "mantissa": 1.1456575963622053,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0113960113960114,
+   "power": 40,
+   "mantissa": 1.5734373804457484,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0171428571428571,
+   "power": 1,
+   "mantissa": 1.0171428571428571,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0171428571428571,
+   "power": 5,
+   "mantissa": 1.088703873533837,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0171428571428571,
+   "power": 12,
+   "mantissa": 1.226262488837889,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0171428571428571,
+   "power": 40,
+   "mantissa": 1.9736863834214298,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.028735632183908,
+   "power": 1,
+   "mantissa": 1.028735632183908,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.028735632183908,
+   "power": 5,
+   "mantissa": 1.152176235906895,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.028735632183908,
+   "power": 12,
+   "mantissa": 1.4048999348677742,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.028735632183908,
+   "power": 40,
+   "mantissa": 1.5528207014719855,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.046376811594203,
+   "power": 1,
+   "mantissa": 1.046376811594203,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.046376811594203,
+   "power": 5,
+   "mantissa": 1.2544129654119358,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.046376811594203,
+   "power": 12,
+   "mantissa": 1.7228889356786001,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.046376811594203,
+   "power": 40,
+   "mantissa": 1.5327251440244165,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0703812316715542,
+   "power": 1,
+   "mantissa": 1.0703812316715542,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0703812316715542,
+   "power": 5,
+   "mantissa": 1.4050520965522062,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0703812316715542,
+   "power": 12,
+   "mantissa": 1.130919857797407,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0703812316715542,
+   "power": 40,
+   "mantissa": 1.898669751694135,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.0054794520547945,
+   "power": 1,
+   "mantissa": 1.0054794520547945,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0054794520547945,
+   "power": 5,
+   "mantissa": 1.0276991539067604,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0054794520547945,
+   "power": 12,
+   "mantissa": 1.0677716786687785,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0054794520547945,
+   "power": 40,
+   "mantissa": 1.244308282192513,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.010989010989011,
+   "power": 1,
+   "mantissa": 1.010989010989011,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.010989010989011,
+   "power": 5,
+   "mantissa": 1.0561659817931066,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.010989010989011,
+   "power": 12,
+   "mantissa": 1.1401374740254777,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.010989010989011,
+   "power": 40,
+   "mantissa": 1.548308154061292,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0165289256198347,
+   "power": 1,
+   "mantissa": 1.0165289256198347,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0165289256198347,
+   "power": 5,
+   "mantissa": 1.0854222142746806,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0165289256198347,
+   "power": 12,
+   "mantissa": 1.2174100803942585,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0165289256198347,
+   "power": 40,
+   "mantissa": 1.9265915223730599,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0277008310249307,
+   "power": 1,
+   "mantissa": 1.0277008310249307,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0277008310249307,
+   "power": 5,
+   "mantissa": 1.1463930343124227,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0277008310249307,
+   "power": 12,
+   "mantissa": 1.3880352406708965,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0277008310249307,
+   "power": 40,
+   "mantissa": 1.4915517044141855,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0446927374301676,
+   "power": 1,
+   "mantissa": 1.0446927374301676,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0446927374301676,
+   "power": 5,
+   "mantissa": 1.2443509330655953,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0446927374301676,
+   "power": 12,
+   "mantissa": 1.689907395997608,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0446927374301676,
+   "power": 40,
+   "mantissa": 1.437086901375067,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0677966101694916,
+   "power": 1,
+   "mantissa": 1.0677966101694916,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0677966101694916,
+   "power": 5,
+   "mantissa": 1.3881701103014268,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0677966101694916,
+   "power": 12,
+   "mantissa": 1.0985819472318212,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0677966101694916,
+   "power": 40,
+   "mantissa": 1.7236596910133657,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.0052910052910053,
+   "power": 1,
+   "mantissa": 1.0052910052910053,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0052910052910053,
+   "power": 5,
+   "mantissa": 1.0267364589506096,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0052910052910053,
+   "power": 12,
+   "mantissa": 1.0653726938382904,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0052910052910053,
+   "power": 40,
+   "mantissa": 1.235013972812002,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0106100795755968,
+   "power": 1,
+   "mantissa": 1.0106100795755968,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0106100795755968,
+   "power": 5,
+   "mantissa": 1.05418814343129,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0106100795755968,
+   "power": 12,
+   "mantissa": 1.1350199775502037,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0106100795755968,
+   "power": 40,
+   "mantissa": 1.525263995907356,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0159574468085106,
+   "power": 1,
+   "mantissa": 1.0159574468085106,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0159574468085106,
+   "power": 5,
+   "mantissa": 1.0823745944315388,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0159574468085106,
+   "power": 12,
+   "mantissa": 1.2092224897293697,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0159574468085106,
+   "power": 40,
+   "mantissa": 1.883738956941054,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0267379679144386,
+   "power": 1,
+   "mantissa": 1.0267379679144386,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0267379679144386,
+   "power": 5,
+   "mantissa": 1.1410327528591506,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0267379679144386,
+   "power": 12,
+   "mantissa": 1.3725098376716531,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0267379679144386,
+   "power": 40,
+   "mantissa": 1.4366629470269925,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0431266846361187,
+   "power": 1,
+   "mantissa": 1.0431266846361187,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0431266846361187,
+   "power": 5,
+   "mantissa": 1.2350520959080125,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0431266846361187,
+   "power": 12,
+   "mantissa": 1.6597575957819768,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0431266846361187,
+   "power": 40,
+   "mantissa": 1.353387698946448,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.0653950953678475,
+   "power": 1,
+   "mantissa": 1.0653950953678475,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0653950953678475,
+   "power": 5,
+   "mantissa": 1.3726299342089894,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0653950953678475,
+   "power": 12,
+   "mantissa": 1.0692969352078783,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0653950953678475,
+   "power": 40,
+   "mantissa": 1.5752073833092484,
+   "exponent": 3
+  },
+  {
+   "ratio": 1.0051150895140666,
+   "power": 1,
+   "mantissa": 1.0051150895140666,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0051150895140666,
+   "power": 5,
+   "mantissa": 1.0258384307232342,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0051150895140666,
+   "power": 12,
+   "mantissa": 1.0631376921284659,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0051150895140666,
+   "power": 40,
+   "mantissa": 1.226398806444008,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0102564102564102,
+   "power": 1,
+   "mantissa": 1.0102564102564102,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0102564102564102,
+   "power": 5,
+   "mantissa": 1.0523448353610763,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0102564102564102,
+   "power": 12,
+   "mantissa": 1.130262653104654,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0102564102564102,
+   "power": 40,
+   "mantissa": 1.5040580276081832,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0154241645244215,
+   "power": 1,
+   "mantissa": 1.0154241645244215,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0154241645244215,
+   "power": 5,
+   "mantissa": 1.0795368498371236,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0154241645244215,
+   "power": 12,
+   "mantissa": 1.2016277012419325,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0154241645244215,
+   "power": 40,
+   "mantissa": 1.8445896693236428,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0258397932816536,
+   "power": 1,
+   "mantissa": 1.0258397932816536,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0258397932816536,
+   "power": 5,
+   "mantissa": 1.1360506871652334,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0258397932816536,
+   "power": 12,
+   "mantissa": 1.3581711496819067,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0258397932816536,
+   "power": 40,
+   "mantissa": 1.3872402275691662,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.0416666666666667,
+   "power": 1,
+   "mantissa": 1.0416666666666667,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0416666666666667,
+   "power": 5,
+   "mantissa": 1.2264330200697664,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0416666666666667,
+   "power": 12,
+   "mantissa": 1.6320941327229255,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.0416666666666667,
+   "power": 40,
+   "mantissa": 1.279648485726609,
+   "exponent": 2
+  },
+  {
+   "ratio": 1.063157894736842,
+   "power": 1,
+   "mantissa": 1.063157894736842,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.063157894736842,
+   "power": 5,
+   "mantissa": 1.358278550381063,
+   "exponent": 0
+  },
+  {
+   "ratio": 1.063157894736842,
+   "power": 12,
+   "mantissa": 1.0426612326292686,
+   "exponent": 1
+  },
+  {
+   "ratio": 1.063157894736842,
+   "power": 40,
+   "mantissa": 1.4481740223871074,
+   "exponent": 3
+  }
+ ]
+}

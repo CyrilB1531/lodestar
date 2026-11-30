@@ -601,11 +601,13 @@ internal static class LeastSquares
         return inverse;
     }
 
-    /// <summary>The diagonal of the covariance, scaled, square-rooted.</summary>
-    public static double[] StandardErrors(
-        double[] inverseUpper, int parameterCount, double dispersion)
+    /// <summary>
+    /// The squared norms of <c>R⁻¹</c>'s rows, the covariance's diagonal before its dispersion: a caller holds the two as
+    /// factors, so the tail does not amplify their product's rounding (#1858).
+    /// </summary>
+    public static double[] SquaredNorms(double[] inverseUpper, int parameterCount)
     {
-        var errors = new double[parameterCount];
+        var norms = new double[parameterCount];
         for (int i = 0; i < parameterCount; i++)
         {
             double total = 0.0;
@@ -615,9 +617,9 @@ internal static class LeastSquares
                 total += value * value;
             }
 
-            errors[i] = Math.Sqrt(total * dispersion);
+            norms[i] = total;
         }
 
-        return errors;
+        return norms;
     }
 }

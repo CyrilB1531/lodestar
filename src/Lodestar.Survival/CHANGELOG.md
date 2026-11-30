@@ -27,6 +27,7 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 
 ### Fixed
 
+- The Cox, AFT and parametric summaries read each p-value at the estimate over the root of its variance, and `KaplanMeier.CompareAt` and `ParametricSurvival.CompareAt` theirs at the gap over a variance whose two quotients and sum are held past a double, where they read it over the rounded standard error or variance and erred by up to 670 ulps across the far-tail tests and the grid in [#1858's spec](https://github.com/CyrilB1531/lodestar/blob/main/docs/superpowers/specs/2026-11-30_1858_one-restriction-root-var-exact-power.md#settled); `CompareAt`'s statistic, `gap²` over that held variance, is now rounded once from the held quotient and moves by up to 2 ulps. ([#1858](https://github.com/CyrilB1531/lodestar/issues/1858))
 - The Cox, AFT and parametric summaries read their two-sided normal p-values off the normal tail rather than the chi-squared tail of `z²`. ([#1218](https://github.com/CyrilB1531/lodestar/issues/1218))
 - The Cox, AFT and parametric summaries read each p-value off the normal tail of the estimate over its standard error held past a double, where they formed that ratio in doubles. ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854))
 - `KaplanMeier.CompareAt` and `ParametricSurvival.CompareAt` read their p-value off the normal tail of the gap over its error held past a double, where they formed that ratio in doubles. ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854))

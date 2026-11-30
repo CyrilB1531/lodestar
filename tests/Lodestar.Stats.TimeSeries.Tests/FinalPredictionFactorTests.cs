@@ -1,52 +1,89 @@
-using System.Numerics;
+using System.Text.Json;
+using Lodestar.Stats.TimeSeries.Tests.Oracles;
 using Xunit;
 
 namespace Lodestar.Stats.TimeSeries.Tests;
 
 /// <summary>
-/// The final prediction error's <c>((T + m)/(T − m))^K</c> past the doubles, the exact power of the given double rounded
-/// once: main's K chained products erred by up to 89 ulps over #1854's grid of 2,116 such powers.
+/// The final prediction error's <c>((T + m)/(T − m))^K</c>, the exact power of the given double rounded once for every K
+/// (#1861): main kept <c>Math.Pow</c>'s bits where they were finite, which glibc's sets one ulp off on the first five
+/// cases below, and its K chained products past them erred by up to 89 ulps over #1854's grid of 2,116 powers.
 /// </summary>
 public sealed class FinalPredictionFactorTests
 {
-    public static TheoryData<double, int> Powers => new()
-    {
-        { 3.0, 660 },
-        { 1983.0 / 663.0, 660 },
-        { 5000.0 / 1000.0, 2000 },
-        { 4100.0 / 1100.0, 1500 },
-        { 1.01, 80_000 },
-        { 1e300, 7 },
-        { 1.5, 2000 },
-    };
-
+    /// <summary>Each mantissa and exponent is Python's <c>Fraction(ratio)**power</c>, rounded once to nearest, ties to even.</summary>
     [Theory]
-    [MemberData(nameof(Powers))]
-    public void A_factor_past_the_doubles_is_the_exact_power_rounded_once(double ratio, int power)
+    [InlineData(41.0, 10, 1.4902145417830415, 53L)]
+    [InlineData(1.0740740740740742, 10, 1.0216740007694953, 1L)]
+    [InlineData(1.0930232558139534, 20, 1.4809079200946051, 2L)]
+    [InlineData(2.6129032258064515, 50, 1.2164564105288487, 69L)]
+    [InlineData(1.3255813953488371, 50, 1.2581142788561912, 20L)]
+    [InlineData(3.0, 600, 1.969050937233332, 950L)]
+    [InlineData(1.0001, 1000, 1.1051653926032206, 0L)]
+    [InlineData(0.5, 3, 1.0, -3L)]
+    [InlineData(-1.5, 3, -1.6875, 1L)]
+    [InlineData(5e-324, 2, 1.0, -2148L)]
+    [InlineData(1.75, 0, 1.0, 0L)]
+    [InlineData(3.0, 660, 1.0535439329063434, 1046L)]
+    [InlineData(2.990950226244344, 660, 1.147564621469622, 1043L)]
+    [InlineData(5.0, 2000, 1.810251033812138, 4643L)]
+    [InlineData(3.727272727272727, 1500, 1.1333386167048223, 2847L)]
+    [InlineData(1e300, 7, 1.0345470533514889, 6976L)]
+    [InlineData(1.5, 2000, 1.898686140082599, 1169L)]
+    [InlineData(1.01, 80_000, 1.3411198456043019, 1148L)]
+    public void The_factor_is_the_exact_power_rounded_once(double ratio, int power, double mantissa, long exponent)
     {
-        Assert.True(double.IsInfinity(Math.Pow(ratio, power)), $"{ratio}^{power}");
-
-        (double mantissa, long exponent) = VectorAutoregression.Split(ratio, power);
-        (double expected, long expectedExponent, bool clear) = Exact(ratio, power);
-
-        // The double-double power errs by about K·2^-104 before its last rounding, each squaring doubling what it
-        // carries; a power farther than K·2^-100 from a midpoint must then round as the exact one does.
-        Assert.True(clear, $"{ratio}^{power} lies too near a midpoint for equality to be owed");
-        Assert.Equal(expectedExponent, exponent);
-        Assert.Equal(expected, mantissa);
+        Assert.Equal((mantissa, exponent), VectorAutoregression.Split(ratio, power));
     }
 
-    /// <summary>Where Math.Pow is finite its own bits are kept, moved apart exactly.</summary>
-    [Theory]
-    [InlineData(3.0, 600)]
-    [InlineData(1.0001, 1000)]
-    [InlineData(0.5, 3)]
-    public void A_finite_factor_keeps_math_pow_bits(double ratio, int power)
+    /// <summary>
+    /// Every case of <c>tests/oracles/stats_var_power.json</c>, Python's <c>Fraction(ratio) ** power</c> rounded once,
+    /// bit for bit: 801 ratios <c>Fit</c> forms on 2 to 400 rows at powers to 40, the overflow boundary of those that
+    /// leave the doubles by 4,000, and the five cases glibc's <c>pow</c> rounds wrong.
+    /// </summary>
+    [Fact]
+    public void Every_corpus_power_is_the_exact_power_rounded_once()
     {
-        (double mantissa, long exponent) = VectorAutoregression.Split(ratio, power);
+        using JsonDocument document = StatsCorpus.Load("stats_var_power.json");
+        int replayed = 0;
+        foreach (JsonElement frozen in document.RootElement.GetProperty("cases").EnumerateArray())
+        {
+            double ratio = frozen.GetProperty("ratio").GetDouble();
+            int power = frozen.GetProperty("power").GetInt32();
 
-        Assert.Equal(Math.Pow(ratio, power), Math.ScaleB(mantissa, (int)exponent));
-        Assert.InRange(mantissa, 1.0, 2.0);
+            Assert.True(
+                (frozen.GetProperty("mantissa").GetDouble(), frozen.GetProperty("exponent").GetInt64()) == VectorAutoregression.Split(ratio, power),
+                $"{ratio:R}^{power}");
+            replayed++;
+        }
+
+        Assert.Equal(801, replayed);
+    }
+
+    /// <summary>A zero or NaN ratio reads <c>Math.Pow</c>, exact there; a negative power, no count of variables, is refused.</summary>
+    [Fact]
+    public void A_zero_or_nan_ratio_reads_math_pow_and_a_negative_power_is_refused()
+    {
+        Assert.Equal((0.0, 0L), VectorAutoregression.Split(0.0, 3));
+        Assert.Equal((1.0, 0L), VectorAutoregression.Split(0.0, 0));
+        Assert.True(double.IsNegative(VectorAutoregression.Split(-0.0, 3).Mantissa));
+        Assert.True(double.IsNaN(VectorAutoregression.Split(double.NaN, 3).Mantissa));
+        Assert.Equal((1.0, 0L), VectorAutoregression.Split(double.NaN, 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => VectorAutoregression.Split(2.0, -1));
+    }
+
+    /// <summary>Every ratio to the power 0 reads <c>(1, 0)</c>, an infinite one too, as <c>Math.Pow</c> and main read it.</summary>
+    [Theory]
+    [InlineData(double.PositiveInfinity)]
+    [InlineData(double.NegativeInfinity)]
+    [InlineData(double.NaN)]
+    [InlineData(0.0)]
+    [InlineData(5e-324)]
+    [InlineData(3.0)]
+    [InlineData(-3.0)]
+    public void Every_ratio_to_the_power_zero_reads_one(double ratio)
+    {
+        Assert.Equal((1.0, 0L), VectorAutoregression.Split(ratio, 0));
     }
 
     /// <summary>
@@ -102,37 +139,5 @@ public sealed class FinalPredictionFactorTests
         (double mantissa, _) = VectorAutoregression.Split(double.NegativeInfinity, power);
 
         Assert.Equal(expected, mantissa);
-    }
-
-    /// <summary>
-    /// <c>ratio^power</c> as <c>m·2^e</c>, <c>m</c> in <c>[1, 2)</c>: the integer power's top 53 bits, rounded once to
-    /// nearest with ties to even over every bit below them, and a mantissa that rounds up to 2 renormalized; and
-    /// whether the exact power lies farther than <c>K·2^-100</c>, relatively, from the nearest midpoint.
-    /// </summary>
-    private static (double Mantissa, long Exponent, bool Clear) Exact(double ratio, int power)
-    {
-        long bits = BitConverter.DoubleToInt64Bits(ratio);
-        int field = (int)((bits >> 52) & 0x7FF);
-        var significand = new BigInteger((bits & ((1L << 52) - 1)) | (1L << 52));
-        long scale = (long)(field - 1075) * power;
-        BigInteger whole = BigInteger.Pow(significand, power);
-        long length = whole.GetBitLength();
-        int shift = (int)(length - 53);
-        BigInteger top = whole >> shift;
-        BigInteger rest = whole - (top << shift);
-        BigInteger half = BigInteger.One << (shift - 1);
-        bool clear = BigInteger.Abs(rest - half) << 47 > new BigInteger(power) << shift;
-        if (rest > half || (rest == half && !top.IsEven))
-        {
-            top += 1;
-        }
-
-        if (top == BigInteger.One << 53)
-        {
-            top >>= 1;
-            length++;
-        }
-
-        return (Math.ScaleB((double)top, -52), length - 1 + scale, clear);
     }
 }

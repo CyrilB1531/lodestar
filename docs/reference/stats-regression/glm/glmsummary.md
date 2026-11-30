@@ -41,8 +41,8 @@ double stillMoving = fit.DevianceChange;       // => 1.8272381600430005E-06
 **Remarks** — **there is no public constructor.** A summary is what
 [`GeneralizedLinearModel.Fit`](generalizedlinearmodel-fit.md) returns, and the arithmetic between
 the lists is the invariant that makes it one: `ZStatistics[j]` is `Coefficients[j] /
-StandardErrors[j]`, and `PValues[j]` is the two-sided normal tail beyond `|z|`, the quotient held past a double so the
-far tail keeps its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+StandardErrors[j]`, and `PValues[j]` is the two-sided normal tail beyond `|z|`, read at the coefficient over the root of
+its variance held past a double, the root not rounded first, so the far tail keeps its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)).
 
 **A `Converged` of `false` does not mean the numbers are missing — it means they should not be
 trusted.** The design above separates perfectly: every `y = 1` sits above every `y = 0`, so the

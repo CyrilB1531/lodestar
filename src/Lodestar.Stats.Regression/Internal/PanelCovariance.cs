@@ -22,14 +22,18 @@ internal readonly record struct PanelCovarianceSpec(
 /// <summary><c>linearmodels.panel.covariance</c>'s estimators over a regression's rows.</summary>
 internal static class PanelCovariance
 {
-    /// <summary>The coefficients' covariance, the bandwidth a kernel covariance used, and the most rank it can hold.</summary>
+    /// <summary>
+    /// The coefficients' covariance, the bandwidth a kernel covariance used, the most rank it can hold, and, for the
+    /// unadjusted one, each variance as <c>(X'X)⁻¹ⱼⱼ·RSS/(n − extra − k)</c> debiased and <c>(X'X)⁻¹ⱼⱼ·RSS/(n − extra)</c>
+    /// otherwise, held past a double (#1858).
+    /// </summary>
     /// <remarks>
     /// Every estimator scales by <c>n / (n − extra − k)</c> when debiased and <c>n / (n − extra)</c> otherwise. The clustered
     /// one takes no <c>G/(G−1)</c> factor, and two ways are <c>S₀ + S₁ − S₀₁</c>; Driscoll-Kraay sums the scores by period,
     /// applies the kernel over periods and scales by <c>T/n</c>.
     /// </remarks>
     /// <exception cref="ArgumentException">A Bartlett or Parzen bandwidth reaches past the periods, which the reference refuses.</exception>
-    public static (double[] Covariance, int? Bandwidth, int LargestRank) Estimate(
+    public static (double[] Covariance, int? Bandwidth, int LargestRank, (double High, double Low)[]? Held) Estimate(
         double[] x, int k, double[] residuals, PanelCovarianceSpec spec)
     {
         int n = residuals.Length;
@@ -45,9 +49,15 @@ internal static class PanelCovariance
             }
 
             double[] unadjusted = IvCore.Invert(xx, k);
+            var held = new (double High, double Low)[k];
+            for (int j = 0; j < k; j++)
+            {
+                held[j] = SquaredRatioTail.HeldProduct(unadjusted[(j * k) + j], rss, effective);
+            }
+
             Scale(unadjusted, scale * rss / n);
             Dense.Symmetrise(unadjusted, k);
-            return (unadjusted, null, k);
+            return (unadjusted, null, k, held);
         }
 
         double[] scores = Scores(x, k, residuals);
@@ -58,7 +68,7 @@ internal static class PanelCovariance
         double[] covariance = Dense.Multiply(Dense.Multiply(bread, meat, k, k, k), bread, k, k, k);
         Scale(covariance, 1.0 / n);
         Dense.Symmetrise(covariance, k);
-        return (covariance, bandwidth, largestRank);
+        return (covariance, bandwidth, largestRank, null);
     }
 
     /// <summary>The meat, its bandwidth, and how many directions its score sums span at most (see <see cref="Estimate"/>).</summary>

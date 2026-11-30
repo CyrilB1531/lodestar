@@ -50,18 +50,22 @@ public static class TTest
             return Undefined(alternative);
         }
 
-        (double meanA, double varianceA) = MeanAndVariance(x);
-        (double meanB, double varianceB) = MeanAndVariance(y);
+        (double meanA, double varianceA, double squaresA) = MeanAndVariance(x);
+        (double meanB, double varianceB, double squaresB) = MeanAndVariance(y);
         int n = x.Length;
         int m = y.Length;
 
         double standardError;
         double df;
+        // The standard error's square from the sums of squares and the counts, held as two doubles so the p-value reads
+        // neither its divisions' rounding nor its root's (#1858).
+        DoubleDouble held;
         if (variance == Variance.Equal)
         {
             // From the sums of squares, not (n − 1)·variance: a one-value sample adds none rather than 0·NaN.
-            double pooled = (SumOfSquares(x, meanA) + SumOfSquares(y, meanB)) / (n + m - 2);
+            double pooled = (squaresA + squaresB) / (n + m - 2);
             standardError = Math.Sqrt(pooled * ((1.0 / n) + (1.0 / m)));
+            held = ((double)(n + m) * DoubleDouble.Sum(squaresA, squaresB)) / (m * DoubleDouble.Product(n + m - 2, n));
             df = n + m - 2;
         }
         else
@@ -69,6 +73,8 @@ public static class TTest
             double termA = varianceA / n;
             double termB = varianceB / m;
             standardError = Math.Sqrt(termA + termB);
+            held = (new DoubleDouble(squaresA, 0.0) / DoubleDouble.Product(n - 1, n))
+                + (new DoubleDouble(squaresB, 0.0) / DoubleDouble.Product(m - 1, m));
 
             // Welch-Satterthwaite. The denominator divides by n-1 and m-1; a one-value sample makes it NaN, and the
             // substitution below one, as scipy's does.
@@ -89,7 +95,7 @@ public static class TTest
         }
 
         double difference = meanA - meanB;
-        return Build(difference, difference, standardError, df, alternative);
+        return Build(difference, difference, standardError, held, df, alternative);
     }
 
     /// <summary>The paired t-test: a one-sample test on the differences.</summary>
@@ -197,20 +203,23 @@ public static class TTest
     /// <summary>The one-sample test on validated values; a NaN kept in the input makes the degrees of freedom NaN.</summary>
     private static TTestResult FromValues(ReadOnlySpan<double> values, double populationMean, Alternative alternative, bool nanKept)
     {
-        (double mean, double variance) = MeanAndVariance(values);
+        (double mean, double variance, double squares) = MeanAndVariance(values);
         double standardError = Math.Sqrt(variance / values.Length);
         // A confidence interval centres on the sample mean, not the statistic's
         // offset from populationMean: scipy brackets the population mean itself.
-        return Build(mean - populationMean, mean, standardError, nanKept ? double.NaN : values.Length - 1, alternative);
+        return Build(
+            mean - populationMean, mean, standardError, new DoubleDouble(squares, 0.0) / DoubleDouble.Product(values.Length - 1, values.Length),
+            nanKept ? double.NaN : values.Length - 1,
+            alternative);
     }
 
     /// <summary>The result of a test with no value to read: a mean of nothing is undefined, NaN as decision 0010 rules.</summary>
     private static TTestResult Undefined(Alternative alternative) =>
-        Build(double.NaN, double.NaN, double.NaN, double.NaN, alternative);
+        Build(double.NaN, double.NaN, double.NaN, new DoubleDouble(double.NaN, 0.0), double.NaN, alternative);
 
     // The sample variance, n-1 denominator, in two passes: the sum-of-squares
     // shortcut cancels catastrophically once the mean dominates the spread -- a real corpus case.
-    private static (double Mean, double Variance) MeanAndVariance(ReadOnlySpan<double> values)
+    private static (double Mean, double Variance, double Squares) MeanAndVariance(ReadOnlySpan<double> values)
     {
         double sum = 0.0;
         for (int i = 0; i < values.Length; i++)
@@ -220,7 +229,8 @@ public static class TTest
 
         double mean = sum / values.Length;
 
-        return (mean, SumOfSquares(values, mean) / (values.Length - 1));
+        double squares = SumOfSquares(values, mean);
+        return (mean, squares / (values.Length - 1), squares);
     }
 
     private static double SumOfSquares(ReadOnlySpan<double> values, double mean)
@@ -238,10 +248,10 @@ public static class TTest
     // estimate is what a confidence interval centres on; it is not always the
     // statistic's numerator -- OneSample's is offset by a value the interval ignores.
     private static TTestResult Build(
-        double numerator, double estimate, double standardError, double df, Alternative alternative)
+        double numerator, double estimate, double standardError, DoubleDouble variance, double df, Alternative alternative)
     {
         double statistic = numerator / standardError;
-        double pValue = PValue(numerator, standardError, df, alternative);
+        double pValue = PValue(numerator, standardError, variance, df, alternative);
 
         return new TTestResult(statistic, pValue, df)
         {
@@ -251,9 +261,13 @@ public static class TTest
         };
     }
 
-    /// <summary>The tail at <c>numerator/standardError</c>, the quotient held past a double, which the tail amplifies about
-    /// <c>(df + 1)·t²/(df + t²)</c>-fold (#1854).</summary>
-    private static double PValue(double numerator, double standardError, double df, Alternative alternative)
+    /// <summary>
+    /// The tail at <c>numerator/√variance</c>, the quotient held past a double with the variance's own two parts, which the
+    /// tail amplifies about <c>(df + 1)·t²/(df + t²)</c>-fold (#1854, #1858); where it cannot be held, at
+    /// <c>numerator/standardError</c>.
+    /// </summary>
+    private static double PValue(
+        double numerator, double standardError, DoubleDouble variance, double df, Alternative alternative)
     {
         if (double.IsNaN(numerator / standardError))
         {
@@ -264,14 +278,15 @@ public static class TTest
         {
             // Twice the tail at |t|, not one minus the tail at -t: the latter
             // cancels to zero exactly where the former is 1e-53.
-            Alternative.TwoSided => 2.0 * Tail(Math.Abs(numerator), standardError, df),
-            Alternative.Greater => Tail(numerator, standardError, df),
-            Alternative.Less => Tail(-numerator, standardError, df),
+            Alternative.TwoSided => 2.0 * Tail(Math.Abs(numerator), standardError, variance, df),
+            Alternative.Greater => Tail(numerator, standardError, variance, df),
+            Alternative.Less => Tail(-numerator, standardError, variance, df),
             _ => throw new ArgumentOutOfRangeException(nameof(alternative), alternative, null),
         };
     }
 
-    private static double Tail(double numerator, double standardError, double df) =>
-        SquaredRatioTail.UpperTailOfQuotient(
-            numerator, standardError, df, static (t, d) => Beta.StudentSf(t, d), static (t, d) => Densities.Student(t, d));
+    private static double Tail(double numerator, double standardError, DoubleDouble variance, double df) =>
+        SquaredRatioTail.UpperTailOverRoot(
+            numerator, variance.High, variance.Low, standardError, df,
+            static (t, d) => Beta.StudentSf(t, d), static (t, d) => Densities.Student(t, d));
 }

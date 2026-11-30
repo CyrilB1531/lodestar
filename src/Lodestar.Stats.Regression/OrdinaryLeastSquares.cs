@@ -247,9 +247,12 @@ public static class OrdinaryLeastSquares
         SandwichParts? sandwich = robust ? RobustSandwich(fit, rowCount, settings) : null;
         double[]? covariance = sandwich?.Covariance;
 
-        double[] standardErrors = covariance is null
-            ? LeastSquares.StandardErrors(inverseUpper, parameterCount, residualVariance)
+        // The covariance's diagonal, or R⁻¹'s squared norms times RSS over its degrees of freedom, held (#1858).
+        double[] norms = covariance is null
+            ? LeastSquares.SquaredNorms(inverseUpper, parameterCount)
             : Diagonal(covariance, parameterCount);
+        double dispersion = covariance is null ? residualVariance : 1.0;
+        var standardErrors = new double[parameterCount];
 
         var tStatistics = new double[parameterCount];
         var pValues = new double[parameterCount];
@@ -263,8 +266,13 @@ public static class OrdinaryLeastSquares
         bool undefined = sandwich is { ZeroBlock: true };
         for (int j = 0; j < parameterCount; j++)
         {
+            double variance = norms[j] * dispersion;
+            standardErrors[j] = Math.Sqrt(variance);
+            (double High, double Low) held = covariance is null
+                ? SquaredRatioTail.HeldProduct(norms[j], residualSumOfSquares, residualDegreesOfFreedom)
+                : (variance, 0.0);
             (tStatistics[j], pValues[j]) = CoefficientTest(
-                coefficients[j], standardErrors[j], robust, undefined, residualDegreesOfFreedom);
+                coefficients[j], held, standardErrors[j], robust, undefined, residualDegreesOfFreedom);
             lower[j] = coefficients[j] - (multiplier * standardErrors[j]);
             upper[j] = coefficients[j] + (multiplier * standardErrors[j]);
         }
@@ -279,8 +287,8 @@ public static class OrdinaryLeastSquares
             : RobustCovariance.Wald(sandwich, coefficients, settings.WithIntercept);
 
         int denominatorDegreesOfFreedom = clusterDegreesOfFreedom ?? residualDegreesOfFreedom;
-        // A robust F of one restriction is one slope's square: F(1, df)'s tail is Student's at the slope over its error,
-        // held past a double (#1854). The homoskedastic F reads sums of squares, no square of a quotient.
+        // A robust F of one restriction is one slope's square: F(1, df)'s tail is Student's at the slope over the root of
+        // its variance, held past a double (#1854, #1858). The homoskedastic F reads sums of squares, no such quotient.
         int offset = settings.WithIntercept ? 1 : 0;
         double? single = covariance is not null && numeratorDegreesOfFreedom == 1 && parameterCount - offset == 1
             ? CoefficientTail.OneRestriction(
@@ -336,7 +344,7 @@ public static class OrdinaryLeastSquares
 
     /// <summary>One coefficient's t statistic and two-sided p-value, both NaN where its covariance is an exact fit's zero.</summary>
     private static (double T, double P) CoefficientTest(
-        double coefficient, double error, bool robust, bool undefined, int residualDegreesOfFreedom)
+        double coefficient, (double High, double Low) variance, double error, bool robust, bool undefined, int residualDegreesOfFreedom)
     {
         if (undefined)
         {
@@ -344,10 +352,8 @@ public static class OrdinaryLeastSquares
         }
 
         double t = coefficient / error;
-        // The tail of the ratio held past a double, which the tail amplifies about t²-fold (#1218, #1854).
-        return (t, robust
-            ? CoefficientTail.Normal(coefficient, error)
-            : CoefficientTail.Student(coefficient, error, residualDegreesOfFreedom));
+        // The tail of the coefficient over the root of its variance held past a double, which it amplifies t²-fold (#1858).
+        return (t, CoefficientTail.TwoSided(coefficient, variance.High, variance.Low, error, student: !robust, residualDegreesOfFreedom));
     }
 
     /// <summary>The robust covariance a fit asked for: its filling, the shared bread, and the type's small-sample factor.</summary>
@@ -463,16 +469,16 @@ public static class OrdinaryLeastSquares
         };
     }
 
-    /// <summary>The square roots of a covariance's diagonal, which are its standard errors.</summary>
+    /// <summary>A covariance's diagonal, whose square roots are the standard errors.</summary>
     private static double[] Diagonal(double[] covariance, int order)
     {
-        var errors = new double[order];
+        var variances = new double[order];
         for (int i = 0; i < order; i++)
         {
-            errors[i] = Math.Sqrt(covariance[(i * order) + i]);
+            variances[i] = covariance[(i * order) + i];
         }
 
-        return errors;
+        return variances;
     }
 
     /// <summary>What the model leaves unexplained, row by row.</summary>

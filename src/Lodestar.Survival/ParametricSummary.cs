@@ -41,7 +41,7 @@ public sealed class ParametricSummary
             errors[j] = Math.Sqrt(_covariance[(j * k) + j]);
             double gap = parameters[j] - compare[j];
             z[j] = gap / errors[j];
-            p[j] = SquaredRatioTail.TwoSidedOverError(gap, errors[j]);
+            p[j] = SquaredRatioTail.TwoSidedNormalOverRoot(gap, _covariance[(j * k) + j], 0.0, errors[j]);
             lower[j] = parameters[j] - (_z * errors[j]);
             upper[j] = parameters[j] + (_z * errors[j]);
         }

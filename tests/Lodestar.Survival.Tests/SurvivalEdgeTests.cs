@@ -134,8 +134,9 @@ public sealed class SurvivalEdgeTests
 
     /// <summary>
     /// 1,400 subjects a curve, a tenth dying at time 1 in A and nine tenths in B, the rest censored at 10, compared at 2:
-    /// mpmath at 80 digits on the gap and variance pinned below reads 2.1005537382163727e-249, which the plain
-    /// <c>2·NormalSf(|gap|/√variance)</c> of main misses by 147 ulps, 2.1005537382164092e-249 (#1854).
+    /// mpmath at 80 digits on the gap pinned below over the variance's exact sum of its two quotients, of the logarithms
+    /// and variances the curves give, reads 2.10055373821637e-249, which main's tail at the variance rounded to a double
+    /// misses by 11 ulps (#1854, #1858).
     /// </summary>
     [Fact]
     public void The_curves_compared_at_a_time_read_their_far_tail_to_eight_ulps()
@@ -156,6 +157,6 @@ public sealed class SurvivalEdgeTests
         Assert.Equal(-3.0843997725604013, Math.Log(-logA) - Math.Log(-logB));
         Assert.Equal(0.008361970996678455, (varianceA / (logA * logA)) + (varianceB / (logB * logB)));
         Assert.Equal(1137.7128622844566, result.Statistic, Math.BitIncrement(1137.7128622844566) - 1137.7128622844566);
-        Assert.Equal(2.1005537382163727e-249, result.PValue, 8.0 * (Math.BitIncrement(2.1005537382163727e-249) - 2.1005537382163727e-249));
+        Assert.Equal(2.10055373821637e-249, result.PValue, 8.0 * (Math.BitIncrement(2.10055373821637e-249) - 2.10055373821637e-249));
     }
 }

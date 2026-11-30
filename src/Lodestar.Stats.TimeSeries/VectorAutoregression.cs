@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Numerics;
 using Lodestar.Stats.Regression;
 using Lodestar.Stats.TimeSeries.Internal;
 
@@ -68,6 +69,7 @@ public static class VectorAutoregression
         var coefficients = new double[variableCount][];
         var errors = new double[variableCount][];
         var residuals = new double[variableCount][];
+        var sums = new double[variableCount];
 
         // Every equation shares the design, so one QR and one inverse of R serve them all.
         var reflections = new SharedReflections(design, parameters, withIntercept: false, responses);
@@ -76,21 +78,25 @@ public static class VectorAutoregression
         double[] squaredNorms = SharedReflections.SquaredNorms(inverse, parameters);
         for (int equation = 0; equation < variableCount; equation++)
         {
+            double residualSumOfSquares = reflections.ResidualSumOfSquares(equation, parameters);
             (coefficients[equation], errors[equation]) = reflections.Estimates(
-                equation, parameters, inverse, squaredNorms, reflections.ResidualSumOfSquares(equation, parameters));
+                equation, parameters, inverse, squaredNorms, residualSumOfSquares);
+            sums[equation] = residualSumOfSquares;
             residuals[equation] = Residuals(design, responses[equation], coefficients[equation], parameters);
         }
 
         return Tabulate(
-            new VarFit(coefficients, errors, residuals, usable, parameters, exponents), lagOrder, withIntercept);
+            new VarFit(coefficients, errors, squaredNorms, sums, reflections.ResidualCount(parameters), residuals, usable, parameters, exponents), lagOrder, withIntercept);
     }
 
     /// <summary>
-    /// What the table is read from: the per-equation estimates, errors and residual rows at unit scale, the two counts
-    /// they share, and the exponent of the power of two each variable was read times.
+    /// What the table is read from: the per-equation estimates, errors and residual rows at unit scale, the squared norms,
+    /// residual sums of squares and their divisor whose product and quotient are the errors' squares, the two counts they
+    /// share, and the exponent of the power of two each variable was read times.
     /// </summary>
     private sealed record VarFit(
-        double[][] Estimates, double[][] Errors, double[][] Rows, int Usable, int Parameters, int[] Exponents);
+        double[][] Estimates, double[][] Errors, double[] SquaredNorms, double[] ResidualSums, int ResidualCount,
+        double[][] Rows, int Usable, int Parameters, int[] Exponents);
 
     /// <summary>Each variable's power of two, from 2^-1022 to 2^1023, the rest of a subnormal variable's lift taken by <see cref="SubnormalLifted"/>.</summary>
     private static double[] Factors(int[] exponents) => [.. exponents.Select(exponent => BinaryScale.PowerOf(Math.Min(exponent, 1023)))];
@@ -173,9 +179,12 @@ public static class VectorAutoregression
             {
                 double statistic = fit.Estimates[equation][column] / fit.Errors[equation][column];
                 z[equation][column] = statistic;
-                // The reference reads these against the normal, not Student's t; the ratio is held past a double, since
-                // the tail exponentiates its rounding about z²-fold (#1218, #1854).
-                p[equation][column] = SquaredRatioTail.TwoSidedOverError(fit.Estimates[equation][column], fit.Errors[equation][column]);
+                // The normal, as the reference reads it, at the estimate over the root of its variance, norm·RSS/df held
+                // past a double, since the tail amplifies its rounding about z²-fold (#1218, #1854, #1858).
+                (double high, double low) = SquaredRatioTail.HeldProduct(
+                    fit.SquaredNorms[column], fit.ResidualSums[equation], fit.ResidualCount);
+                p[equation][column] = SquaredRatioTail.TwoSidedNormalOverRoot(
+                    fit.Estimates[equation][column], high, low, fit.Errors[equation][column]);
             }
         }
 
@@ -282,18 +291,29 @@ public static class VectorAutoregression
         return BinaryScale.OfSum(product, ExactProduct.ProductError(product, mantissa, factor), shift);
     }
 
-    /// <summary><c>((T + m)/(T − m))^K</c> as <c>f·2^e</c>, <c>f</c> in <c>[1, 2)</c>, so a factor past the doubles stays one.</summary>
+    /// <summary>
+    /// <c>((T + m)/(T − m))^K</c> as <c>f·2^e</c>, <c>|f|</c> in <c>[1, 2)</c> for a finite non-zero ratio, so a factor past
+    /// the doubles stays one; at <c>K = 0</c>, <c>(1, 0)</c> for every ratio, as <c>Math.Pow</c> reads it.
+    /// </summary>
     /// <remarks>
-    /// Math.Pow's own bits wherever it is finite, moved apart exactly; past it, squarings in double-double, renormalized
-    /// each step, since K rounded products erred by up to K/2 ulps (#1854).
+    /// The exact power rounded once, ties to even, its integer significand raised in <see cref="BigInteger"/>, so no runtime's
+    /// <c>pow</c> sets the last bit, as glibc's set 41^10 one ulp high (#1861). With exponent 0: a zero ratio reads
+    /// <c>(±0, 0)</c>, NaN <c>(NaN, 0)</c>, ±∞ the infinity K chained products read, +∞ to an even power.
     /// </remarks>
     internal static (double Mantissa, long Exponent) Split(double ratio, int power)
     {
-        double whole = Math.Pow(ratio, power);
-        if (!double.IsInfinity(whole))
+        Guard.NotLessThan(power, 0);
+        if (power == 0)
         {
-            int exponent = BinaryScale.ExponentOf(whole);
-            return (BinaryScale.Of(whole, -exponent), exponent);
+            return (1.0, 0);
+        }
+
+        // S1244: zero, like NaN, has no significand to raise; Math.Pow reads both exactly.
+#pragma warning disable S1244
+        if (ratio == 0.0 || double.IsNaN(ratio))
+#pragma warning restore S1244
+        {
+            return (Math.Pow(ratio, power), 0);
         }
 
         if (double.IsInfinity(ratio))
@@ -302,38 +322,57 @@ public static class VectorAutoregression
             return (ratio < 0.0 && (power & 1) == 0 ? double.PositiveInfinity : ratio, 0);
         }
 
-        int baseExponent = BinaryScale.ExponentOf(ratio);
-        var power2 = (High: BinaryScale.Of(ratio, -baseExponent), Low: 0.0, Exponent: (long)baseExponent);
-        var result = (High: 1.0, Low: 0.0, Exponent: 0L);
-        for (int remaining = power; remaining > 0; remaining >>= 1)
-        {
-            if ((remaining & 1) != 0)
-            {
-                result = Multiply(result, power2);
-            }
+        return ExactPower(ratio, power);
+    }
 
-            if (remaining > 1)
+    /// <summary>A finite non-zero ratio to a positive power, exactly, rounded once to nearest with ties to even.</summary>
+    private static (double Mantissa, long Exponent) ExactPower(double ratio, int power)
+    {
+        long bits = BitConverter.DoubleToInt64Bits(ratio);
+        int field = (int)((bits >> 52) & 0x7FF);
+        long fraction = bits & ((1L << 52) - 1);
+        long significand = field == 0 ? fraction : fraction | (1L << 52);
+        long scale = (long)(field == 0 ? -1074 : field - 1075) * power;
+        BigInteger exact = BigInteger.Pow(significand, power);
+        int drop = checked((int)Math.Max(0L, BitLength(exact) - 53));
+        BigInteger top = exact >> drop;
+        if (drop > 0)
+        {
+            int side = (exact - (top << drop)).CompareTo(BigInteger.One << (drop - 1));
+            if (side > 0 || (side == 0 && !top.IsEven))
             {
-                power2 = Multiply(power2, power2);
+                top += BigInteger.One;
             }
         }
 
-        double mantissa = result.High + result.Low;
-        int part = BinaryScale.ExponentOf(mantissa);
-        return (BinaryScale.Of(mantissa, -part), result.Exponent + part);
+        // At most 2^53, so exact as a double, and its own exponent moved apart exactly.
+        double rounded = (double)top;
+        int part = BinaryScale.ExponentOf(rounded);
+        double mantissa = BinaryScale.Of(rounded, -part);
+        return (ratio < 0.0 && (power & 1) != 0 ? -mantissa : mantissa, scale + drop + part);
     }
 
-    /// <summary>The product of two double-doubles <c>(h + l)·2^e</c>, its high part brought back into <c>[1, 2)</c>.</summary>
-    private static (double High, double Low, long Exponent) Multiply(
-        (double High, double Low, long Exponent) left, (double High, double Low, long Exponent) right)
+    /// <summary>The number of bits of a positive integer, <c>GetBitLength</c> where the framework has it.</summary>
+    private static long BitLength(BigInteger value)
     {
-        double product = left.High * right.High;
-        double error = ExactProduct.ProductError(product, left.High, right.High)
-            + (left.High * right.Low) + (left.Low * right.High);
-        double high = product + error;
-        double low = error - (high - product);
-        int part = BinaryScale.ExponentOf(high);
-        return (BinaryScale.Of(high, -part), BinaryScale.Of(low, -part), left.Exponent + right.Exponent + part);
+#if NET
+        return value.GetBitLength();
+#else
+        byte[] bytes = value.ToByteArray();
+        int last = bytes.Length - 1;
+        while (last > 0 && bytes[last] == 0)
+        {
+            last--;
+        }
+
+        int top = 0;
+        for (int remaining = bytes[last]; remaining != 0; remaining >>= 1)
+        {
+            top++;
+        }
+
+        return (8L * last) + top;
+#endif
     }
 
     /// <summary><c>residualᵀresidual</c>, row-major and symmetric.</summary>

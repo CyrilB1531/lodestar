@@ -89,9 +89,9 @@ second, which a merge sort answers; at ten thousand pairs that is a hundred and 
 comparisons against the definition's fifty million. scipy reaches the same order through a
 Fenwick tree.
 
-The asymptotic tail is read at the concordance excess over its variance's root, that quotient held
-past a double, since the tail amplifies its rounding about `z²`-fold
-([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+The asymptotic tail is read at the concordance excess over its variance's root, the variance formed
+from the counts as two doubles and the quotient held past a double, since the tail amplifies their rounding about
+`z²`-fold ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)).
 
 **Applies to** — net10.0, netstandard2.0.
 
