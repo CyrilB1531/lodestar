@@ -134,8 +134,8 @@ public static class GeneralizedLinearModel
         for (int j = 0; j < parameterCount; j++)
         {
             z[j] = fit.Coefficients[j] / errors[j];
-            // The normal tail itself: through z², the χ²₁ tail lost up to 504 ulps at |z| near 38 (#1218).
-            p[j] = 2.0 * Distributions.NormalSf(Math.Abs(z[j]));
+            // The normal tail of the ratio held past a double, which the tail amplifies about z²-fold (#1218, #1854).
+            p[j] = SquaredRatioTail.TwoSidedOverError(fit.Coefficients[j], errors[j]);
             lower[j] = fit.Coefficients[j] - (multiplier * errors[j]);
             upper[j] = fit.Coefficients[j] + (multiplier * errors[j]);
         }

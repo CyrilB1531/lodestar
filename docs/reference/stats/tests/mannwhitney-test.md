@@ -59,6 +59,10 @@ exact result. The bound on the *smaller* sample alone is eight, not both: `x.Len
 y.Length = 10_000` still qualifies for `Auto`'s exact route by that rule and would build a
 multi-gigabyte table if the product bound did not also apply.
 
+The normal approximation's tail is read at the continuity-corrected deviation over the variance's
+root, that quotient held past a double, since the tail amplifies its rounding about `z²`-fold
+([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`TTest.Independent`](ttest-independent.md) for the parametric counterpart,

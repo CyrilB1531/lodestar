@@ -173,7 +173,7 @@ internal static class CoxReport
         {
             errors[j] = Math.Sqrt(covariance[(j * p) + j]);
             z[j] = coefficients[j] / errors[j];
-            pValues[j] = 2.0 * Distributions.NormalSf(Math.Abs(z[j]));
+            pValues[j] = SquaredRatioTail.TwoSidedOverError(coefficients[j], errors[j]);
             lower[j] = coefficients[j] - (multiplier * errors[j]);
             upper[j] = coefficients[j] + (multiplier * errors[j]);
         }

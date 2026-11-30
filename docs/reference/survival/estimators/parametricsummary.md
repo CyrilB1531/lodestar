@@ -15,7 +15,8 @@ public sealed class ParametricSummary
 - `Parameters` are the fitted values.
 - `StandardErrors` are the square roots of the inverse observed information's diagonal.
 - `ZStatistics` is each parameter less lifelines' comparison value, over its standard error.
-- `PValues` are two-sided, from the normal tail.
+- `PValues` are two-sided, from the normal tail of each parameter's gap to its null over its standard error,
+  that ratio held past a double so the far tail keeps its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
 - `ConfidenceLower` and `ConfidenceUpper` are each parameter's interval at `ConfidenceLevel`.
 
 For the model:

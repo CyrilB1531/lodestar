@@ -157,4 +157,30 @@ public sealed class VectorAutoregressionEdgeTests
         Assert.Equal("series", error.ParamName);
         Assert.Contains("for 2147483649 parameters per equation", error.Message, StringComparison.Ordinal);
     }
+
+    /// <summary>
+    /// A two-variable VAR(1) of 2,000 seeded draws, the first variable's own lag at 0.5: mpmath at 80 digits on the
+    /// coefficient and error pinned below reads 2.919745416043279e-154, which main's <c>2·NormalSf(|z|)</c> misses by
+    /// 296 ulps (#1854).
+    /// </summary>
+    [Fact]
+    public void A_coefficient_reads_its_far_tail_to_eight_ulps()
+    {
+        const int n = 2000;
+        // CA5394: a seeded Random draws reproducible test data; no security use.
+#pragma warning disable CA5394
+        var random = new Random(1854);
+        var series = new double[2 * n];
+        for (int t = 1; t < n; t++)
+        {
+            series[2 * t] = (0.5 * series[2 * (t - 1)]) + random.NextDouble() - 0.5;
+            series[(2 * t) + 1] = (0.3 * series[(2 * t) - 1]) + (0.2 * series[2 * (t - 1)]) + random.NextDouble() - 0.5;
+        }
+#pragma warning restore CA5394
+
+        VarSummary fit = VectorAutoregression.Fit(series, 2, 1);
+
+        Assert.Equal((0.5130608045816061, 0.01939121584774335), (fit.Coefficients[0][1], fit.StandardErrors[0][1]));
+        Assert.Equal(2.919745416043279e-154, fit.PValues[0][1], 8.0 * (Math.BitIncrement(2.919745416043279e-154) - 2.919745416043279e-154));
+    }
 }

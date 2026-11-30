@@ -193,6 +193,15 @@ public static class ShapiroWilk
             return Math.Min(1.0, Math.Max(0.0, p));
         }
 
+        (double numerator, double sigma) = Standardized(w, n);
+        // The tail at (y − μ)/σ, the quotient held past a double, which the tail amplifies about z²-fold (#1854).
+        return SquaredRatioTail.UpperTailOfQuotient(
+            numerator, sigma, 0.0, static (z, _) => Normal.Sf(z), static (z, _) => Distributions.NormalPdf(z));
+    }
+
+    /// <summary>Royston's normalizing transform of <paramref name="w"/>, as the numerator <c>y − μ</c> and the scale <c>σ</c>.</summary>
+    internal static (double Numerator, double Sigma) Standardized(double w, int n)
+    {
         double logN = Math.Log(n);
         double y = Math.Log(1.0 - w);
 
@@ -214,7 +223,7 @@ public static class ShapiroWilk
             sigma = Math.Exp(Polynomial(LargeSigma, logN));
         }
 
-        return Normal.Sf((y - mu) / sigma);
+        return (y - mu, sigma);
     }
 
     private static double Polynomial(double[] coefficients, double x)

@@ -10,6 +10,8 @@
     <LodestarIncludesTrigamma>true</LodestarIncludesTrigamma>
     <LodestarIncludesMillsSeries>true</LodestarIncludesMillsSeries>
     <LodestarIncludesExactProduct>true</LodestarIncludesExactProduct>
+    <LodestarIncludesBinaryScale>true</LodestarIncludesBinaryScale>
+    <LodestarIncludesSquaredRatioTail>true</LodestarIncludesSquaredRatioTail>
     <Version>$(LodestarStatsVersion)</Version>
     <TargetFrameworks>net10.0;netstandard2.0</TargetFrameworks>
     <RootNamespace>Lodestar.Stats</RootNamespace>

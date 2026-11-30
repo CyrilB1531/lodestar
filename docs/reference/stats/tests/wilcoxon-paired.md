@@ -64,6 +64,10 @@ values or fewer when ties or zeros rule out the plain exact table.
 Under [`NanPolicy.Omit`](../nanpolicy.md) the two inputs are filtered **together**: an index is
 kept only when neither side holds a `NaN`, so a pair survives or neither value does.
 
+The normal approximation's tail is read at the continuity-corrected deviation over the variance's
+root, that quotient held past a double, since the tail amplifies its rounding about `z²`-fold
+([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`Wilcoxon.OneSample`](wilcoxon-onesample.md), [`TTest.Paired`](ttest-paired.md)

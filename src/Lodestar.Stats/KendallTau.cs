@@ -170,15 +170,15 @@ public static class KendallTau
         double variance = (((pairs * ((2.0 * n) + 5.0)) - counts.X1 - counts.Y1) / 18.0)
             + (2.0 * counts.XTies * counts.YTies / pairs)
             + (counts.X0 * counts.Y0 / (9.0 * pairs * (n - 2.0)));
-        double z = excess / Math.Sqrt(variance);
 
+        // The tail at excess/√variance, the quotient held past a double, which the tail amplifies about z²-fold (#1854).
         return alternative switch
         {
-            // Sf(-z), not 1 - Sf(z): the far tail is where the complement of a value near one
-            // has no bits left to give.
-            Alternative.Less => Normal.Sf(-z),
-            Alternative.Greater => Normal.Sf(z),
-            Alternative.TwoSided => 2.0 * Normal.Sf(Math.Abs(z)),
+            // The upper tail at −excess, not one minus the tail at excess: the far tail is where the complement of a
+            // value near one has no bits left to give.
+            Alternative.Less => SquaredRatioTail.NormalUpperTailOverRoot(-excess, variance),
+            Alternative.Greater => SquaredRatioTail.NormalUpperTailOverRoot(excess, variance),
+            Alternative.TwoSided => 2.0 * SquaredRatioTail.NormalUpperTailOverRoot(Math.Abs(excess), variance),
             _ => throw new ArgumentOutOfRangeException(nameof(alternative), alternative, null),
         };
     }

@@ -1,4 +1,5 @@
 using Lodestar.Stats;
+using Lodestar.Survival.Internal;
 using Xunit;
 
 namespace Lodestar.Survival.Tests;
@@ -339,5 +340,76 @@ public sealed class CoxEdgeTests
             information[0] = 1.0;
             return coefficients[0] == 0.0 ? -1.0 : double.NaN;
         }
+    }
+
+    /// <summary>
+    /// 1,600 subjects whose hazards cross, the covariate's half dying first early and last late: mpmath at 80 digits
+    /// on the four parts pinned below reads the tail 5.83405487083318e-200, which the chi-squared tail of the rounded
+    /// statistic misses by 208 ulps, 5.834054870833421e-200 (#1854). The parts are pinned so a change to their
+    /// arithmetic says it needs the reference recomputed, rather than moving it.
+    /// </summary>
+    [Fact]
+    public void The_proportional_hazards_test_reads_its_far_tail_to_eight_ulps()
+    {
+        const int n = 1600;
+        double[] offsets = [n, 1, 2 * n, 3 * n];
+        double[] design = new double[n];
+        double[] durations = new double[n];
+        bool[] events = [.. Enumerable.Repeat(true, n)];
+        for (int i = 0; i < n; i++)
+        {
+            int treated = i % 2;
+            design[i] = treated;
+            durations[i] = offsets[(i < n / 2 ? 0 : 2) + treated] + i;
+        }
+
+        CoxSummary fit = CoxProportionalHazards.Fit(design, durations, events, 1);
+        CoxData data = CoxData.Build(design, durations, events, [], [], [], 1);
+        data.UseDesignAsGiven(design);
+        (double cross, double deaths, double error, double squares) =
+            Schoenfeld.Components(data, fit, fit.ModelCovariance, CoxTimeTransform.Rank)[0];
+        Lodestar.Stats.TestResult result = CoxProportionalHazards.TestProportionalHazards(design, durations, events, fit)[0];
+
+        Assert.Equal((-1466395.6853194546, 1600.0, 0.06576944327265953, 341333200.0), (cross, deaths, error, squares));
+        Assert.Equal(910.2391313695904, result.Statistic, Math.BitIncrement(910.2391313695904) - 910.2391313695904);
+        Assert.Equal(5.83405487083318e-200, result.PValue, 8.0 * (Math.BitIncrement(5.83405487083318e-200) - 5.83405487083318e-200));
+    }
+
+    /// <summary>
+    /// 2,500 subjects, the covariate's four fifths dying first: mpmath at 80 digits on the coefficient and standard
+    /// error pinned below reads the p-value 1.3571528664998067e-115, which main's <c>2·NormalSf(|coef/se|)</c> misses by
+    /// 209 ulps, 1.3571528664997596e-115 (#1854).
+    /// </summary>
+    [Fact]
+    public void A_coefficient_reads_its_far_tail_to_eight_ulps()
+    {
+        const int n = 2500;
+        double[] design = [.. Enumerable.Range(0, n).Select(i => (double)(i % 2))];
+        double[] durations = [.. Enumerable.Range(0, n).Select(i => (i % 2 == 1) == (i % 5 != 0) ? (double)i : n + i)];
+        bool[] events = [.. Enumerable.Repeat(true, n)];
+
+        CoxSummary fit = CoxProportionalHazards.Fit(design, durations, events, 1);
+
+        // Pinned so a change to the fit's arithmetic asks for the reference to be recomputed.
+        Assert.Equal((0.944833432388739, 0.041343536490434145), (fit.Coefficients[0], fit.StandardErrors[0]));
+        Assert.Equal(1.3571528664998067e-115, fit.PValues[0], 8.0 * (Math.BitIncrement(1.3571528664998067e-115) - 1.3571528664998067e-115));
+    }
+
+    /// <summary>
+    /// The Weibull AFT on the same subjects, a duration later: mpmath at 80 digits on the shape's coefficient and error
+    /// pinned below reads 1.0939332602962725e-149 at 1,500 subjects, which main misses by 123 ulps (#1854).
+    /// </summary>
+    [Fact]
+    public void An_aft_coefficient_reads_its_far_tail_to_eight_ulps()
+    {
+        const int n = 1500;
+        double[] design = [.. Enumerable.Range(0, n).Select(i => (double)(i % 2))];
+        double[] durations = [.. Enumerable.Range(0, n).Select(i => ((i % 2 == 1) == (i % 5 != 0) ? (double)i : n + i) + 1.0)];
+        bool[] events = [.. Enumerable.Repeat(true, n)];
+
+        AftSummary fit = AcceleratedFailureTime.Fit(design, durations, events, 1, AftModel.Weibull);
+
+        Assert.Equal((0.5574452450368658, 0.021392538759090633), (fit.Coefficients[2], fit.StandardErrors[2]));
+        Assert.Equal(1.0939332602962725e-149, fit.PValues[2], 8.0 * (Math.BitIncrement(1.0939332602962725e-149) - 1.0939332602962725e-149));
     }
 }

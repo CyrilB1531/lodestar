@@ -1,3 +1,4 @@
+using Lodestar.Survival.Internal;
 using Xunit;
 
 namespace Lodestar.Survival.Tests;
@@ -95,17 +96,66 @@ public sealed class SurvivalEdgeTests
         Assert.Equal(1, result.DegreesOfFreedom);
     }
 
-    /// <summary>The log-rank p-value is the published chi-squared tail, not a second one.</summary>
+    /// <summary>
+    /// The two-group log-rank p-value is the published normal tail of the statistic's root, held past a double (#1854).
+    /// One death in A at weight 3.3 and one censoring in B at 1,237.1: mpmath at 60 digits on the d and v the accumulator's
+    /// own double arithmetic forms, 3.2912205740083844 and 0.008739819966738808, reads the tail below, which the
+    /// chi-squared tail of the rounded statistic misses by 89 ulps, 1.6699142745418569e-271.
+    /// </summary>
     [Fact]
-    public void The_p_value_is_the_published_chi_squared_tail()
+    public void The_p_value_is_the_published_normal_tail()
     {
-        LogRankResult result = LogRank.Test(
-            [6.0, 7.0, 10.0], [true, true, true],
-            [1.0, 2.0, 3.0], [true, true, true]);
+        const double expected = 1.6699142745418803e-271;
+        double ulp = Math.BitIncrement(expected) - expected;
+        LogRankResult test = LogRank.Test([1.0], [true], [3.3], [2.0], [false], [1237.1], new LogRankOptions());
+        LogRankResult multiGroup = LogRank.MultiGroup([1.0, 2.0], [0, 1], [true, false], [3.3, 1237.1]);
 
-        Assert.Equal(
-            Lodestar.Stats.Distributions.ChiSquaredSf(result.Statistic, 1.0),
-            result.PValue,
-            1e-15);
+        Assert.Equal(1239.4, test.Statistic, Math.BitIncrement(1239.4) - 1239.4);
+        Assert.Equal(expected, test.PValue, 8.0 * ulp);
+        Assert.Equal(test, multiGroup);
+    }
+
+    /// <summary>
+    /// Three groups or more read the published chi-squared tail on <c>k − 1</c> degrees of freedom, the path the
+    /// record 0097 that decision 0003 cites published it for; only two groups read the normal tail of the
+    /// statistic's root (#1854).
+    /// </summary>
+    [Fact]
+    public void Three_groups_read_the_published_chi_squared_tail()
+    {
+        LogRankResult result = LogRank.MultiGroup(
+            [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0],
+            [0, 1, 2, 0, 1, 2, 0, 1, 2, 2, 2, 1],
+            [true, true, true, true, false, true, true, true, true, true, false, true]);
+
+        Assert.Equal(2, result.DegreesOfFreedom);
+        Assert.Equal(Lodestar.Stats.Distributions.ChiSquaredSf(result.Statistic, 2.0), result.PValue);
+    }
+
+    /// <summary>
+    /// 1,400 subjects a curve, a tenth dying at time 1 in A and nine tenths in B, the rest censored at 10, compared at 2:
+    /// mpmath at 80 digits on the gap and variance pinned below reads 2.1005537382163727e-249, which the plain
+    /// <c>2·NormalSf(|gap|/√variance)</c> of main misses by 147 ulps, 2.1005537382164092e-249 (#1854).
+    /// </summary>
+    [Fact]
+    public void The_curves_compared_at_a_time_read_their_far_tail_to_eight_ulps()
+    {
+        const int n = 1400;
+        KaplanMeierCurve a = KaplanMeier.Estimate(
+            [.. Enumerable.Range(0, n).Select(i => i < n / 10 ? 1.0 : 10.0)], [.. Enumerable.Range(0, n).Select(i => i < n / 10)]);
+        KaplanMeierCurve b = KaplanMeier.Estimate(
+            [.. Enumerable.Range(0, n).Select(i => i < 9 * n / 10 ? 1.0 : 10.0)], [.. Enumerable.Range(0, n).Select(i => i < 9 * n / 10)]);
+        (double survivalA, double varianceA) = CurveTimeline.At(a, 2.0);
+        (double survivalB, double varianceB) = CurveTimeline.At(b, 2.0);
+        double logA = Math.Log(survivalA);
+        double logB = Math.Log(survivalB);
+
+        Lodestar.Stats.TestResult result = KaplanMeier.CompareAt(2.0, a, b);
+
+        // The parts CompareAt forms, pinned so a change to their arithmetic asks for the reference to be recomputed.
+        Assert.Equal(-3.0843997725604013, Math.Log(-logA) - Math.Log(-logB));
+        Assert.Equal(0.008361970996678455, (varianceA / (logA * logA)) + (varianceB / (logB * logB)));
+        Assert.Equal(1137.7128622844566, result.Statistic, Math.BitIncrement(1137.7128622844566) - 1137.7128622844566);
+        Assert.Equal(2.1005537382163727e-249, result.PValue, 8.0 * (Math.BitIncrement(2.1005537382163727e-249) - 2.1005537382163727e-249));
     }
 }

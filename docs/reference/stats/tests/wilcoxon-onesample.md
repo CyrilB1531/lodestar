@@ -56,6 +56,10 @@ ranked values is refused with `ArgumentOutOfRangeException` instead, comfortably
 margin; `ExactMethod.Auto` never reaches the bound on its own, since it turns unconditionally
 asymptotic above 50 values.
 
+The normal approximation's tail is read at the continuity-corrected deviation over the variance's
+root, that quotient held past a double, since the tail amplifies its rounding about `z²`-fold
+([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+
 **Applies to** — net10.0, netstandard2.0.
 
 **See also** — [`Wilcoxon.Paired`](wilcoxon-paired.md), [`TTest.OneSample`](ttest-onesample.md)

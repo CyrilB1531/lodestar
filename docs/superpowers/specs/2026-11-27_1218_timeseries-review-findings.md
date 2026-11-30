@@ -141,7 +141,9 @@ Public members touched: `SerialCorrelation.PartialAutocorrelation`, `VectorAutor
   variance rounding to zero or below, as a parametric fit's delta method can, has no `z` and reads lifelines'
   `gap²/variance` and `chi2.sf` (review pass 29).
 - **The Cox proportional-hazards test keeps `ChiSquaredSf`** (review pass 21): its statistic is Schoenfeld's quadratic
-  form, not the square of one computed `z`, so no square's rounding precedes the tail.
+  form, not the square of one computed `z`, so no square's rounding precedes the tail. Superseded by
+  [#1854](https://github.com/CyrilB1531/lodestar/issues/1854), which reads it and the two-group log-rank off a root
+  held past a double ([its spec](2026-11-29_1854_cox-logrank-normal-tail-var-power.md)).
 - **The p-value route parts from lifelines' arithmetic in the far tail** (review pass 9), which its equivalence rows
   now say: lifelines squares `z` first. linearmodels' rows already said their `2 − 2·cdf` reads zero below `1e-16`
   (review pass 11). The corpora, compared at `1e-9`, hold either way.

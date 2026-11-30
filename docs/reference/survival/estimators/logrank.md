@@ -36,11 +36,15 @@ at a time it reduces to the familiar `n₁n₂/n²`; with several it carries the
 factor that a naive implementation drops, and that factor is what makes a heavily tied comparison
 come out at the reference's number.
 
-**Its p-value is the published chi-squared tail**, not a second one:
-[`Distributions.ChiSquaredSf`](../../stats/tails/distributions-chisquaredsf.md) on one degree of
-freedom. [Decision 0003](../../../decisions/0003-the-package-layout-tiers-boundaries-and-edges.md)
-published that member for this call rather than let a second far-tail approximation into the tree,
-and a test asserts the two routes agree.
+**Its p-value is a published tail**, not a second one: for two groups
+[`Distributions.NormalSf`](../../stats/tails/distributions-normalsf.md) of the statistic's root, the
+chi-squared tail on one degree of freedom it equals, that root held past a double so the far tail keeps
+its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)) wherever the observed-less-expected
+difference is non-zero and finite and its variance positive and finite, and otherwise or for more
+[`Distributions.ChiSquaredSf`](../../stats/tails/distributions-chisquaredsf.md).
+[Decision 0003](../../../decisions/0003-the-package-layout-tiers-boundaries-and-edges.md)
+published the chi-squared member for this call rather than let a second far-tail approximation into
+the tree, and a test asserts the two-group p-value is the normal one.
 
 A time that only censors, or a time where one subject remains, contributes nothing: the
 hypergeometric variance is zero there and the term carries no information. Where no time compares

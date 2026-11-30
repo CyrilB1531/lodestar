@@ -39,6 +39,8 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 
 ### Fixed
 
+- `TTest.Independent`, `TTest.Paired` and `TTest.OneSample` read their p-value off Student's tail at the numerator over its standard error held past a double, where they read the tail of the rounded statistic. ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854))
+- `MannWhitney.Test`, `Wilcoxon.Paired`, `Wilcoxon.OneSample` and `KendallTau.Test` read their asymptotic p-value, and `ShapiroWilk.Test` its p-value, off the normal tail at the numerator over its scale held past a double, where they read the tail of the rounded quotient. ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854))
 - The normal tail, the complementary error function behind it and the normal density keep their last digits, and Student's law from df `1e20` its first term in `1/df`, which moves `NormalPdf`, `NormalSf`, `NormalCdf`, the chi-squared tails at one degree of freedom and at a large df, the gamma tails at a large shape and Student's past df `1e20` by a few ulps. ([#1222](https://github.com/CyrilB1531/lodestar/issues/1222))
 - The chi-squared and gamma tails, the quantiles searching them and the chi-squared density keep their last digits, through Temme's expansion near the mean and beside it, the continued fraction and the series at a small shape, and below a shape of ten the prefactor as three factors and the series' sum compensated, where they could miss them far into either tail or near the mean. ([#1222](https://github.com/CyrilB1531/lodestar/issues/1222))
 - `Distributions.FisherSnedecorSf(1e-318, 20, 1e-320)` reads one, where it read `0.99994`. ([#1729](https://github.com/CyrilB1531/lodestar/issues/1729))

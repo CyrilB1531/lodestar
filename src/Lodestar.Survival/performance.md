@@ -113,3 +113,9 @@ elapsed and processor times agree. The small sizes measure lifelines' pandas ove
 arithmetic. The restricted mean is the outlier because lifelines integrates the second moment by
 adaptive quadrature over a step function, which is both the cost and the 1.5 % divergence the
 reference page records; this sums the steps.
+
+**Re-run after #1854**, which reads the two-group log-rank's and `CompareAt`'s tails at a quotient held past a double:
+the same machine, .NET 10.0.15, lifelines 0.30.3 on numpy 2.5.3, under the machine lock on 2026-11-30 20:40 to 20:45
+UTC. Every row stays ahead on processor time, the narrowest `LogRank.MultiGroup` at 100,000 subjects, 7.36 / 32.6 ms
+(**4.42**); `LogRank.Test` under Wilcoxon reads 0.015 / 5.74 ms (**377**) at 1,000 and `KaplanMeier.CompareAt`
+0.023 / 6.33 ms (**270**).

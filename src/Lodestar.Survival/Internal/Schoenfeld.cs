@@ -1,9 +1,29 @@
+using Lodestar.Stats;
+
 namespace Lodestar.Survival.Internal;
 
 /// <summary>lifelines' <c>proportional_hazard_test</c>: scaled Schoenfeld residuals against a transform of time.</summary>
 internal static class Schoenfeld
 {
-    /// <summary>One chi-squared statistic per covariate, on one degree of freedom each.</summary>
+    /// <summary>One chi-squared statistic per covariate, on one degree of freedom each, with its two-sided normal p-value.</summary>
+    /// <param name="data">The sample, sorted as the fit sorted it, with its covariates as given.</param>
+    /// <param name="fit">The fitted model.</param>
+    /// <param name="covariance">The fit's model-based covariance, row-major.</param>
+    /// <param name="transform">The time scale.</param>
+    internal static TestResult[] Statistics(CoxData data, CoxSummary fit, double[] covariance, CoxTimeTransform transform) =>
+        [.. Components(data, fit, covariance, transform).Select(part =>
+        {
+            double plain = part.Cross * part.Cross / (part.Deaths * part.Error * part.Error * part.Squares);
+            Span<double> factors = stackalloc double[4];
+            factors[0] = part.Deaths;
+            factors[1] = part.Error;
+            factors[2] = part.Error;
+            factors[3] = part.Squares;
+            (double statistic, double pValue) = SquaredRatioTail.TwoSided(part.Cross, factors, plain);
+            return new TestResult(statistic, pValue);
+        })];
+
+    /// <summary>Each covariate's statistic as its parts, <c>cross² / (deaths · error² · squares)</c>.</summary>
     /// <param name="data">The sample, sorted as the fit sorted it, with its covariates as given.</param>
     /// <param name="fit">The fitted model.</param>
     /// <param name="covariance">The fit's model-based covariance, row-major.</param>
@@ -16,7 +36,8 @@ internal static class Schoenfeld
     /// <c>(Σ gᵢ sᵢₖ)² / (d · seₖ² · Σ gᵢ²)</c>, <c>g</c> the transformed event times less their mean and <c>se</c> the
     /// fit's standard errors, robust where the fit was; the rank transform counts events along the fit's sorted order.
     /// </remarks>
-    internal static double[] Statistics(CoxData data, CoxSummary fit, double[] covariance, CoxTimeTransform transform)
+    internal static (double Cross, double Deaths, double Error, double Squares)[] Components(
+        CoxData data, CoxSummary fit, double[] covariance, CoxTimeTransform transform)
     {
         int p = data.FeatureCount;
         double[] residuals = Residuals(data, [.. fit.Coefficients]);
@@ -49,7 +70,7 @@ internal static class Schoenfeld
 
         double mean = eventTimes.Average();
         double squares = eventTimes.Sum(t => (t - mean) * (t - mean));
-        var statistics = new double[p];
+        var parts = new (double Cross, double Deaths, double Error, double Squares)[p];
         for (int b = 0; b < p; b++)
         {
             double cross = 0.0;
@@ -58,11 +79,10 @@ internal static class Schoenfeld
                 cross += (eventTimes[i] - mean) * scaled[(i * p) + b];
             }
 
-            double error = fit.StandardErrors[b];
-            statistics[b] = cross * cross / (deaths * error * error * squares);
+            parts[b] = (cross, deaths, fit.StandardErrors[b], squares);
         }
 
-        return statistics;
+        return parts;
     }
 
     /// <summary>Each sorted row's Schoenfeld residual, zero for a censored one; lifelines' <c>_compute_schoenfeld_within_strata</c>.</summary>

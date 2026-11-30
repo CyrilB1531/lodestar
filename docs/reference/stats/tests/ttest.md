@@ -6,7 +6,9 @@ Arrays in, a statistic and a p-value out; every entry point is static.
 [`Independent`](ttest-independent.md) defaults to [`Variance.Welch`](variance.md), where
 `scipy.stats.ttest_ind` defaults to Student's `equal_var=True` — pooling is only correct when
 the two populations really share a variance, so the safer default costs a word at the call site
-rather than a wrong answer.
+rather than a wrong answer. Each p-value is Student's tail at the numerator over its standard error,
+that quotient held past a double, since the tail amplifies its rounding about `(df + 1)·t²/(df + t²)`-fold
+([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
 
 ## Members
 

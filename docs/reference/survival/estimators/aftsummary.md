@@ -18,7 +18,7 @@ parameter's covariates, then its intercept, then the ancillary parameter's block
 - `StandardErrors` are the square roots of the covariance's diagonal: the inverse observed
   information, or the sandwich when `Robust`.
 - `ZStatistics` is each coefficient over its standard error, and `PValues` are two-sided, from the
-  normal tail.
+  normal tail of that ratio held past a double so the far tail keeps its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
 - `ConfidenceLower` and `ConfidenceUpper` are each coefficient's interval at `ConfidenceLevel`.
 - `ExpCoefficients`, `ExpConfidenceLower` and `ExpConfidenceUpper` are the exponentials of the three
   above: how much a unit of the covariate multiplies the parameter.

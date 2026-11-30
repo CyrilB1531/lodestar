@@ -20,7 +20,8 @@ nothing to explain: `RSquared` and `AdjustedRSquared` are `NaN`, its residuals e
 ([#1779](https://github.com/CyrilB1531/lodestar/issues/1779)).
 [`CovarianceType`](covariancetype.md) echoes the estimator that produced the standard errors, and
 is what tells a reader holding only this summary whether `TStatistics` and `PValues` are *t*
-against Student's or *z* against the normal.
+against Student's or *z* against the normal, either read off each coefficient over its error held past a
+double ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
 
 **Example** — the whole-model half of the table.
 
@@ -50,7 +51,8 @@ one as computed, whose 0/0 reads `NaN` standard errors as statsmodels' does. Row
 regressor than there are parameters, read the zero covariance first, whatever their residuals and leverages. Residuals of one rounding are not exactly zero and
 read the ordinary formulas, as statsmodels' do ([#1784](https://github.com/CyrilB1531/lodestar/issues/1784)).
 
-**`FStatistic` and `FPValue` test every slope at once**, not the intercept. With a fitted intercept
+**`FStatistic` and `FPValue` test every slope at once**, not the intercept; under a robust covariance one slope's
+`FPValue` is Student's tail at that slope over its error, held past a double ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)). With a fitted intercept
 the null is that all `featureCount` slopes are zero; without one the intercept is not there to
 exclude and the test gains a degree of freedom. Without a robust covariance the F is `+∞`, with `FPValue` 0, wherever
 the residuals are exactly zero, `y = 0` included, as the IV unadjusted model and first-stage tests and the panel's model

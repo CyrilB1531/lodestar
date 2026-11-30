@@ -36,7 +36,7 @@ internal static class IvDiagnostics
         {
             errors[j] = Math.Sqrt(fit.Covariance[(j * k) + j]);
             t[j] = exact ? double.NaN : fit.Coefficients[j] / errors[j];
-            p[j] = exact ? double.NaN : TwoSided(t[j], spec.Debiased, residualDf);
+            p[j] = exact ? double.NaN : CoefficientTail.TwoSided(fit.Coefficients[j], errors[j], spec.Debiased, residualDf);
             lower[j] = fit.Coefficients[j] - (quantile * errors[j]);
             upper[j] = fit.Coefficients[j] + (quantile * errors[j]);
         }
@@ -99,9 +99,14 @@ internal static class IvDiagnostics
         }
 
         double statistic = Quadratic(fit.Coefficients, fit.Covariance, k, tested, fit.LargestRank);
+        // One restriction is one coefficient's square: its row's p-value, held past a double, rather than the tail of a
+        // rounded square (#1854).
+        double? single = df == 1
+            ? CoefficientTail.OneRestriction(fit.Coefficients[tested[0]], fit.Covariance[(tested[0] * k) + tested[0]], statistic, debiased, residualDf)
+            : null;
         return debiased
-            ? new WaldTest(statistic / df, Distributions.FisherSf(statistic / df, df, residualDf), df, residualDf)
-            : new WaldTest(statistic, Distributions.ChiSquaredSf(statistic, df), df, null);
+            ? new WaldTest(statistic / df, single ?? Distributions.FisherSf(statistic / df, df, residualDf), df, residualDf)
+            : new WaldTest(statistic, single ?? Distributions.ChiSquaredSf(statistic, df), df, null);
     }
 
     /// <summary>One row per endogenous regressor, each regression reported under the fit's own covariance.</summary>
@@ -157,13 +162,18 @@ internal static class IvDiagnostics
         }
 
         double statistic = Quadratic(full.Coefficients, full.Covariance, l, tested, full.LargestRank);
-        return spec.Type == IvCovarianceType.Unadjusted
+        bool unadjusted = spec.Type == IvCovarianceType.Unadjusted;
+        // One instrument is one coefficient's square, read as the Wald test of the model reads it (#1854).
+        double? single = instrumentCount == 1
+            ? CoefficientTail.OneRestriction(full.Coefficients[tested[0]], full.Covariance[(tested[0] * l) + tested[0]], statistic, unadjusted, n - l)
+            : null;
+        return unadjusted
             ? new WaldTest(
                 statistic / instrumentCount,
-                Distributions.FisherSf(statistic / instrumentCount, instrumentCount, n - l),
+                single ?? Distributions.FisherSf(statistic / instrumentCount, instrumentCount, n - l),
                 instrumentCount,
                 n - l)
-            : new WaldTest(statistic, Distributions.ChiSquaredSf(statistic, instrumentCount), instrumentCount, null);
+            : new WaldTest(statistic, single ?? Distributions.ChiSquaredSf(statistic, instrumentCount), instrumentCount, null);
     }
 
     /// <summary>
@@ -237,12 +247,6 @@ internal static class IvDiagnostics
         double statistic = problem.N * Dot(mean, Dense.Multiply(fit.Weight!, mean, l, l, 1));
         return new WaldTest(statistic, Distributions.ChiSquaredSf(statistic, df), df, null);
     }
-
-    // The normal tail itself, not the χ²₁ tail of t², whose rounding cost up to 504 ulps at |t| near 38 (#1218).
-    private static double TwoSided(double t, bool debiased, int residualDf) =>
-        debiased
-            ? Math.Min(1.0, 2.0 * Distributions.StudentSf(Math.Abs(t), residualDf))
-            : 2.0 * Distributions.NormalSf(Math.Abs(t));
 
     /// <summary><c>bᵀC⁻¹b</c> over the selected coefficients; NaN when their covariance is singular, where the reference inverts noise.</summary>
     private static double Quadratic(double[] coefficients, double[] covariance, int k, int[] selected, int largestRank)
