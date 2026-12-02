@@ -35,6 +35,27 @@ public static class Distributions
         return Beta.StudentSf(t, df);
     }
 
+    /// <summary>The upper tail of Student's <em>t</em>, by the exact path or, where <paramref name="acceptPrecisionLoss"/>, in doubles alone.</summary>
+    /// <param name="t">The statistic.</param>
+    /// <param name="df">Degrees of freedom; must be positive, and <c>+∞</c> is the standard normal law.</param>
+    /// <param name="acceptPrecisionLoss"><see langword="false"/> for the two-argument overload's exact path; <see langword="true"/> for
+    /// the double-only path, faster and within 2e-11 of the exact tail, relatively (spec 1752).</param>
+    /// <returns><c>scipy.stats.t.sf(t, df)</c>, as <see cref="StudentSf(double, double)"/> gives it or in doubles alone.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="df"/> is not positive.</exception>
+    /// <remarks>The double-only path holds df from one below 1e20, |t| to 1e50 and tails from 1e-280; elsewhere both paths are the exact one (#1752).</remarks>
+    public static double StudentSf(double t, double df, bool acceptPrecisionLoss)
+    {
+        if (acceptPrecisionLoss)
+        {
+            double fast = DoubleOnly.StudentSf(t, df);
+            if (!double.IsNaN(fast))
+            {
+                return fast;
+            }
+        }
+        return StudentSf(t, df);
+    }
+
     /// <summary>The value a Student's <em>t</em> falls below with probability <paramref name="p"/>.</summary>
     /// <param name="p">A probability in <c>[0, 1]</c>.</param>
     /// <param name="df">Degrees of freedom; must be positive, and <c>+∞</c> is the standard normal law.</param>
@@ -46,7 +67,7 @@ public static class Distributions
     /// answer the support's ends, <c>-∞</c> and <c>+∞</c>, as scipy's do (#1158).
     /// <strong>This is the quantile, not the inverse survival function</strong>: the smallest
     /// double whose lower tail reaches <paramref name="p"/>, judged on the smaller tail, where
-    /// <see cref="StudentIsf"/> is the smallest whose upper tail falls to it, one ulp apart where no
+    /// <see cref="StudentIsf(double, double)"/> is the smallest whose upper tail falls to it, one ulp apart where no
     /// double's tail is p. The reference page has why, and its exceptions.
     /// </remarks>
     public static double StudentQuantile(double p, double df)
@@ -62,7 +83,28 @@ public static class Distributions
             ?? StudentWithinTheDoubles(Beta.StudentLowerRoot(p, df) + 0.0, p, df, upper: false);
     }
 
-    /// <summary>The former name of <see cref="FisherSnedecorSf"/>, which it calls.</summary>
+    /// <summary>Student's quantile, by the exact path or, where <paramref name="acceptPrecisionLoss"/>, in doubles alone.</summary>
+    /// <param name="p">A probability in <c>[0, 1]</c>.</param>
+    /// <param name="df">Degrees of freedom; must be positive, and <c>+∞</c> is the standard normal law.</param>
+    /// <param name="acceptPrecisionLoss"><see langword="false"/> for the two-argument overload's exact path; <see langword="true"/> for
+    /// the double-only path, faster and a statistic whose double-only tail lies within 2e-11 of p, relatively, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
+    /// <returns><c>scipy.stats.t.ppf(p, df)</c>, as <see cref="StudentQuantile(double, double)"/> gives it or in doubles alone.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="p"/> is outside <c>[0, 1]</c>, or <paramref name="df"/> is not positive.</exception>
+    /// <remarks>The double-only path holds df from one below 1e20 and a doubled tail 2 min(p, 1 − p), and one less it, from 1e-280; elsewhere both paths are the exact one (#1752).</remarks>
+    public static double StudentQuantile(double p, double df, bool acceptPrecisionLoss)
+    {
+        if (acceptPrecisionLoss)
+        {
+            double fast = DoubleOnly.StudentQuantile(p, upper: false, df);
+            if (!double.IsNaN(fast))
+            {
+                return fast;
+            }
+        }
+        return StudentQuantile(p, df);
+    }
+
+    /// <summary>The former name of <see cref="FisherSnedecorSf(double, double, double)"/>, which it calls.</summary>
     /// <param name="f">The statistic.</param>
     /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
     /// <param name="denominatorDf">Denominator degrees of freedom; must be positive and finite.</param>
@@ -91,6 +133,28 @@ public static class Distributions
     {
         RequirePositiveDfs(numeratorDf, denominatorDf);
         return Beta.FisherSnedecorSf(f, numeratorDf, denominatorDf);
+    }
+
+    /// <summary>The upper tail of the <em>F</em> distribution, by the exact path or, where <paramref name="acceptPrecisionLoss"/>, in doubles alone.</summary>
+    /// <param name="f">The statistic.</param>
+    /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
+    /// <param name="denominatorDf">Denominator degrees of freedom; must be positive and finite.</param>
+    /// <param name="acceptPrecisionLoss"><see langword="false"/> for the three-argument overload's exact path; <see langword="true"/> for
+    /// the double-only path, faster and within 2e-11 of the exact tail, relatively (spec 1752).</param>
+    /// <returns><c>scipy.stats.f.sf(f, dfn, dfd)</c>, as <see cref="FisherSnedecorSf(double, double, double)"/> gives it or in doubles alone.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Either degrees-of-freedom argument is not positive.</exception>
+    /// <remarks>The double-only path holds dfs from one, and points and tails from 1e-280; elsewhere both paths are the exact one (#1752).</remarks>
+    public static double FisherSnedecorSf(double f, double numeratorDf, double denominatorDf, bool acceptPrecisionLoss)
+    {
+        if (acceptPrecisionLoss)
+        {
+            double fast = DoubleOnly.FisherTail(f, numeratorDf, denominatorDf, upper: true);
+            if (!double.IsNaN(fast))
+            {
+                return fast;
+            }
+        }
+        return FisherSnedecorSf(f, numeratorDf, denominatorDf);
     }
 
     /// <summary>The upper tail of the chi-squared distribution: <c>P(X &gt; x)</c>.</summary>
@@ -189,7 +253,7 @@ public static class Distributions
     /// <summary>Student's <em>t</em> lower tail: <c>P(T ≤ t)</c>.</summary>
     /// <param name="t">The statistic; <c>NaN</c> answers <c>NaN</c>.</param>
     /// <param name="df">Degrees of freedom; must be positive, and <c>+∞</c> is the standard normal law.</param>
-    /// <returns><c>scipy.stats.t.cdf(t, df)</c>, as the upper tail of <c>−t</c>, with <see cref="StudentSf"/>'s two limits.</returns>
+    /// <returns><c>scipy.stats.t.cdf(t, df)</c>, as the upper tail of <c>−t</c>, with <see cref="StudentSf(double, double)"/>'s two limits.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="df"/> is not positive.</exception>
     public static double StudentCdf(double t, double df)
     {
@@ -201,7 +265,28 @@ public static class Distributions
         return Beta.StudentSf(-t, df);
     }
 
-    /// <summary>The <c>t</c> with <c>P(T &gt; t) = p</c>: the inverse of <see cref="StudentSf"/>.</summary>
+    /// <summary>Student's <em>t</em> lower tail, by the exact path or, where <paramref name="acceptPrecisionLoss"/>, in doubles alone.</summary>
+    /// <param name="t">The statistic; <c>NaN</c> answers <c>NaN</c>.</param>
+    /// <param name="df">Degrees of freedom; must be positive, and <c>+∞</c> is the standard normal law.</param>
+    /// <param name="acceptPrecisionLoss"><see langword="false"/> for the two-argument overload's exact path; <see langword="true"/> for
+    /// the double-only path, faster and within 2e-11 of the exact tail, relatively (spec 1752).</param>
+    /// <returns><c>scipy.stats.t.cdf(t, df)</c>, as <see cref="StudentCdf(double, double)"/> gives it or in doubles alone.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="df"/> is not positive.</exception>
+    /// <remarks>The upper tail of <c>−t</c>, as <see cref="StudentSf(double, double, bool)"/> holds it (#1752).</remarks>
+    public static double StudentCdf(double t, double df, bool acceptPrecisionLoss)
+    {
+        if (acceptPrecisionLoss)
+        {
+            double fast = DoubleOnly.StudentSf(-t, df);
+            if (!double.IsNaN(fast))
+            {
+                return fast;
+            }
+        }
+        return StudentCdf(t, df);
+    }
+
+    /// <summary>The <c>t</c> with <c>P(T &gt; t) = p</c>: the inverse of <see cref="StudentSf(double, double)"/>.</summary>
     /// <param name="p">A probability in <c>[0, 1]</c>; the endpoints answer <c>+∞</c> and <c>-∞</c>.</param>
     /// <param name="df">Degrees of freedom; must be positive, and <c>+∞</c> is the standard normal law.</param>
     /// <returns><c>scipy.stats.t.isf(p, df)</c>; from <c>df = 1e20</c> the normal law's, and to <c>df = 1e-20</c> <c>+∞</c>
@@ -217,6 +302,27 @@ public static class Distributions
         RequirePositive(df, nameof(df));
         return Endpoint(p, double.PositiveInfinity, double.NegativeInfinity)
             ?? StudentWithinTheDoubles(Beta.StudentUpperRoot(p, df), p, df, upper: true);
+    }
+
+    /// <summary>The inverse of Student's upper tail, by the exact path or, where <paramref name="acceptPrecisionLoss"/>, in doubles alone.</summary>
+    /// <param name="p">A probability in <c>[0, 1]</c>; the endpoints answer <c>+∞</c> and <c>-∞</c>.</param>
+    /// <param name="df">Degrees of freedom; must be positive, and <c>+∞</c> is the standard normal law.</param>
+    /// <param name="acceptPrecisionLoss"><see langword="false"/> for the two-argument overload's exact path; <see langword="true"/> for
+    /// the double-only path, faster and a statistic whose double-only tail lies within 2e-11 of p, relatively, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
+    /// <returns><c>scipy.stats.t.isf(p, df)</c>, as <see cref="StudentIsf(double, double)"/> gives it or in doubles alone.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="p"/> is outside <c>[0, 1]</c>, or <paramref name="df"/> is not positive.</exception>
+    /// <remarks>The region of <see cref="StudentQuantile(double, double, bool)"/> (#1752).</remarks>
+    public static double StudentIsf(double p, double df, bool acceptPrecisionLoss)
+    {
+        if (acceptPrecisionLoss)
+        {
+            double fast = DoubleOnly.StudentQuantile(p, upper: true, df);
+            if (!double.IsNaN(fast))
+            {
+                return fast;
+            }
+        }
+        return StudentIsf(p, df);
     }
 
     /// <summary>The <em>F</em> density.</summary>
@@ -246,6 +352,28 @@ public static class Distributions
         return Beta.FisherSnedecorCdf(f, numeratorDf, denominatorDf);
     }
 
+    /// <summary>The <em>F</em> lower tail, by the exact path or, where <paramref name="acceptPrecisionLoss"/>, in doubles alone.</summary>
+    /// <param name="f">The statistic; <c>NaN</c> answers <c>NaN</c>.</param>
+    /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
+    /// <param name="denominatorDf">Denominator degrees of freedom; must be positive and finite.</param>
+    /// <param name="acceptPrecisionLoss"><see langword="false"/> for the three-argument overload's exact path; <see langword="true"/> for
+    /// the double-only path, faster and within 2e-11 of the exact tail, relatively (spec 1752).</param>
+    /// <returns><c>scipy.stats.f.cdf(f, dfn, dfd)</c>, as <see cref="FisherSnedecorCdf(double, double, double)"/> gives it or in doubles alone.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">Either degrees-of-freedom argument is not positive.</exception>
+    /// <remarks>The region of <see cref="FisherSnedecorSf(double, double, double, bool)"/> (#1752).</remarks>
+    public static double FisherSnedecorCdf(double f, double numeratorDf, double denominatorDf, bool acceptPrecisionLoss)
+    {
+        if (acceptPrecisionLoss)
+        {
+            double fast = DoubleOnly.FisherTail(f, numeratorDf, denominatorDf, upper: false);
+            if (!double.IsNaN(fast))
+            {
+                return fast;
+            }
+        }
+        return FisherSnedecorCdf(f, numeratorDf, denominatorDf);
+    }
+
     /// <summary>The value an <em>F</em> falls below with probability <paramref name="p"/>.</summary>
     /// <param name="p">A probability in <c>[0, 1]</c>; the endpoints answer <c>0</c> and <c>+∞</c>.</param>
     /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
@@ -260,7 +388,29 @@ public static class Distributions
             ?? FisherWithinTheDoubles(FisherQuantile.Invert(p, givenLower: true, numeratorDf, denominatorDf), p, givenLower: true, numeratorDf, denominatorDf);
     }
 
-    /// <summary>The <c>f</c> with <c>P(F &gt; f) = p</c>: the inverse of <see cref="FisherSnedecorSf"/>.</summary>
+    /// <summary>The <em>F</em> quantile, by the exact path or, where <paramref name="acceptPrecisionLoss"/>, in doubles alone.</summary>
+    /// <param name="p">A probability in <c>[0, 1]</c>; the endpoints answer <c>0</c> and <c>+∞</c>.</param>
+    /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
+    /// <param name="denominatorDf">Denominator degrees of freedom; must be positive and finite.</param>
+    /// <param name="acceptPrecisionLoss"><see langword="false"/> for the three-argument overload's exact path; <see langword="true"/> for
+    /// the double-only path, faster and a statistic whose double-only tail lies within 2e-11 of p, relatively, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
+    /// <returns><c>scipy.stats.f.ppf(p, dfn, dfd)</c>, as <see cref="FisherSnedecorQuantile(double, double, double)"/> gives it or in doubles alone.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="p"/> is outside <c>[0, 1]</c>, or a degrees-of-freedom argument is not positive.</exception>
+    /// <remarks>The double-only path holds dfs from one, p from 1e-280 to one less it, and roots from 1e-280 to 1e280; elsewhere both paths are the exact one (#1752).</remarks>
+    public static double FisherSnedecorQuantile(double p, double numeratorDf, double denominatorDf, bool acceptPrecisionLoss)
+    {
+        if (acceptPrecisionLoss)
+        {
+            double fast = DoubleOnly.FisherQuantile(p, givenLower: true, numeratorDf, denominatorDf);
+            if (!double.IsNaN(fast))
+            {
+                return fast;
+            }
+        }
+        return FisherSnedecorQuantile(p, numeratorDf, denominatorDf);
+    }
+
+    /// <summary>The <c>f</c> with <c>P(F &gt; f) = p</c>: the inverse of <see cref="FisherSnedecorSf(double, double, double)"/>.</summary>
     /// <param name="p">A probability in <c>[0, 1]</c>; the endpoints answer <c>+∞</c> and <c>0</c>.</param>
     /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
     /// <param name="denominatorDf">Denominator degrees of freedom; must be positive and finite.</param>
@@ -272,6 +422,28 @@ public static class Distributions
         RequirePositiveDfs(numeratorDf, denominatorDf);
         return Endpoint(p, double.PositiveInfinity, 0.0)
             ?? FisherWithinTheDoubles(FisherQuantile.Invert(p, givenLower: false, numeratorDf, denominatorDf), p, givenLower: false, numeratorDf, denominatorDf);
+    }
+
+    /// <summary>The inverse of the <em>F</em> upper tail, by the exact path or, where <paramref name="acceptPrecisionLoss"/>, in doubles alone.</summary>
+    /// <param name="p">A probability in <c>[0, 1]</c>; the endpoints answer <c>+∞</c> and <c>0</c>.</param>
+    /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
+    /// <param name="denominatorDf">Denominator degrees of freedom; must be positive and finite.</param>
+    /// <param name="acceptPrecisionLoss"><see langword="false"/> for the three-argument overload's exact path; <see langword="true"/> for
+    /// the double-only path, faster and a statistic whose double-only tail lies within 2e-11 of p, relatively, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
+    /// <returns><c>scipy.stats.f.isf(p, dfn, dfd)</c>, as <see cref="FisherSnedecorIsf(double, double, double)"/> gives it or in doubles alone.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="p"/> is outside <c>[0, 1]</c>, or a degrees-of-freedom argument is not positive.</exception>
+    /// <remarks>The region of <see cref="FisherSnedecorQuantile(double, double, double, bool)"/> (#1752).</remarks>
+    public static double FisherSnedecorIsf(double p, double numeratorDf, double denominatorDf, bool acceptPrecisionLoss)
+    {
+        if (acceptPrecisionLoss)
+        {
+            double fast = DoubleOnly.FisherQuantile(p, givenLower: false, numeratorDf, denominatorDf);
+            if (!double.IsNaN(fast))
+            {
+                return fast;
+            }
+        }
+        return FisherSnedecorIsf(p, numeratorDf, denominatorDf);
     }
 
     /// <summary>The chi-squared density.</summary>

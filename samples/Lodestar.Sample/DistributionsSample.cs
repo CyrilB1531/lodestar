@@ -37,6 +37,15 @@ internal static class DistributionsSample
         Console.WriteLine($"  F pdf, cdf, ppf, isf      = {Inv.F5(Distributions.FisherSnedecorPdf(1.0, 2.0, 20.0))}, "
             + $"{Inv.F5(Distributions.FisherSnedecorCdf(4.0, 2.0, 20.0))}, {Inv.F5(Distributions.FisherSnedecorQuantile(0.95, 2.0, 20.0))}, "
             + $"{Inv.F5(Distributions.FisherSnedecorIsf(0.05, 2.0, 20.0))}");
+        // The same tails and quantiles in doubles alone (#1752): faster, and some ulps further from the exact tail.
+        Console.WriteLine($"  t sf, cdf, ppf, isf (dbl) = {Inv.F5(Distributions.StudentSf(2.0, 12.0, acceptPrecisionLoss: true))}, "
+            + $"{Inv.F5(Distributions.StudentCdf(-2.0, 10.0, acceptPrecisionLoss: true))}, "
+            + $"{Inv.F5(Distributions.StudentQuantile(0.975, 12.0, acceptPrecisionLoss: true))}, "
+            + $"{Inv.F5(Distributions.StudentIsf(0.025, 12.0, acceptPrecisionLoss: true))}");
+        Console.WriteLine($"  F sf, cdf, ppf, isf (dbl) = {Inv.F5(Distributions.FisherSnedecorSf(4.0, 2.0, 20.0, acceptPrecisionLoss: true))}, "
+            + $"{Inv.F5(Distributions.FisherSnedecorCdf(4.0, 2.0, 20.0, acceptPrecisionLoss: true))}, "
+            + $"{Inv.F5(Distributions.FisherSnedecorQuantile(0.95, 2.0, 20.0, acceptPrecisionLoss: true))}, "
+            + $"{Inv.F5(Distributions.FisherSnedecorIsf(0.05, 2.0, 20.0, acceptPrecisionLoss: true))}");
         Console.WriteLine($"  chi2 pdf, cdf, ppf, isf   = {Inv.F5(Distributions.ChiSquaredPdf(2.0, 4.0))}, "
             + $"{Inv.F5(Distributions.ChiSquaredCdf(3.84, 1.0))}, {Inv.F5(Distributions.ChiSquaredQuantile(0.95, 1.0))}, "
             + $"{Inv.F5(Distributions.ChiSquaredIsf(0.05, 4.0))}");

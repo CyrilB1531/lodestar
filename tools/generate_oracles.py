@@ -6815,6 +6815,106 @@ def generate_stats_distribution_functions() -> dict:
     }
 
 
+# Even dfs, so F's shapes are integers and its tails finite binomial sums (#1752); both from 2e5 only once, the sum
+# taking a term per unit of the smaller shape.
+DOUBLE_ONLY_F_DFS = [2.0, 4.0, 10.0, 30.0, 100.0, 400.0, 2000.0, 20000.0, 200000.0, 2000000.0]
+DOUBLE_ONLY_T_DFS = [2.0, 4.0, 10.0, 30.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0]
+DOUBLE_ONLY_F_LEVELS = [1e-12, 1e-06, 0.001, 0.05, 0.5, 0.95, 0.999]
+DOUBLE_ONLY_T_LEVELS = [1e-12, 1e-06, 0.001, 0.05, 0.3]
+DOUBLE_ONLY_DIGITS = 60
+
+
+def _six_digits(value: float) -> float:
+    """A statistic rounded to six significant digits: a double every machine writes alike."""
+    return float(f"{value:.6g}")
+
+
+def _binomial_tail_below(count: int, trials: int, x, y):
+    """P(Bin(trials, x) < count) at DOUBLE_ONLY_DIGITS digits, x and y = 1 - x as Decimals: count terms from y^trials."""
+    term = y ** trials
+    total = term
+    ratio = x / y
+    for j in range(count - 1):
+        term = term * (trials - j) / (j + 1) * ratio
+        total += term
+    return total
+
+
+def _f_tails_exact(f: float, dfn: float, dfd: float):
+    """F's lower and upper tails at the double f, the binomial sum of I_x(a, b) over its shorter side."""
+    from decimal import Decimal
+
+    a, b = int(dfn) // 2, int(dfd) // 2
+    scaled = Decimal(int(dfn)) * Decimal(f)
+    x = scaled / (scaled + Decimal(int(dfd)))
+    y = Decimal(int(dfd)) / (scaled + Decimal(int(dfd)))
+    trials = a + b - 1
+    # 1 - I_x(a, b) = P(Bin(n, x) < a), a terms; I_x(a, b) = P(Bin(n, y) < b), b terms.
+    if a <= b:
+        upper = _binomial_tail_below(a, trials, x, y)
+        return 1 - upper, upper
+    lower = _binomial_tail_below(b, trials, y, x)
+    return lower, 1 - lower
+
+
+def _t_upper_exact(t: float, df: float):
+    """Student's upper tail at the double t, for an even df: (1 - sin(theta) S)/2, S = sum c_k cos(theta)^2k (A&S 26.7.3)."""
+    from decimal import Decimal
+
+    nu = int(df)
+    square = Decimal(t) * Decimal(t)
+    cos2 = Decimal(nu) / (Decimal(nu) + square)
+    sine = abs(Decimal(t)) / (Decimal(nu) + square).sqrt()
+    term = Decimal(1)
+    total = Decimal(1)
+    for k in range(1, nu // 2):
+        term = term * cos2 * (2 * k - 1) / (2 * k)
+        total += term
+    beyond = (1 - sine * total) / 2
+    return beyond if t >= 0 else 1 - beyond
+
+
+def generate_stats_double_only() -> dict:
+    """F and Student tails at even dfs to DOUBLE_ONLY_DIGITS digits, by finite sums, rounded once (#1752).
+
+    The statistics are scipy's quantiles at the levels above rounded to six digits, so the grid reaches each law's body
+    and far tails; the value at each is computed from the statistic itself, not from scipy.
+    """
+    import decimal
+
+    from scipy import stats as sps
+
+    cases = []
+    # A local context, so no generator run after this one inherits 60-digit arithmetic.
+    with decimal.localcontext() as context:
+        context.prec = DOUBLE_ONLY_DIGITS
+        context.Emin = decimal.MIN_EMIN
+        context.Emax = decimal.MAX_EMAX
+        for dfn in DOUBLE_ONLY_F_DFS:
+            for dfd in DOUBLE_ONLY_F_DFS:
+                if min(dfn, dfd) >= 200000.0 and dfn == dfd:
+                    continue
+                for level in DOUBLE_ONLY_F_LEVELS:
+                    f = _six_digits(float(sps.f.ppf(level, dfn, dfd)))
+                    lower, upper = _f_tails_exact(f, dfn, dfd)
+                    cases.append({"law": "f", "dfn": dfn, "dfd": dfd, "x": f, "cdf": float(lower), "sf": float(upper)})
+        for df in DOUBLE_ONLY_T_DFS:
+            for level in DOUBLE_ONLY_T_LEVELS:
+                magnitude = _six_digits(float(sps.t.isf(level, df)))
+                for t in (magnitude, -magnitude):
+                    upper = _t_upper_exact(t, df)
+                    cases.append({"law": "t", "df": df, "x": t, "cdf": float(1 - upper), "sf": float(upper)})
+    return {
+        "metadata": {
+            "library": "decimal",
+            "version": f"{DOUBLE_ONLY_DIGITS} digits",
+            FAMILY: "F and Student tails by finite sums",
+            "count": len(cases),
+        },
+        "cases": cases,
+    }
+
+
 def _ols_fixtures() -> list[dict]:
     """Designs chosen for what an inference table can get wrong, not for what a solve can."""
     return [
@@ -16978,6 +17078,7 @@ def main() -> None:
         "internal_validity.json": generate_internal_validity,
         "stats_distributions.json": generate_stats_distributions,
         "stats_distribution_functions.json": generate_stats_distribution_functions,
+        "stats_double_only.json": generate_stats_double_only,
         "search_bm25.json": generate_search_bm25,
         "text_similarity.json": generate_text_similarity,
         "survival_curves.json": generate_survival_curves,

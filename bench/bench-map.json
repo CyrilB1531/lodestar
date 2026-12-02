@@ -286,6 +286,11 @@
       "src/Lodestar.Stats/Distributions.cs",
       "src/Lodestar.Stats/Internal/**"
     ],
+    "DoubleOnlyIncumbentBenchmarks": [
+      "src/Lodestar.Stats/Distributions.cs",
+      "src/Lodestar.Stats/Internal/**",
+      "tests/oracles/stats_double_only.json"
+    ],
     "SplitterIncumbentBenchmarks": [
       "src/Lodestar.Preprocessing/Splitters.cs",
       "src/Lodestar.Preprocessing/FoldSplit.cs",

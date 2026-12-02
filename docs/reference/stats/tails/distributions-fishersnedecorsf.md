@@ -8,8 +8,14 @@ The upper tail of the *F* distribution: `P(F > f)`.
 public static double FisherSnedecorSf(double f, double numeratorDf, double denominatorDf)
 ```
 
+<!-- docs-declaration -->
+
+```csharp
+public static double FisherSnedecorSf(double f, double numeratorDf, double denominatorDf, bool acceptPrecisionLoss)
+```
+
 **Parameters** — `f` is the statistic. `numeratorDf` and `denominatorDf` are the two degrees of
-freedom, both of which must be positive and finite.
+freedom, both of which must be positive and finite. `acceptPrecisionLoss` is `false` for the exact path, the three-argument overload's, and `true` for the double-only path the remarks describe.
 
 **Returns** — `scipy.stats.f.sf(f, dfn, dfd)`.
 
@@ -26,6 +32,7 @@ double overall = Distributions.FisherSnedecorSf(4.0, 2.0, 20.0);  // => 0.034571
 
 // Far into the tail, where an absolute tolerance would accept a zero.
 double extreme = Distributions.FisherSnedecorSf(500.0, 3.0, 100.0);  // => 4.8466962308085…
+double fast = Distributions.FisherSnedecorSf(4.0, 2.0, 20.0, acceptPrecisionLoss: true);  // => 0.0345716…
 ```
 
 **Remarks** — the same tail one-way ANOVA already reports here, exposed for a caller that computed
@@ -34,6 +41,8 @@ package its groups.
 
 The two degrees of freedom are **not** interchangeable: `FisherSnedecorSf(f, a, b)` and `FisherSnedecorSf(f, b, a)`
 are different numbers, and the numerator's is the one that counts the constraints being tested.
+
+**`acceptPrecisionLoss: true` computes in doubles alone** ([#1752](https://github.com/CyrilB1531/lodestar/issues/1752)): the incomplete beta by its continued fraction's even part, one division a pair of terms, by its closed form where a shape is one, by Temme's expansion where both shapes reach `3e4`, and by the double forms where a shape of 1000 meets one of at most 20 or more than 1000 times smaller, or where a shape passes `1e15`. It is ahead of Meta.Numerics on every case [`performance.md`](../../../../src/Lodestar.Stats/performance.md) times. Against 60-digit finite sums it lies at a median of 0 to 11 ulps and at most 831, where Math.NET Numerics lies at 5 to 6.9e5 and at most 2.5e11, and over 100,000 random points within `2e-11` of the exact path, relatively, the worst found 3.8e4 ulps where Math.NET Numerics reads `0`; it is not rounded once, so two neighbouring statistics can read their tails out of order. Below a df of one, where a half of `d₁f/(d₁f + d₂)`, the front or the tail it returns falls under `1e-280`, or at an end of the support, it is the exact path.
 
 **Applies to** — net10.0, netstandard2.0.
 
