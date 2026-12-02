@@ -38,6 +38,9 @@ internal sealed class PanelFit
 
     public int? Bandwidth { get; set; }
 
+    /// <summary>Each variance held as two doubles where the covariance is a dispersion times a fixed matrix, else null.</summary>
+    public (double High, double Low)[]? HeldVariances { get; set; }
+
     /// <summary>The most rank its covariance can hold: <c>G − 1</c> clustered, the periods less one under Driscoll-Kraay.</summary>
     /// <remarks>Read before the covariance set it, a zero would make every model test NaN; it throws instead.</remarks>
     public int LargestRank
@@ -117,7 +120,7 @@ internal static class PanelCore
 
         (double residualVariance, double effectsVariance, double rho) = Decomposition(panel, coefficients, residuals);
         PanelFit decomposed = With(fit, residualVariance, effectsVariance, rho, null);
-        (decomposed.Covariance, decomposed.Bandwidth, decomposed.LargestRank) =
+        (decomposed.Covariance, decomposed.Bandwidth, decomposed.LargestRank, decomposed.HeldVariances) =
             PanelCovariance.Estimate(x, k, residuals, spec(absorbed, effect, n));
         return decomposed;
     }
@@ -167,7 +170,7 @@ internal static class PanelCore
             ResponseGroups = hasConstant ? ResponseGroups.EntityMeans : ResponseGroups.None,
             CentringMean = hasConstant ? Mean(y) : 0.0,
         };
-        (fit.Covariance, fit.Bandwidth, fit.LargestRank) = PanelCovariance.Estimate(x, k, residuals, spec);
+        (fit.Covariance, fit.Bandwidth, fit.LargestRank, fit.HeldVariances) = PanelCovariance.Estimate(x, k, residuals, spec);
         return fit;
     }
 
@@ -219,7 +222,7 @@ internal static class PanelCore
         double[] coefficients = LeastSquares(x, y, k);
         double[] residuals = Residuals(y, x, k, coefficients);
         var fit = new PanelFit(y, x, k, coefficients, residuals, y.Length - k);
-        (fit.Covariance, fit.Bandwidth, fit.LargestRank) =
+        (fit.Covariance, fit.Bandwidth, fit.LargestRank, fit.HeldVariances) =
             PanelCovariance.Estimate(x, k, residuals, spec([.. entities], [.. periods], clusters is null ? null : [.. clusters]));
         return fit;
     }
@@ -284,7 +287,7 @@ internal static class PanelCore
             // With σᵤ² computed zero θ is 0 or, both exactly zero, 0/0, whose NaN Gram IvCore.Invert refuses as collinear.
             ResponseGroups = ResponseGroups.Entity,
         };
-        (fit.Covariance, fit.Bandwidth, fit.LargestRank) = PanelCovariance.Estimate(x, k, residuals, spec);
+        (fit.Covariance, fit.Bandwidth, fit.LargestRank, fit.HeldVariances) = PanelCovariance.Estimate(x, k, residuals, spec);
         return fit;
     }
 

@@ -170,15 +170,22 @@ public static class KendallTau
         double variance = (((pairs * ((2.0 * n) + 5.0)) - counts.X1 - counts.Y1) / 18.0)
             + (2.0 * counts.XTies * counts.YTies / pairs)
             + (counts.X0 * counts.Y0 / (9.0 * pairs * (n - 2.0)));
+        // The same variance from the counts, held as two doubles, so the tail reads none of its divisions' rounding (#1858).
+        DoubleDouble pairsHeld = DoubleDouble.Product(n, n - 1.0);
+        DoubleDouble held = (((((2.0 * n) + 5.0) * pairsHeld) - new DoubleDouble(counts.X1, 0.0) - new DoubleDouble(counts.Y1, 0.0))
+                / new DoubleDouble(18.0, 0.0))
+            + (DoubleDouble.Product(2.0 * counts.XTies, counts.YTies) / pairsHeld)
+            + (DoubleDouble.Product(counts.X0, counts.Y0) / ((9.0 * (n - 2.0)) * pairsHeld));
+        double error = Math.Sqrt(variance);
 
         // The tail at excess/√variance, the quotient held past a double, which the tail amplifies about z²-fold (#1854).
         return alternative switch
         {
             // The upper tail at −excess, not one minus the tail at excess: the far tail is where the complement of a
             // value near one has no bits left to give.
-            Alternative.Less => SquaredRatioTail.NormalUpperTailOverRoot(-excess, variance),
-            Alternative.Greater => SquaredRatioTail.NormalUpperTailOverRoot(excess, variance),
-            Alternative.TwoSided => 2.0 * SquaredRatioTail.NormalUpperTailOverRoot(Math.Abs(excess), variance),
+            Alternative.Less => SquaredRatioTail.NormalUpperTailOverRoot(-excess, held.High, held.Low, error),
+            Alternative.Greater => SquaredRatioTail.NormalUpperTailOverRoot(excess, held.High, held.Low, error),
+            Alternative.TwoSided => 2.0 * SquaredRatioTail.NormalUpperTailOverRoot(Math.Abs(excess), held.High, held.Low, error),
             _ => throw new ArgumentOutOfRangeException(nameof(alternative), alternative, null),
         };
     }

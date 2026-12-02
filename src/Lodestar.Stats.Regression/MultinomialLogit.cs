@@ -147,12 +147,13 @@ public static class MultinomialLogit
             for (int k = 0; k < columnCount; k++)
             {
                 double estimate = fit.Coefficients[(j * columnCount) + k];
-                double error = Math.Sqrt(fit.Variances[(j * columnCount) + k]);
+                double variance = fit.Variances[(j * columnCount) + k];
+                double error = Math.Sqrt(variance);
                 coefficients[j][k] = estimate;
                 errors[j][k] = error;
                 z[j][k] = estimate / error;
-                // The normal tail of the ratio held past a double, as GeneralizedLinearModel reads it (#1218, #1854).
-                p[j][k] = SquaredRatioTail.TwoSidedOverError(estimate, error);
+                // The normal tail of the estimate over the root of its variance, as GeneralizedLinearModel reads it (#1858).
+                p[j][k] = CoefficientTail.TwoSided(estimate, variance, student: false, 0);
                 lower[j][k] = estimate - (multiplier * error);
                 upper[j][k] = estimate + (multiplier * error);
             }

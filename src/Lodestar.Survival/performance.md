@@ -91,20 +91,21 @@ robust variance is linear here where lifelines' score residuals are quadratic in
 Full method:
 [`bench/README.md`](https://github.com/CyrilB1531/lodestar/blob/main/bench/README.md#66-the-log-rank-family-the-restricted-mean-and-the-concordance-index-against-lifelines-issue-1170).
 No .NET library computes any of these, so lifelines 0.30.3 on numpy 2.5.3 is the incumbent. Machine:
-AMD Ryzen 7 8700G w/ Radeon 780M Graphics, 1 CPU, 16 logical and 8 physical cores, .NET 10.0.12,
-under the repository's machine lock on 2026-09-26: the Python side 08:05 to 08:07 UTC, the C# side
-08:07 to 08:10 UTC. Milliseconds of processor time per call, best of five; each operation includes
+AMD Ryzen 7 8700G w/ Radeon 780M Graphics, 1 CPU, 16 logical and 8 physical cores, .NET 10.0.15,
+under the repository's machine lock on 2026-11-30, after #1854 read the two-group log-rank's and
+`CompareAt`'s tails at a quotient held past a double: the C# side 21:44 to 21:47 UTC, the Python side
+21:47 to 21:49 UTC. Milliseconds of processor time per call, best of five; each operation includes
 the fit it reads.
 
 | operation | 1,000 | 10,000 | 100,000 |
 | --- | ---: | ---: | ---: |
-| [`LogRank.Test`](../../docs/reference/survival/estimators/logrank-test.md), Wilcoxon, weighted | 0.014 / 5.87 (**413**) | 0.157 / 6.92 (**44.1**) | 2.76 / 12.9 (**4.68**) |
-| `LogRank.Test`, Fleming-Harrington | 0.020 / 9.05 (**447**) | 0.210 / 11.3 (**54.0**) | 2.68 / 20.8 (**7.77**) |
-| [`LogRank.MultiGroup`](../../docs/reference/survival/estimators/logrank-multigroup.md), five groups | 0.067 / 11.9 (**179**) | 1.47 / 20.2 (**13.8**) | 6.86 / 32.0 (**4.67**) |
-| [`LogRank.Pairwise`](../../docs/reference/survival/estimators/logrank-pairwise.md), ten pairs | 0.175 / 60.1 (**343**) | 2.94 / 71.8 (**24.4**) | 29.2 / 129 (**4.42**) |
-| [`KaplanMeier.RestrictedMean`](../../docs/reference/survival/estimators/kaplanmeier-restrictedmean.md), with the fit | 0.054 / 470 (**8,722**) | 1.13 / 522 (**464**) | 5.95 / 193 (**32.5**) |
-| [`KaplanMeier.CompareAt`](../../docs/reference/survival/estimators/kaplanmeier-compareat.md), with two fits | 0.022 / 6.29 (**284**) | 0.215 / 7.87 (**36.7**) | 3.30 / 15.8 (**4.79**) |
-| [`Concordance.Index`](../../docs/reference/survival/estimators/concordance-index.md) | 0.031 / 3.99 (**130**) | 1.45 / 47.9 (**33.0**) | 18.5 / 414 (**22.3**) |
+| [`LogRank.Test`](../../docs/reference/survival/estimators/logrank-test.md), Wilcoxon, weighted | 0.016 / 6.27 (**380**) | 0.167 / 7.59 (**45.4**) | 3.27 / 15.3 (**4.70**) |
+| `LogRank.Test`, Fleming-Harrington | 0.022 / 9.72 (**439**) | 0.215 / 12.5 (**58.0**) | 3.09 / 23.7 (**7.66**) |
+| [`LogRank.MultiGroup`](../../docs/reference/survival/estimators/logrank-multigroup.md), five groups | 0.072 / 13.0 (**182**) | 1.60 / 22.7 (**14.2**) | 8.09 / 37.0 (**4.58**) |
+| [`LogRank.Pairwise`](../../docs/reference/survival/estimators/logrank-pairwise.md), ten pairs | 0.181 / 66.1 (**365**) | 3.06 / 76.9 (**25.2**) | 37.0 / 157 (**4.25**) |
+| [`KaplanMeier.RestrictedMean`](../../docs/reference/survival/estimators/kaplanmeier-restrictedmean.md), with the fit | 0.060 / 493 (**8,269**) | 1.25 / 520 (**417**) | 6.44 / 194 (**30.1**) |
+| [`KaplanMeier.CompareAt`](../../docs/reference/survival/estimators/kaplanmeier-compareat.md), with two fits | 0.024 / 6.96 (**286**) | 0.269 / 8.65 (**32.1**) | 3.59 / 18.0 (**5.03**) |
+| [`Concordance.Index`](../../docs/reference/survival/estimators/concordance-index.md) | 0.033 / 4.09 (**126**) | 1.58 / 49.1 (**31.1**) | 19.9 / 430 (**21.7**) |
 
 Each cell is Lodestar / lifelines, and the ratio lifelines over Lodestar.
 
@@ -113,9 +114,3 @@ elapsed and processor times agree. The small sizes measure lifelines' pandas ove
 arithmetic. The restricted mean is the outlier because lifelines integrates the second moment by
 adaptive quadrature over a step function, which is both the cost and the 1.5 % divergence the
 reference page records; this sums the steps.
-
-**Re-run after #1854**, which reads the two-group log-rank's and `CompareAt`'s tails at a quotient held past a double:
-the same machine, .NET 10.0.15, lifelines 0.30.3 on numpy 2.5.3, under the machine lock on 2026-11-30 20:40 to 20:45
-UTC. Every row stays ahead on processor time, the narrowest `LogRank.MultiGroup` at 100,000 subjects, 7.36 / 32.6 ms
-(**4.42**); `LogRank.Test` under Wilcoxon reads 0.015 / 5.74 ms (**377**) at 1,000 and `KaplanMeier.CompareAt`
-0.023 / 6.33 ms (**270**).

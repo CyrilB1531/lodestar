@@ -376,9 +376,9 @@ public sealed class CoxEdgeTests
     }
 
     /// <summary>
-    /// 2,500 subjects, the covariate's four fifths dying first: mpmath at 80 digits on the coefficient and standard
-    /// error pinned below reads the p-value 1.3571528664998067e-115, which main's <c>2·NormalSf(|coef/se|)</c> misses by
-    /// 209 ulps, 1.3571528664997596e-115 (#1854).
+    /// 2,500 subjects, the covariate's four fifths dying first: mpmath at 80 digits on the coefficient pinned below over
+    /// the root of its variance, 0.0017092880095358595, whose rounded root is the pinned error, reads the p-value
+    /// 1.3571528664997702e-115, which main's <c>2·NormalSf(|coef/se|)</c> misses by 162 ulps (#1854, #1858).
     /// </summary>
     [Fact]
     public void A_coefficient_reads_its_far_tail_to_eight_ulps()
@@ -391,13 +391,14 @@ public sealed class CoxEdgeTests
         CoxSummary fit = CoxProportionalHazards.Fit(design, durations, events, 1);
 
         // Pinned so a change to the fit's arithmetic asks for the reference to be recomputed.
-        Assert.Equal((0.944833432388739, 0.041343536490434145), (fit.Coefficients[0], fit.StandardErrors[0]));
-        Assert.Equal(1.3571528664998067e-115, fit.PValues[0], 8.0 * (Math.BitIncrement(1.3571528664998067e-115) - 1.3571528664998067e-115));
+        Assert.Equal((0.944833432388739, Math.Sqrt(0.0017092880095358595)), (fit.Coefficients[0], fit.StandardErrors[0]));
+        Assert.Equal(1.3571528664997702e-115, fit.PValues[0], 8.0 * (Math.BitIncrement(1.3571528664997702e-115) - 1.3571528664997702e-115));
     }
 
     /// <summary>
-    /// The Weibull AFT on the same subjects, a duration later: mpmath at 80 digits on the shape's coefficient and error
-    /// pinned below reads 1.0939332602962725e-149 at 1,500 subjects, which main misses by 123 ulps (#1854).
+    /// The Weibull AFT on the same subjects, a duration later: mpmath at 80 digits on the shape's coefficient pinned below
+    /// over the root of its variance, 0.00045764071455919495, reads 1.0939332602962252e-149 at 1,500 subjects, which main
+    /// misses by 218 ulps (#1854, #1858).
     /// </summary>
     [Fact]
     public void An_aft_coefficient_reads_its_far_tail_to_eight_ulps()
@@ -409,7 +410,7 @@ public sealed class CoxEdgeTests
 
         AftSummary fit = AcceleratedFailureTime.Fit(design, durations, events, 1, AftModel.Weibull);
 
-        Assert.Equal((0.5574452450368658, 0.021392538759090633), (fit.Coefficients[2], fit.StandardErrors[2]));
-        Assert.Equal(1.0939332602962725e-149, fit.PValues[2], 8.0 * (Math.BitIncrement(1.0939332602962725e-149) - 1.0939332602962725e-149));
+        Assert.Equal((0.5574452450368658, Math.Sqrt(0.00045764071455919495)), (fit.Coefficients[2], fit.StandardErrors[2]));
+        Assert.Equal(1.0939332602962252e-149, fit.PValues[2], 8.0 * (Math.BitIncrement(1.0939332602962252e-149) - 1.0939332602962252e-149));
     }
 }

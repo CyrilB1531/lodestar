@@ -61,7 +61,8 @@ at one, are fitted alike, where the column of ones beside lags of `2^52` was ref
 `2^52` and lag coefficients of zero at `2^-60`.
 
 **The tests read the normal, not Student's t**, which is what `statsmodels` does for this model, each coefficient over
-its standard error held past a double so the far tail keeps its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)), and **no intervals are
+the root of its variance, the squared norm and residual variance held as two factors and the quotient past a double, so
+the far tail keeps its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)), and **no intervals are
 reported** because the reference publishes none — its `VARResults` has no `conf_int`.
 
 Lag-order selection, impulse responses, forecast-error variance decomposition and Granger causality are not here; each

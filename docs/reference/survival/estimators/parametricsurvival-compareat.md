@@ -14,8 +14,8 @@ two fits from [`ParametricSurvival`](parametricsurvival.md), of the same model o
 
 **Returns** — a [`TestResult`](../../stats/tests/testresult.md): the chi-squared statistic on one
 degree of freedom, the square of the gap over its error, and its p-value read off that ratio's two-sided normal
-tail, that ratio held past a double so the far tail keeps its digits
-([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)) — or, where the variance is not positive or is
+tail, that ratio held past a double and the variance's two quotients and their sum with it, so the far tail keeps
+its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)) — or, where the variance is not positive or is
 infinite, or the gap is zero or not finite, the statistic `gap²/variance` and its chi-squared tail, as lifelines reads them.
 
 **Exceptions** — `ArgumentNullException` when a fit is `null`. `ArgumentOutOfRangeException` when

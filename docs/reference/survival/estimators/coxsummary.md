@@ -13,8 +13,8 @@ public sealed class CoxSummary
 - `Coefficients` are the log hazard ratios.
 - `StandardErrors` are the square roots of the inverse observed information's diagonal.
 - `ZStatistics` is each coefficient over its standard error.
-- `PValues` are two-sided, from the normal tail of each coefficient over its standard error, that ratio held
-  past a double so the far tail keeps its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+- `PValues` are two-sided, from the normal tail of each coefficient over the root of its variance, that ratio held
+  past a double and the root not rounded first, so the far tail keeps its digits ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)).
 - `ConfidenceLower` and `ConfidenceUpper` are each coefficient's interval at `ConfidenceLevel`.
 - `HazardRatios`, `HazardRatioLower` and `HazardRatioUpper` are the exponentials of the three above.
 

@@ -36,7 +36,7 @@ internal static class IvDiagnostics
         {
             errors[j] = Math.Sqrt(fit.Covariance[(j * k) + j]);
             t[j] = exact ? double.NaN : fit.Coefficients[j] / errors[j];
-            p[j] = exact ? double.NaN : CoefficientTail.TwoSided(fit.Coefficients[j], errors[j], spec.Debiased, residualDf);
+            p[j] = exact ? double.NaN : CoefficientTail.TwoSided(fit.Coefficients[j], fit.Covariance[(j * k) + j], spec.Debiased, residualDf);
             lower[j] = fit.Coefficients[j] - (quantile * errors[j]);
             upper[j] = fit.Coefficients[j] + (quantile * errors[j]);
         }
@@ -99,8 +99,8 @@ internal static class IvDiagnostics
         }
 
         double statistic = Quadratic(fit.Coefficients, fit.Covariance, k, tested, fit.LargestRank);
-        // One restriction is one coefficient's square: its row's p-value, held past a double, rather than the tail of a
-        // rounded square (#1854).
+        // One restriction is one coefficient's square: its row's tail at the coefficient over the root of its variance,
+        // held past a double, rather than the tail of a rounded square (#1854, #1858).
         double? single = df == 1
             ? CoefficientTail.OneRestriction(fit.Coefficients[tested[0]], fit.Covariance[(tested[0] * k) + tested[0]], statistic, debiased, residualDf)
             : null;

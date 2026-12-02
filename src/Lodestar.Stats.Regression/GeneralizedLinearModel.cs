@@ -123,8 +123,10 @@ public static class GeneralizedLinearModel
                 + "to inspect it.");
         }
 
-        double dispersion = Irls.Scale(shape, response, fit.Mean, residualDegreesOfFreedom);
-        double[] errors = LeastSquares.StandardErrors(fit.InverseUpper, parameterCount, dispersion);
+        (double scaleTotal, double scaleCount) = Irls.ScaleParts(shape, response, fit.Mean, residualDegreesOfFreedom);
+        double dispersion = scaleTotal / scaleCount;
+        double[] norms = LeastSquares.SquaredNorms(fit.InverseUpper, parameterCount);
+        var errors = new double[parameterCount];
         var z = new double[parameterCount];
         var p = new double[parameterCount];
         var lower = new double[parameterCount];
@@ -133,9 +135,12 @@ public static class GeneralizedLinearModel
 
         for (int j = 0; j < parameterCount; j++)
         {
+            double variance = norms[j] * dispersion;
+            errors[j] = Math.Sqrt(variance);
             z[j] = fit.Coefficients[j] / errors[j];
-            // The normal tail of the ratio held past a double, which the tail amplifies about z²-fold (#1218, #1854).
-            p[j] = SquaredRatioTail.TwoSidedOverError(fit.Coefficients[j], errors[j]);
+            // The normal tail of the coefficient over the root of its variance, its dispersion's quotient held too (#1858).
+            (double high, double low) = SquaredRatioTail.HeldProduct(norms[j], scaleTotal, scaleCount);
+            p[j] = CoefficientTail.TwoSided(fit.Coefficients[j], high, low, errors[j], student: false, 0);
             lower[j] = fit.Coefficients[j] - (multiplier * errors[j]);
             upper[j] = fit.Coefficients[j] + (multiplier * errors[j]);
         }

@@ -12,8 +12,9 @@ public sealed class IvFirstStage
 instruments. `PartialRSquared` is the instruments' alone, once both sides are purged of the
 exogenous regressors. `SheaRSquared` is Shea's partial R², which also accounts for the other
 endogenous regressors. `InstrumentTest`, `NaN` when its covariance block is singular, is the joint test that the instruments' first-stage
-coefficients are zero, a [`WaldTest`](../common/waldtest.md); with one instrument its p-value is the tail at that
-coefficient over its error, held past a double ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854)).
+coefficients are zero, a [`WaldTest`](../common/waldtest.md); with one instrument its p-value is Student's `F(1, n − l)`
+tail under the unadjusted covariance, `l` the first stage's parameters, and the normal's under the others, `Debiased`
+or not, at that coefficient over the root of its variance, held past a double ([#1854](https://github.com/CyrilB1531/lodestar/issues/1854), [#1858](https://github.com/CyrilB1531/lodestar/issues/1858)).
 
 **Example** — two instruments that explain the endogenous regressor almost entirely.
 

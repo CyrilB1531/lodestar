@@ -189,7 +189,7 @@ internal sealed class SharedReflections
         int response, int order, double[] inverse, double[] squaredNorms, double residualSumOfSquares)
     {
         double[] projected = _projected[response];
-        double residualVariance = residualSumOfSquares / (_rows - order);
+        double residualVariance = residualSumOfSquares / ResidualCount(order);
         var coefficients = new double[order];
         var standardErrors = new double[order];
         for (int i = 0; i < order; i++)
@@ -206,4 +206,7 @@ internal sealed class SharedReflections
 
         return (coefficients, standardErrors);
     }
+
+    /// <summary>The residual degrees of freedom on the first <paramref name="order"/> columns, the divisor <see cref="Estimates"/> reads.</summary>
+    internal int ResidualCount(int order) => _rows - order;
 }
