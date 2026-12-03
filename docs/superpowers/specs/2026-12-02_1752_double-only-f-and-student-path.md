@@ -149,13 +149,26 @@ holds it at `LODESTAR_DOUBLE_ONLY_SWEEP=100`, which pre-review-gate runs: 2 mill
 `1e15` with a third of the pairs within a factor of two, at statistics a quarter log-uniform from `1e-30` to `1e30` and
 the rest some standard deviations from the mean, both tails each; 2 million Student draws, df from 1 to `1e19`, `t`
 across the centre and both tails; 200,000 quantile draws, p log-uniform down to `1e-280` or uniform. It holds the tails
-within `1e-10` of the exact path and the quantiles within `1e-11` of the exact path's answer; the suite runs a hundredth
+within `1e-10` of the exact path, the promise, and the quantiles within `1e-11` of the exact path's answer, a measured
+figure the quantile pages do not promise; the suite runs a hundredth
 of it in seconds. An independent sweep (other seeds, 3.4 million F tails, 1.8 million Student tails, a million
 quantiles) measured at worst `5.2e-11` for F tails (both shapes from `3e4`, the exact path's own `1.5e-11` included),
 `4.8e-12` for Student's, `2.6e-13` and `1.4e-12` for the F and Student quantiles, and in every region Math.NET Numerics'
 worst far past ours: `3.2e6` for F tails, past `1e200` for Student's, and failures for both quantiles. The tight
 `2e-11` the earlier rounds wrote held over the sums but not over the sweep against the exact path, so it is no longer
 promised.
+
+**Tails past every double, answered here** (#1752's review): where Stirling's bounds on Γ and the integrand's bound
+`I_x ≤ front/(a·min(1, y))` put the small tail under half the smallest subnormal, it reads `0` and the other side `1`
+before any method runs, and the small side between that and `1e-280` is the exact path's; the large side also reads `1`
+wherever its complement's front falls under `1e-280`. Checked only past 30 standard deviations or a point within `1e-20`
+of an end. `FisherSnedecorCdf(3018.2, 4118.26, 6559.62, true)` had taken 420 ns to the exact path's 231; the benchmark
+rows `DoubleOnly_FisherCdf_Underflowed` and `DoubleOnly_FisherSf_Underflowed` time it at 39.4 ns each, the exact path's
+89.6 and 91.4 (2026-12-03, 14:13 to 14:27 UTC).
+
+**The fraction's tolerance is `5e-11`, and Temme's expansion takes over from both shapes of `1e4`** where neither the
+fraction nor BGRAT holds: at `1e-11`, the fraction's first-term cancellation near its switch point, `(a + b)ε`, sent the
+median quantiles of dfs around `(48713, 347225)` to the exact path.
 
 ## Settled
 

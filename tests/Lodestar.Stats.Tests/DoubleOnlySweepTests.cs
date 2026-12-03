@@ -10,7 +10,8 @@ namespace Lodestar.Stats.Tests;
 /// The bound the <c>acceptPrecisionLoss</c> tails promise, held over a seeded sweep of the whole region: dfs log-uniform
 /// from 1 to 1e15, a third of the F pairs within a factor of two of each other, statistics across the centre and both
 /// tails, against the exact path (#1752's review). The suite runs a slice in seconds; <c>LODESTAR_DOUBLE_ONLY_SWEEP</c>
-/// scales it, 100 giving the 4.5 million tails and 1 million quantiles the spec reports.
+/// scales it: at 100, 2 million F draws and 2 million Student draws, both tails of each, and 200,000 quantile draws, an F
+/// and a Student quantile of each where the exact path's answer lies in the region.
 /// </summary>
 public sealed class DoubleOnlySweepTests
 {

@@ -42,7 +42,8 @@ public static class Distributions
     /// the double-only path, faster and within 1e-10 of the exact path, relatively, over the seeded sweep that holds it (spec 1752).</param>
     /// <returns><c>scipy.stats.t.sf(t, df)</c>, as <see cref="StudentSf(double, double)"/> gives it or in doubles alone.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="df"/> is not positive.</exception>
-    /// <remarks>The double-only path holds df from one below 1e20, |t| to 1e50 and tails from 1e-280; elsewhere both paths are the exact one (#1752).</remarks>
+    /// <remarks>The double-only path holds df from one below 1e20, |t| to 1e50 and tails from 1e-280, and answers 0, or 1 on the
+    /// other side, for a tail a bound puts past every double; elsewhere both paths are the exact one (#1752).</remarks>
     public static double StudentSf(double t, double df, bool acceptPrecisionLoss)
     {
         if (acceptPrecisionLoss)
@@ -143,7 +144,8 @@ public static class Distributions
     /// the double-only path, faster and within 1e-10 of the exact path, relatively, over the seeded sweep that holds it (spec 1752).</param>
     /// <returns><c>scipy.stats.f.sf(f, dfn, dfd)</c>, as <see cref="FisherSnedecorSf(double, double, double)"/> gives it or in doubles alone.</returns>
     /// <exception cref="ArgumentOutOfRangeException">Either degrees-of-freedom argument is not positive.</exception>
-    /// <remarks>The double-only path holds dfs from one, and points and tails from 1e-280; elsewhere both paths are the exact one (#1752).</remarks>
+    /// <remarks>The double-only path holds dfs from one, and points and tails from 1e-280, and answers 0, or 1 on the other side,
+    /// for a tail a bound puts past every double; elsewhere both paths are the exact one (#1752).</remarks>
     public static double FisherSnedecorSf(double f, double numeratorDf, double denominatorDf, bool acceptPrecisionLoss)
     {
         if (acceptPrecisionLoss)

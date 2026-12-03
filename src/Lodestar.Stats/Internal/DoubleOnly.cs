@@ -3,11 +3,11 @@ namespace Lodestar.Stats.Internal;
 /// <summary>The F and Student tails and quantiles in doubles alone, which <c>acceptPrecisionLoss</c> selects (#1752).</summary>
 /// <remarks>
 /// The incomplete beta is the continued fraction of Abramowitz and Stegun 26.5.8, its even part evaluated by Steed's method
-/// over one denominator a pair, so each pair costs one division; the front is <see cref="Beta.FastFront"/>, and a shape of
-/// one is the closed form. Temme's expansion takes both shapes from 3e4, and the double forms of
-/// <see cref="Beta.RegularizedIncomplete(double, double, double, double, in Beta.ShapeLogs, double)"/> one shape past 1000
-/// against another below 20 or a thousandth of it, or a shape past 1e15. Each member answers NaN outside the region it
-/// holds, where the caller takes the exact path. The quantiles are Halley's iteration on that tail.
+/// over one denominator a pair, so each pair costs one division, where its estimated error allows; the front is
+/// <see cref="Beta.FastFront"/>, and a shape of one is the closed form. Temme's expansion takes both shapes from 3e4 within
+/// a factor of 1000, or from 1e4 where neither the fraction nor BGRAT holds, and the double forms of <see cref="Beta.RegularizedIncomplete(double, double, double, double, in Beta.ShapeLogs, double)"/>
+/// DiDonato and Morris's region, one shape from 1000 and the other's cube under its square, or a shape past 1e15. Each member
+/// answers NaN outside the region it holds, where the caller takes the exact path. The quantiles are Halley's iteration.
 /// </remarks>
 internal static class DoubleOnly
 {
@@ -26,14 +26,31 @@ internal static class DoubleOnly
     private const double LopsidedRatio = 1e3;
 
     // The fraction's error FractionError may estimate, and its two coefficients, fitted over above the measured worst.
-    private const double FractionTolerance = 1e-11;
+    private const double FractionTolerance = 5e-11;
     private const double FractionLoss = 4e-15;
     private const double FractionDrift = 3e-17;
     private const double FirstTermLoss = 4e-16;
 
+    // Standard deviations, or a small point, past which FarAnswer bounds the small tail before any method runs: near the
+    // normal law a tail falls under the floor from z = 36, and a heavy one shows as a point near an end.
+    private const double FarDeviation = 30.0;
+    private const double FarPoint = 1e-20;
+
+    // FarAnswer's thresholds in logs: half the smallest subnormal, under which a tail rounds to 0; half an ulp below one,
+    // under which one less a tail rounds to 1; SmallestHeld. log √(2π), and the logs' rounding margin.
+    private const double LogHalfSmallest = -744.5;
+    private const double LogHalfUlpOfOne = -37.43;
+    private const double LogSmallestHeld = -644.72;
+    private const double LogRootTwoPi = 0.9189385332046728;
+    private const double FarMargin = 1e-15;
+
     // From here in both shapes Temme's expansion, UniformBeta, takes the tail: nearer the mean of shapes (99999, 99999) the
     // fraction took 13.6 us to the exact path's 4.9, and the expansion held 1.93e-11 of 60-digit sums at worst (spec 1752).
     private const double UniformShape = 3e4;
+
+    // From here Temme's expansion takes a tail the fraction would lose where BGRAT fails: the fraction's first term cancels by
+    // (a + b)ε near its switch point, and the median quantiles of dfs (48713, 347225) fell to the exact path (#1752's sweep).
+    private const double TemmeFallbackShape = 1e4;
 
     // A guard, not the stopping rule: past it the exact path answers.
     private const int MaxPairs = 4000;
@@ -98,7 +115,7 @@ internal static class DoubleOnly
             return y >= SmallestHeld ? double.NaN : 0.5;
         }
         // The floor on the tail returned, one-sided, as F's: on the doubled beta, one-sided tails from 5e-281 stayed here.
-        double whole = TailWithFront(a, 0.5, x, y, upper: false, (double.NaN, double.NaN), out double front);
+        double whole = TailWithFront(a, 0.5, x, y, upper: false, (double.NaN, double.NaN, true), out double front);
         double half = 0.5 * whole;
         return Floored(t >= 0.0 ? half : 1.0 - half, front);
     }
@@ -189,14 +206,15 @@ internal static class DoubleOnly
     /// <summary><c>I_x(a, b)</c>, or one less it where <paramref name="upper"/>, <c>x + y = 1</c> given apart; NaN where it
     /// or the front falls below SmallestHeld. <paramref name="deviation"/> is F's distance from the mean, for Temme's expansion.</summary>
     internal static double Tail(double a, double b, double x, double y, bool upper, double deviation) =>
-        Floored(TailWithFront(a, b, x, y, upper, (deviation, double.NaN), out double front), front);
+        Floored(TailWithFront(a, b, x, y, upper, (deviation, double.NaN, true), out double front), front);
 
     /// <summary><see cref="Tail"/> before SmallestHeld's floor, and the density's front <c>x^a y^b / B(a, b)</c> for a Halley
     /// step, NaN where a double form or a closed form gave the tail. A front under the floor reads its side as zero: the
     /// inversion needs only the residual's sign there, where the public tails hand the call to the exact path.</summary>
-    private static double TailWithFront(double a, double b, double x, double y, bool upper, (double Deviation, double LogBeta) known, out double front)
+    private static double TailWithFront(
+        double a, double b, double x, double y, bool upper, (double Deviation, double LogBeta, bool Public) known, out double front)
     {
-        (double deviation, double logBeta) = known;
+        (double deviation, double logBeta, bool asked) = known;
         front = double.NaN;
         // S1244: the shapes at which the integral is a power, in closed form, and I_½(a, a) = ½ by symmetry, which the
         // fraction took 1,980 ns to reach at dfs (2e4, 2e4) where the exact path answers it in 486.
@@ -210,15 +228,39 @@ internal static class DoubleOnly
             return 0.5;
         }
 #pragma warning restore S1244
-        Route route = Chosen(a, b, x, y);
+        double sum = a + b;
+        double distance = (x - (a / sum)) / Math.Sqrt(a / sum * b / sum / (sum + 1.0));
+        double far = asked && IsFar(distance, x, y) ? FarAnswer(a, b, (x, y), upper) : -1.0;
+        if (!(far < 0.0))
+        {
+            // +∞ for a front marks the answer final: a 0 or a 1 rounded from the bound, which Floored passes as it stands.
+            front = double.IsNaN(far) ? double.NaN : double.PositiveInfinity;
+            return far;
+        }
+        Route route = Chosen(a, b, (x, y), distance);
         if (route == Route.DoubleForms)
         {
             return DoubleForms(a, b, x, y, upper, deviation);
+        }
+        if (route == Route.Temme)
+        {
+            // S2234: as in DoubleForms.
+#pragma warning disable S2234
+            return upper ? UniformBeta.Regularized(b, a, y, x, -deviation) : UniformBeta.Regularized(a, b, x, y, deviation);
+#pragma warning restore S2234
         }
         if (route == Route.Exact)
         {
             return double.NaN;
         }
+        return ByFraction(a, b, (x, y), upper, logBeta, out front);
+    }
+
+    /// <summary>The tail by the even fraction and its front, the front given back; a front under SmallestHeld reads its side
+    /// as zero, NaN where the fraction does not settle.</summary>
+    private static double ByFraction(double a, double b, (double X, double Y) point, bool upper, double logBeta, out double front)
+    {
+        (double x, double y) = point;
         front = Front(a, b, x, y, logBeta);
         bool direct = x <= (a + 1.0) / (a + b + 2.0);
         if (double.IsNaN(front))
@@ -242,9 +284,24 @@ internal static class DoubleOnly
         return direct == upper ? 1.0 - side : side;
     }
 
-    /// <summary>A public tail: NaN, for the exact path, where it or the fraction's front falls under SmallestHeld, the large
-    /// side then included, which the inversion alone reads as one.</summary>
-    private static double Floored(double tail, double front) => front < SmallestHeld ? double.NaN : Held(tail);
+    /// <summary>A public tail: FarAnswer's as it stands, its front +∞; where the fraction's front falls under SmallestHeld, one
+    /// on the large side, whose small one is then under 1e-270 and one less it one exactly, and NaN, for the exact path, on
+    /// the small; else Held's.</summary>
+    private static double Floored(double tail, double front)
+    {
+        if (double.IsPositiveInfinity(front))
+        {
+            return tail;
+        }
+        if (!(front < SmallestHeld))
+        {
+            return Held(tail);
+        }
+        // S1244: one less a side under the floor is one exactly, the large side's whole answer.
+#pragma warning disable S1244
+        return tail == 1.0 ? 1.0 : double.NaN;
+#pragma warning restore S1244
+    }
 
     /// <summary>A tail from SmallestHeld up, else NaN: below it the double forms lose the digits the exact path keeps.</summary>
     private static double Held(double tail) => tail >= SmallestHeld ? tail : double.NaN;
@@ -254,6 +311,7 @@ internal static class DoubleOnly
     {
         Fraction,
         DoubleForms,
+        Temme,
         Exact,
     }
 
@@ -262,7 +320,7 @@ internal static class DoubleOnly
     /// within LopsidedRatio of each other, and the double forms past MaximumFractionShape.</summary>
     /// <remarks>Fixed thresholds on the shapes alone missed the fraction's loss near the mean of lopsided shapes, 4.4e-11
     /// at dfs (29810, 2.8e7) (#1752's review); the estimate reads the shapes' ratio and the point's distance too.</remarks>
-    private static Route Chosen(double a, double b, double x, double y)
+    private static Route Chosen(double a, double b, (double X, double Y) point, double deviation)
     {
         double large = Math.Max(a, b);
         double small = Math.Min(a, b);
@@ -270,11 +328,56 @@ internal static class DoubleOnly
         {
             return Route.DoubleForms;
         }
-        if (FractionError(a, b, x, y) <= FractionTolerance)
+        if (FractionError(a, b, point, deviation) <= FractionTolerance)
         {
             return Route.Fraction;
         }
-        return InExpansion(a, b, x) || InExpansion(b, a, y) ? Route.DoubleForms : Route.Exact;
+        if (InExpansion(a, b, point.X) || InExpansion(b, a, point.Y))
+        {
+            return Route.DoubleForms;
+        }
+        return small >= TemmeFallbackShape && large <= LopsidedRatio * small ? Route.Temme : Route.Exact;
+    }
+
+    /// <summary>Whether a point is far enough for FarAnswer to read: past FarDeviation, or within FarPoint of an end.</summary>
+    private static bool IsFar(double distance, double x, double y) =>
+        distance * distance > FarDeviation * FarDeviation || Math.Min(x, y) < FarPoint;
+
+    /// <summary>A far point's answer from a bound on its small tail, before any method runs: 0 on the small side and 1 on
+    /// the large where that tail rounds to 0 or one less it to 1, NaN for the exact path on the small side under the floor,
+    /// and −1 to go on.</summary>
+    /// <remarks>
+    /// Stirling's bounds on Γ give <c>log(1/B(a, b)) ≤ (a + b − ½) log(a + b) − (a − ½) log a − (b − ½) log b − ½ log 2π
+    /// + 1/(12(a + b))</c>, so a bound on the front, and the integrand's <c>(1 − t)^(b−1) ≤ max(1, y^(b−1))</c> bounds
+    /// <c>I_x ≤ front/(a min(1, y))</c>, the reflected side likewise. Computed, these far tails cost the exact path's time on
+    /// top of their own: FisherSnedecorCdf(3018.2, 4118.26, 6559.62) took 420 ns to its 231 (#1752's review).
+    /// </remarks>
+    private static double FarAnswer(double a, double b, (double X, double Y) point, bool upper)
+    {
+        (double x, double y) = point;
+        double sum = a + b;
+        // Logs from the complements and log1p's of the shapes' ratios: whole, Stirling's terms of 6e18 at a shape of 1.5e17
+        // cancelled to 580 nats, and Math.Log of a point an ulp under one lost 24 (#1752's sweep).
+        double ownTerm = a * Beta.LogComplement(y, x);
+        double otherTerm = b * Beta.LogComplement(x, y);
+        double ownRatio = (a - 0.5) * NearZero.Log1P(b / a);
+        double otherRatio = (b - 0.5) * NearZero.Log1P(a / b);
+        double logFront = ownTerm + otherTerm + ownRatio + otherRatio + (0.5 * Math.Log(sum)) - LogRootTwoPi + (1.0 / (12.0 * sum));
+        double magnitude = Math.Abs(ownTerm) + Math.Abs(otherTerm) + Math.Abs(ownRatio) + Math.Abs(otherRatio) + 1.0;
+        bool direct = x <= (a + 1.0) / (a + b + 2.0);
+        double logSmall = direct ? logFront - Math.Log(a * Math.Min(1.0, y)) : logFront - Math.Log(b * Math.Min(1.0, x));
+        // A margin for the sum's rounding, a few ε of its terms' magnitude, which reach 1e15 nats where the shapes do.
+        logSmall += FarMargin * magnitude;
+        bool smallAsked = direct != upper;
+        if (logSmall < LogHalfSmallest)
+        {
+            return smallAsked ? 0.0 : 1.0;
+        }
+        if (!smallAsked)
+        {
+            return logSmall < LogHalfUlpOfOne ? 1.0 : -1.0;
+        }
+        return logSmall < LogSmallestHeld ? double.NaN : -1.0;
     }
 
     /// <summary>The fraction's relative error at (a, b, x), measured and bounded from above: with A the shape on the side it
@@ -284,13 +387,12 @@ internal static class DoubleOnly
     /// double-double, the fraction's worst per decade of A/B and h lay under this, from 6e-11 at (A/B, h, |z|) near (1e3,
     /// 1e2, 0) to 1.1e-11 at A/B under one and h near 1e5. Its 1 + d₁ cancels near the switch point (a + 1)/(a + b + 2):
     /// StudentSf(1.732, 3e7) read 8.6e-12 off on the side of the shape ½ (spec 1752).</remarks>
-    private static double FractionError(double a, double b, double x, double y)
+    private static double FractionError(double a, double b, (double X, double Y) at, double deviation)
     {
+        (double x, double y) = at;
         bool direct = x <= (a + 1.0) / (a + b + 2.0);
         (double own, double other, double point, double complement) = direct ? (a, b, x, y) : (b, a, y, x);
-        double sum = a + b;
-        double harmonic = a / sum * b;
-        double deviation = (x - (a / sum)) / Math.Sqrt(harmonic / sum / (sum + 1.0));
+        double harmonic = a / (a + b) * b;
         return (FractionLoss * (own / other) * Math.Sqrt(harmonic) / (1.0 + (deviation * deviation)))
             + (FractionDrift * harmonic)
             + (FirstTermLoss * FirstTermCondition(own, other, point, complement));
@@ -420,7 +522,7 @@ internal static class DoubleOnly
         var bracket = new Bracket(keptUpper);
         for (int i = 0; i < MaxSteps; i++)
         {
-            double tail = TailWithFront(a, b, x, y, keptUpper, (double.NaN, logBeta), out double front);
+            double tail = TailWithFront(a, b, x, y, keptUpper, (double.NaN, logBeta, false), out double front);
             double residual = tail - target;
             if (double.IsNaN(residual))
             {
@@ -445,7 +547,7 @@ internal static class DoubleOnly
     /// 1e12 one ulp of x moved the tail 1e-8, which a fixed 2e-11 never met (#1752's review).</summary>
     private static bool Confirmed(double a, double b, (double X, double Y) root, bool keptUpper, double target, double logBeta)
     {
-        double tail = TailWithFront(a, b, root.X, root.Y, keptUpper, (double.NaN, logBeta), out double front);
+        double tail = TailWithFront(a, b, root.X, root.Y, keptUpper, (double.NaN, logBeta, false), out double front);
         front = FrontOr(front, a, b, root, logBeta);
         double small = Math.Min(root.X, root.Y);
         double ulpMove = front / (root.X * root.Y) * (TailInversion.NextUp(small) - small);

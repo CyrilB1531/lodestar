@@ -43,6 +43,11 @@ public class DoubleOnlyIncumbentBenchmarks
     private readonly double _twoF = 4.0;
     private readonly double _critical = 0.95;
 
+    // #1752's review: a tail past every double, whose double-only answer must not cost more than the exact path's.
+    private readonly double _underflowedF = 3018.2;
+    private readonly double _underflowedNumerator = 4118.26;
+    private readonly double _underflowedDenominator = 6559.62;
+
     private MetaDistributions.FisherDistribution _metaLarge = null!;
     private MetaDistributions.FisherDistribution _metaMiddle = null!;
     private MetaDistributions.FisherDistribution _metaSmall = null!;
@@ -189,6 +194,18 @@ public class DoubleOnlyIncumbentBenchmarks
 
     [Benchmark]
     public double MetaNumerics_FisherQuantile_Two() => _metaTwo.InverseLeftProbability(_critical);
+
+    [Benchmark]
+    public double DoubleOnly_FisherCdf_Underflowed() => Distributions.FisherSnedecorCdf(_underflowedF, _underflowedNumerator, _underflowedDenominator, acceptPrecisionLoss: true);
+
+    [Benchmark]
+    public double Exact_FisherCdf_Underflowed() => Distributions.FisherSnedecorCdf(_underflowedF, _underflowedNumerator, _underflowedDenominator);
+
+    [Benchmark]
+    public double DoubleOnly_FisherSf_Underflowed() => Distributions.FisherSnedecorSf(_underflowedF, _underflowedNumerator, _underflowedDenominator, acceptPrecisionLoss: true);
+
+    [Benchmark]
+    public double Exact_FisherSf_Underflowed() => Distributions.FisherSnedecorSf(_underflowedF, _underflowedNumerator, _underflowedDenominator);
 
     /// <summary>Records every incumbent's value that differs from the exact path's past 1e-9, and the double-only path's.</summary>
     private void CheckAgreement()

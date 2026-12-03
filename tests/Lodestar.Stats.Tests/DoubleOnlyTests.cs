@@ -247,6 +247,24 @@ public sealed class DoubleOnlyTests
         }
     }
 
+    /// <summary>A tail past every double reads its 0, and the other side its 1, on the double-only path itself, from a bound
+    /// on the front before any method runs: handed to the exact path after its own work, it cost 420 ns to the exact path's
+    /// 231 (#1752's review).</summary>
+    [Theory]
+    [InlineData(3018.2, 4118.26, 6559.62)]
+    [InlineData(370.24, 1970.77, 5.48e13)]
+    public void Tails_past_the_doubles_answer_on_the_double_only_path(double f, double dfn, double dfd)
+    {
+        foreach (bool upper in new[] { true, false })
+        {
+            double fast = Lodestar.Stats.Internal.DoubleOnly.FisherTail(f, dfn, dfd, upper);
+            double exact = upper ? Distributions.FisherSnedecorSf(f, dfn, dfd) : Distributions.FisherSnedecorCdf(f, dfn, dfd);
+            Assert.Equal(exact, fast);
+        }
+        Assert.Equal(0.0, Lodestar.Stats.Internal.DoubleOnly.StudentSf(1e40, 20.0));
+        Assert.Equal(1.0, Lodestar.Stats.Internal.DoubleOnly.StudentSf(-1e40, 20.0));
+    }
+
     /// <summary>Equal dfs at one read one half at once, as the exact path's symmetry does.</summary>
     [Theory]
     [InlineData(2e4)]

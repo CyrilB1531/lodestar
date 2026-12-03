@@ -3781,7 +3781,9 @@ dotnet run -c Release --project bench/Lodestar.Text.Benchmarks -- \
 `DoubleOnlyIncumbentBenchmarks` times the ten cases issue #1752 names, its six F tails and quantiles at dfs up to a
 million and §60's four at small dfs, on four sides each: `acceptPrecisionLoss: true`, the exact path, Math.NET Numerics
 5.0.0 and Meta.Numerics 4.2.0. The exact path's rows are the pull request's before/after, not the performance
-page's comparison. Meta.Numerics' laws are built in the setup, as §60 builds them, so its rows leave out the
+page's comparison. Two more pairs time an F tail past every double, `FisherSnedecorCdf` and `FisherSnedecorSf` at
+`f = 3018.2`, dfs `(4118.26, 6559.62)`, on the double-only and the exact path, which the double-only one must not trail.
+Meta.Numerics' laws are built in the setup, as §60 builds them, so its rows leave out the
 `log B` its constructor takes; Lodestar's and Math.NET's are static calls that take it every time.
 
 **Every value is compared before anything is timed**, through `MetaNumericsAgreement`, against the exact path. The first
