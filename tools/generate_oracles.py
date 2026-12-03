@@ -6874,6 +6874,32 @@ def _t_upper_exact(t: float, df: float):
     return beyond if t >= 0 else 1 - beyond
 
 
+def _double_only_f_cases(sps) -> list[dict]:
+    """The F half of generate_stats_double_only, under the caller's decimal context."""
+    cases = []
+    for dfn in DOUBLE_ONLY_F_DFS:
+        for dfd in DOUBLE_ONLY_F_DFS:
+            if min(dfn, dfd) >= 200000.0 and dfn == dfd:
+                continue
+            for level in DOUBLE_ONLY_F_LEVELS:
+                f = _six_digits(float(sps.f.ppf(level, dfn, dfd)))
+                lower, upper = _f_tails_exact(f, dfn, dfd)
+                cases.append({"law": "f", "dfn": dfn, "dfd": dfd, "x": f, "cdf": float(lower), "sf": float(upper)})
+    return cases
+
+
+def _double_only_t_cases(sps) -> list[dict]:
+    """The Student half of generate_stats_double_only, under the caller's decimal context."""
+    cases = []
+    for df in DOUBLE_ONLY_T_DFS:
+        for level in DOUBLE_ONLY_T_LEVELS:
+            magnitude = _six_digits(float(sps.t.isf(level, df)))
+            for t in (magnitude, -magnitude):
+                upper = _t_upper_exact(t, df)
+                cases.append({"law": "t", "df": df, "x": t, "cdf": float(1 - upper), "sf": float(upper)})
+    return cases
+
+
 def generate_stats_double_only() -> dict:
     """F and Student tails at even dfs to DOUBLE_ONLY_DIGITS digits, by finite sums, rounded once (#1752).
 
@@ -6884,26 +6910,12 @@ def generate_stats_double_only() -> dict:
 
     from scipy import stats as sps
 
-    cases = []
     # A local context, so no generator run after this one inherits 60-digit arithmetic.
     with decimal.localcontext() as context:
         context.prec = DOUBLE_ONLY_DIGITS
         context.Emin = decimal.MIN_EMIN
         context.Emax = decimal.MAX_EMAX
-        for dfn in DOUBLE_ONLY_F_DFS:
-            for dfd in DOUBLE_ONLY_F_DFS:
-                if min(dfn, dfd) >= 200000.0 and dfn == dfd:
-                    continue
-                for level in DOUBLE_ONLY_F_LEVELS:
-                    f = _six_digits(float(sps.f.ppf(level, dfn, dfd)))
-                    lower, upper = _f_tails_exact(f, dfn, dfd)
-                    cases.append({"law": "f", "dfn": dfn, "dfd": dfd, "x": f, "cdf": float(lower), "sf": float(upper)})
-        for df in DOUBLE_ONLY_T_DFS:
-            for level in DOUBLE_ONLY_T_LEVELS:
-                magnitude = _six_digits(float(sps.t.isf(level, df)))
-                for t in (magnitude, -magnitude):
-                    upper = _t_upper_exact(t, df)
-                    cases.append({"law": "t", "df": df, "x": t, "cdf": float(1 - upper), "sf": float(upper)})
+        cases = _double_only_f_cases(sps) + _double_only_t_cases(sps)
     return {
         "metadata": {
             "library": "decimal",
