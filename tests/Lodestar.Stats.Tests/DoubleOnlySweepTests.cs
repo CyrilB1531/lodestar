@@ -19,7 +19,8 @@ public sealed class DoubleOnlySweepTests
     // The tails' promised bound against the exact path: the sweep's worst is 5.2e-11 (spec 1752).
     private const double TailBound = 1e-10;
 
-    // The quantiles' distance from the exact path's answer: the sweep's worst is 1.7e-12, the residual promise aside.
+    // The quantiles' distance from the exact path's answer, measured not promised: 2.6e-13 (F) and 1.4e-12 (Student) at
+    // worst over the spec's independent million-quantile sweep (spec 1752, Measured), the residual promise aside.
     private const double QuantileBound = 1e-11;
 
     private const int SliceTails = 20_000;
