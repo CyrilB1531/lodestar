@@ -47,9 +47,13 @@ internal static class DoubleOnly
     private const double PredictedError = 1.1102230246251565e-16;
     private const double PredictionMargin = 4.0;
 
-    // The residual a settled root's tail may keep, relative to the target: the tails' own reach from the exact one, 2e-11
-    // over 100,000 random points (spec 1752), so a root the iteration settles is one the noise allows.
+    // The residual a settled root's tail may keep, relative to the target: the tails' own reach, 2e-11 of 60-digit sums
+    // (spec 1752), so a root the iteration settles is one the noise allows.
     private const double ResidualTolerance = 2e-11;
+
+    // Ulps of the small side whose move of the tail a settled root's residual may keep: the double nearest a root leaves half
+    // of one, and Halley's settling may land a neighbour off it, so two.
+    private const double UlpReach = 2.0;
 
     /// <summary>The F tail, upper where <paramref name="upper"/>, at a positive finite <paramref name="f"/>; NaN outside the region.</summary>
     internal static double FisherTail(double f, double dfn, double dfd, bool upper)
@@ -107,9 +111,16 @@ internal static class DoubleOnly
         }
         (double lower, double upper) = givenLower ? (p, 1.0 - p) : (1.0 - p, p);
         double logBeta = Beta.LogBeta(a, b);
-        (double x, double y) = Invert(lower, upper, a, b, Seed(lower, upper, a, b, logBeta), logBeta);
+        (double X, double Y) seed = Seed(lower, upper, a, b, logBeta);
+        // A seed whose statistic falls outside the region's roots hands the call over before iterating: after, it cost 3 times
+        // the exact path (#1752's review).
+        if (!InStatistics(dfd * seed.X / (dfn * seed.Y)))
+        {
+            return double.NaN;
+        }
+        (double x, double y) = Invert(lower, upper, a, b, seed, logBeta);
         double f = dfd * x / (dfn * y);
-        return f >= SmallestHeld && f <= 1.0 / SmallestHeld ? f : double.NaN;
+        return InStatistics(f) ? f : double.NaN;
     }
 
     /// <summary>Student's quantile, of the upper tail where <paramref name="upper"/>, else of the lower, at a p inside
@@ -124,8 +135,14 @@ internal static class DoubleOnly
         // The one-sided tail beyond |t|, at most one half, is half of I_x(df/2, ½) at x = df/(df + t²).
         double tail = p > 0.5 ? 1.0 - p : p;
         double whole = 2.0 * tail;
-        double t0 = new Beta.StudentTail(df).Seed(tail);
-        (double x, double y) = Invert(whole, 1.0 - whole, a, 0.5, StudentSplit(t0, df), Beta.LogBeta(a, 0.5));
+        // A tail under e^(-340 df) puts |t| past about e^340, x past SmallestHeld: handed over before its seed is taken.
+        if (-Math.Log(tail) > 340.0 * df)
+        {
+            return double.NaN;
+        }
+        double logBeta = Beta.LogBeta(a, 0.5);
+        double t0 = new Beta.StudentTail(df, logBeta).Seed(tail);
+        (double x, double y) = Invert(whole, 1.0 - whole, a, 0.5, StudentSplit(t0, df), logBeta);
         double t = Math.Sqrt(df * y / x);
         if (!(t < double.PositiveInfinity))
         {
@@ -149,6 +166,9 @@ internal static class DoubleOnly
         double square = r * r;
         return (1.0 / (1.0 + square), square / (1.0 + square));
     }
+
+    /// <summary>Whether an F root lies in the region this path answers, from SmallestHeld to its reciprocal.</summary>
+    private static bool InStatistics(double f) => f >= SmallestHeld && f <= 1.0 / SmallestHeld;
 
     /// <summary>Whether both shapes lie in the region this path holds.</summary>
     private static bool HoldsShapes(double a, double b) =>
@@ -256,6 +276,10 @@ internal static class DoubleOnly
     private static double Front(double a, double b, double x, double y, double logBeta) =>
         Beta.FastFront(a, b, x, y, Math.Min(a, b) < Beta.StirlingMinimumShape ? Cached(logBeta, a, b) : double.NaN);
 
+    /// <summary>The front a tail gave, or Front's where a double form or a closed form gave none.</summary>
+    private static double FrontOr(double front, double a, double b, (double X, double Y) point, double logBeta) =>
+        double.IsNaN(front) ? Front(a, b, point.X, point.Y, logBeta) : front;
+
     /// <summary>The inversion's log B, taken once, or log B here where it holds none.</summary>
     private static double Cached(double logBeta, double a, double b) => double.IsNaN(logBeta) ? Beta.LogBeta(a, b) : logBeta;
 
@@ -334,7 +358,9 @@ internal static class DoubleOnly
         bool keptUpper = upper < lower;
         double target = keptUpper ? upper : lower;
         (double x, double y) = seed;
-        if (!(target >= SmallestHeld && x > 0.0 && y > 0.0))
+        // A seed Accepted refuses, Student's beyond |t| = 1e140 at df near one, ends before iterating: after, it cost 2.6 times
+        // the exact path (#1752's review).
+        if (!(target >= SmallestHeld && Accepted(x, y).X >= 0.0))
         {
             return failed;
         }
@@ -349,24 +375,28 @@ internal static class DoubleOnly
             }
             bracket.Narrow(x, y, residual);
             // A residual of zero steps by zero, which settles the root.
-            (double step, double reach) = HalleyStep(a, b, x, y, (tail, target), double.IsNaN(front) ? Front(a, b, x, y, logBeta) : front, keptUpper);
+            (double step, double reach) = HalleyStep(a, b, x, y, (tail, target), FrontOr(front, a, b, (x, y), logBeta), keptUpper);
             (double nextX, double nextY, double relative) = Stepped(x, y, step);
-            if ((relative <= SettledStep || reach <= PredictedError) && Confirmed(a, b, (nextX, nextY), keptUpper, target, logBeta))
+            if (relative <= SettledStep || reach <= PredictedError)
             {
-                return Accepted(nextX, nextY);
+                // Settled: the point cannot move further, so an unconfirmed root is the exact path's at once.
+                return Confirmed(a, b, (nextX, nextY), keptUpper, target, logBeta) ? Accepted(nextX, nextY) : failed;
             }
-            (x, y) = bracket.Holds(nextX, nextY) || relative <= SettledStep ? (nextX, nextY) : bracket.Middle();
+            (x, y) = bracket.Holds(nextX, nextY) ? (nextX, nextY) : bracket.Middle();
         }
         return failed;
     }
 
-    /// <summary>Whether the tail at a settled root lies within ResidualTolerance of the target, the bound the quantile
-    /// promises: the steps alone bound none, and StudentIsf(0.0419021748062163, 1145.9993075672878) settled on a double whose
-    /// tail was 1,444 ulps of p off, inside it, where one nine doubles up was 4 (#1752's review).</summary>
+    /// <summary>Whether the tail at a settled root lies within ResidualTolerance of the target, or within UlpReach of what
+    /// one ulp of its small side moves the tail, the bound the quantile promises: the steps alone bound none, and at dfs past
+    /// 1e12 one ulp of x moved the tail 1e-8, which a fixed 2e-11 never met (#1752's review).</summary>
     private static bool Confirmed(double a, double b, (double X, double Y) root, bool keptUpper, double target, double logBeta)
     {
-        double tail = TailWithFront(a, b, root.X, root.Y, keptUpper, (double.NaN, logBeta), out _);
-        return Math.Abs(tail - target) <= ResidualTolerance * target;
+        double tail = TailWithFront(a, b, root.X, root.Y, keptUpper, (double.NaN, logBeta), out double front);
+        front = FrontOr(front, a, b, root, logBeta);
+        double small = Math.Min(root.X, root.Y);
+        double ulpMove = front / (root.X * root.Y) * (TailInversion.NextUp(small) - small);
+        return Math.Abs(tail - target) <= Math.Max(ResidualTolerance * target, UlpReach * ulpMove);
     }
 
     /// <summary>A settled root, or (NaN, NaN) where its small side falls under SmallestHeld and keeps too few digits for the

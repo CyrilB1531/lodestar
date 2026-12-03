@@ -232,6 +232,21 @@ public sealed class DoubleOnlyTests
         Assert.True(Math.Abs(fast - exact) <= RandomQuantileRelative * exact, $"F, p {p:R}, dfs ({dfn:R}, {dfd:R}): {fast:R} for {exact:R}");
     }
 
+    /// <summary>Past dfs of 1e12 one ulp of the internal point moves the tail past 2e-11 of p, and the settled root is
+    /// confirmed within two such ulps rather than refused into the exact path (#1752's review).</summary>
+    [Theory]
+    [InlineData(0.3, 1e12, 2e12)]
+    [InlineData(1e-50, 1e14, 2e14)]
+    [InlineData(4.1368441442741927e-190, 26030063697265.19, 2427126548401.32)]
+    [InlineData(0.3, 1e9, 3e9)]
+    public void Huge_dfs_stay_on_the_double_only_path(double p, double dfn, double dfd)
+    {
+        foreach (bool lower in new[] { true, false })
+        {
+            AssertFisherStays(p, dfn, dfd, lower);
+        }
+    }
+
     /// <summary>Equal dfs at one read one half at once, as the exact path's symmetry does.</summary>
     [Theory]
     [InlineData(2e4)]

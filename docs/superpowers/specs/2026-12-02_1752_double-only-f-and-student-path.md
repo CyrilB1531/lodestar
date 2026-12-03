@@ -38,10 +38,15 @@ last bits had no way to ask for it.
   Numerics' crude split; for Student, `Beta.StudentTail.Seed`. Sixteen steps without settling hands the call to the exact
   path.
 - **What the quantile promises** is that the double-only tail at its internal point, the beta variable `x` the
-  statistic is formed from, lies within `2e-11` of the target, relatively, up to the rounding of the statistic returned,
-  the tails' own reach: the iteration settles on its steps, then reads the tail there and keeps iterating,
-  or hands the call to the exact path, past that bound. It is not the exact path's smallest double whose exact tail
-  reaches `p`. Student's floor is on the one-sided tail it returns, as F's is.
+  statistic is formed from, lies within `2e-11` of the target, relatively, or within what two ulps of `x` move the tail,
+  up to the rounding of the statistic returned: the iteration settles on its steps, then reads the tail there and hands
+  the call to the exact path past that bound. Two ulps: the double nearest a root leaves half of one, and the settling
+  may land a neighbour off it. At dfs past 1e12 one ulp of `x` moves the tail some 1e-8, which a fixed `2e-11` never
+  met: 15.5% of isf calls with dfs to 1e15 ran sixteen steps and then the exact path, 5 times its time (#1752's review);
+  with the two-ulp reach none of 19,952 does for that reason, and they take 1.1 µs to the exact path's 3.4 to 9.2. It
+  is not the exact path's smallest double whose exact tail reaches `p`. Student's floor is on the one-sided tail it
+  returns, as F's is. A seed whose root lies outside the region, or a Student tail under `e^(−340 df)`, hands the call
+  over before iterating.
 
 ## Decisions
 
@@ -131,6 +136,11 @@ from `f` there, and shapes over 1000 apart take BGRAT rather than Temme. Against
 200,000-point sweep furthest from the exact path, the double-only tail fell from `2.16e-11` to `1.93e-11` at worst, and
 400 random deep tails (`f` 10 to 40 standard deviations below one) stayed within `1.60e-11`; against the exact path, 3 of
 200,000 far tails pass `2e-11`, `2.21e-11` at worst, the exact path's own error included.
+
+**The F tail bound, one statement everywhere**: within `2e-11` of 60-digit binomial sums wherever measured (1.93e-11 at
+worst, in the band above) and within `2.2e-11` of the exact path (2.21e-11 at worst over 200,000 far tails in the band,
+the exact path's own `1.52e-11` included). Student's tails lie within `1.4e-13` of the exact path over 40,000 random
+points, at most 113 ulps over the sums.
 
 ## Settled
 
