@@ -28,7 +28,7 @@ internal static class DoubleOnly
     private const double LopsidedRatio = 1e3;
 
     // From here in both shapes Temme's expansion, UniformBeta, takes the tail: nearer the mean of shapes (99999, 99999) the
-    // fraction took 13.6 us to the exact path's 4.9, and the expansion's dropped 1/min(a, b)² is some 2e-12 here (spec 1752).
+    // fraction took 13.6 us to the exact path's 4.9, and the expansion held 1.93e-11 of 60-digit sums at worst (spec 1752).
     private const double UniformShape = 3e4;
 
     // A guard, not the stopping rule: past it the exact path answers.
@@ -65,7 +65,10 @@ internal static class DoubleOnly
         {
             return double.NaN;
         }
-        return Tail(a, b, x, y, upper, Beta.FisherDeviation(f, dfn, dfd, x));
+        // From UniformShape, where Temme's expansion reads it, the distance from the mean from f, as Beta.FisherDeviation forms
+        // it from 1e5: from the rounded x, the band's worst far tail stood 2.16e-11 from 60-digit sums, 1.93e-11 so (spec 1752).
+        double deviation = a >= UniformShape && b >= UniformShape ? (f - 1.0) * (x / f) / (1.0 + (dfn / dfd)) : double.NaN;
+        return Tail(a, b, x, y, upper, deviation);
     }
 
     /// <summary>Student's upper tail at a finite <paramref name="t"/>; NaN outside the region.</summary>
@@ -238,7 +241,8 @@ internal static class DoubleOnly
     {
         // S2234: as in Tail.
 #pragma warning disable S2234
-        if (a >= UniformShape && b >= UniformShape && !UniformBeta.Holds(a, b))
+        // Shapes LopsidedRatio apart take BGRAT below: Temme's tail at dfs (3.9e144, 172188) read 3e-11 from the exact path's.
+        if (a >= UniformShape && b >= UniformShape && !UniformBeta.Holds(a, b) && Math.Max(a, b) <= LopsidedRatio * Math.Min(a, b))
         {
             return upper ? UniformBeta.Regularized(b, a, y, x, -deviation) : UniformBeta.Regularized(a, b, x, y, deviation);
         }

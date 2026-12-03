@@ -87,7 +87,7 @@ public static class Distributions
     /// <param name="p">A probability in <c>[0, 1]</c>.</param>
     /// <param name="df">Degrees of freedom; must be positive, and <c>+∞</c> is the standard normal law.</param>
     /// <param name="acceptPrecisionLoss"><see langword="false"/> for the two-argument overload's exact path; <see langword="true"/> for
-    /// the double-only path, faster and a statistic whose double-only tail lies within 2e-11 of p, relatively, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
+    /// the double-only path, faster and a statistic whose double-only tail at its internal point lies within 2e-11 of p, relatively, up to the statistic's rounding, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
     /// <returns><c>scipy.stats.t.ppf(p, df)</c>, as <see cref="StudentQuantile(double, double)"/> gives it or in doubles alone.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="p"/> is outside <c>[0, 1]</c>, or <paramref name="df"/> is not positive.</exception>
     /// <remarks>The double-only path holds df from one below 1e20 and a doubled tail 2 min(p, 1 − p), and one less it, from 1e-280; elsewhere both paths are the exact one (#1752).</remarks>
@@ -308,7 +308,7 @@ public static class Distributions
     /// <param name="p">A probability in <c>[0, 1]</c>; the endpoints answer <c>+∞</c> and <c>-∞</c>.</param>
     /// <param name="df">Degrees of freedom; must be positive, and <c>+∞</c> is the standard normal law.</param>
     /// <param name="acceptPrecisionLoss"><see langword="false"/> for the two-argument overload's exact path; <see langword="true"/> for
-    /// the double-only path, faster and a statistic whose double-only tail lies within 2e-11 of p, relatively, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
+    /// the double-only path, faster and a statistic whose double-only tail at its internal point lies within 2e-11 of p, relatively, up to the statistic's rounding, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
     /// <returns><c>scipy.stats.t.isf(p, df)</c>, as <see cref="StudentIsf(double, double)"/> gives it or in doubles alone.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="p"/> is outside <c>[0, 1]</c>, or <paramref name="df"/> is not positive.</exception>
     /// <remarks>The region of <see cref="StudentQuantile(double, double, bool)"/> (#1752).</remarks>
@@ -393,7 +393,7 @@ public static class Distributions
     /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
     /// <param name="denominatorDf">Denominator degrees of freedom; must be positive and finite.</param>
     /// <param name="acceptPrecisionLoss"><see langword="false"/> for the three-argument overload's exact path; <see langword="true"/> for
-    /// the double-only path, faster and a statistic whose double-only tail lies within 2e-11 of p, relatively, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
+    /// the double-only path, faster and a statistic whose double-only tail at its internal point lies within 2e-11 of p, relatively, up to the statistic's rounding, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
     /// <returns><c>scipy.stats.f.ppf(p, dfn, dfd)</c>, as <see cref="FisherSnedecorQuantile(double, double, double)"/> gives it or in doubles alone.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="p"/> is outside <c>[0, 1]</c>, or a degrees-of-freedom argument is not positive.</exception>
     /// <remarks>The double-only path holds dfs from one, p from 1e-280 to one less it, and roots from 1e-280 to 1e280; elsewhere both paths are the exact one (#1752).</remarks>
@@ -429,7 +429,7 @@ public static class Distributions
     /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
     /// <param name="denominatorDf">Denominator degrees of freedom; must be positive and finite.</param>
     /// <param name="acceptPrecisionLoss"><see langword="false"/> for the three-argument overload's exact path; <see langword="true"/> for
-    /// the double-only path, faster and a statistic whose double-only tail lies within 2e-11 of p, relatively, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
+    /// the double-only path, faster and a statistic whose double-only tail at its internal point lies within 2e-11 of p, relatively, up to the statistic's rounding, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
     /// <returns><c>scipy.stats.f.isf(p, dfn, dfd)</c>, as <see cref="FisherSnedecorIsf(double, double, double)"/> gives it or in doubles alone.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="p"/> is outside <c>[0, 1]</c>, or a degrees-of-freedom argument is not positive.</exception>
     /// <remarks>The region of <see cref="FisherSnedecorQuantile(double, double, double, bool)"/> (#1752).</remarks>

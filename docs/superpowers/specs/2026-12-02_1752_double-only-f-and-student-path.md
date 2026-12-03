@@ -25,7 +25,7 @@ last bits had no way to ask for it.
   one, which validates.
 - **The tail** is `I_x(a, b)` from `x = d₁f/(d₁f + d₂)` or `df/(df + t²)`, each half one division. Where a shape is one it
   is the closed form, `1 − y^b` or `x^a`, the power taken on the side whose logarithm keeps its digits. Where both shapes
-  reach `3e4` it is Temme's expansion, `UniformBeta`. Where a shape passes `1e15`, or one reaches 1000 against another
+  reach `3e4`, and lie within a factor of 1000 of each other, it is Temme's expansion, `UniformBeta`. Where a shape passes `1e15`, or one reaches 1000 against another
   of at most 20 or under a thousandth of it, on the side DiDonato and Morris's expansion reads, it is the existing double
   forms, `Beta.RegularizedIncomplete` (BGRAT, or
   the fraction). Elsewhere it is A&S 26.5.8's continued fraction on the side of `(a + 1)/(a + b + 2)`, its even part by
@@ -37,8 +37,9 @@ last bits had no way to ask for it.
   next order where it is under ¼; Cornish and Fisher's expansion to the excess kurtosis about the normal quantile; Meta
   Numerics' crude split; for Student, `Beta.StudentTail.Seed`. Sixteen steps without settling hands the call to the exact
   path.
-- **What the quantile promises** is a statistic at which the double-only tail lies within `2e-11` of the target,
-  relatively, the tails' own reach: the iteration settles on its steps, then reads the tail there and keeps iterating,
+- **What the quantile promises** is that the double-only tail at its internal point, the beta variable `x` the
+  statistic is formed from, lies within `2e-11` of the target, relatively, up to the rounding of the statistic returned,
+  the tails' own reach: the iteration settles on its steps, then reads the tail there and keeps iterating,
   or hands the call to the exact path, past that bound. It is not the exact path's smallest double whose exact tail
   reaches `p`. Student's floor is on the one-sided tail it returns, as F's is.
 
@@ -123,6 +124,13 @@ Math.NET's sit at 1, 5, and 1.3e4 to 6.6e5; its worst there is 4.2e3 ulps on an 
 points: `FisherSnedecorSf(1.4246900051886353, 13931.481074444655, 25897.626868318435)` reads 3.8e4 ulps from the exact
 path, Math.NET's `0`; `FisherSnedecorIsf(0.10624032947895719, 1.3790324713937159, 1724.3601340516263)` 441 ulps, Math.NET's
 8.5e3; `StudentIsf(0.0419021748062163, 1145.9993075672878)` 204 ulps, Math.NET's 4.9e3.
+
+**The band of both shapes from `3e4` to `1e5`** (#1752's review): the exact path computes in doubles there too, and
+against 60-digit binomial sums it stands up to `1.52e-11` off. The double-only tail's deviation from the mean is formed
+from `f` there, and shapes over 1000 apart take BGRAT rather than Temme. Against the sums, at the 26 points of a
+200,000-point sweep furthest from the exact path, the double-only tail fell from `2.16e-11` to `1.93e-11` at worst, and
+400 random deep tails (`f` 10 to 40 standard deviations below one) stayed within `1.60e-11`; against the exact path, 3 of
+200,000 far tails pass `2e-11`, `2.21e-11` at worst, the exact path's own error included.
 
 ## Settled
 
