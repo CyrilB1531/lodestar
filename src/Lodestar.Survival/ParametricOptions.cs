@@ -43,10 +43,10 @@ public sealed record ParametricOptions
     /// <summary>The piecewise exponential's breakpoints, lifelines' <c>breakpoints</c>: positive, finite and ascending.</summary>
     /// <exception cref="ArgumentException">A breakpoint is not positive and finite, or they do not strictly ascend.</exception>
     // CA1819 (properties should not return arrays): the breakpoints are a configuration read once per fit, as
-    // KMeansOptions.InitialCentres is.
-#pragma warning disable CA1819
+    // KMeansOptions.InitialCentres is. S2365: the getter's copy is the point (#1307), and a method would break the API.
+#pragma warning disable CA1819, S2365
     public double[] Breakpoints
-#pragma warning restore CA1819
+#pragma warning restore CA1819, S2365
     {
         // A copy: the array the init validated is not the caller's to rewrite afterwards (#1307).
         get => [.. _breakpoints];

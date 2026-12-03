@@ -191,12 +191,16 @@ internal abstract class UnivariateModel
     {
         private const double SmallestRate = 1e-9;
 
-        public override string[] Names => [.. Enumerable.Range(0, breakpoints.Length + 1).Select(i => $"lambda_{i}_")];
+        // Built once per model rather than per read (S2365); ParametricSummary and ParametricNewton only read them.
+        private readonly string[] _names = [.. Enumerable.Range(0, breakpoints.Length + 1).Select(i => $"lambda_{i}_")];
+        private readonly double[] _lowerBounds = [.. Enumerable.Repeat(SmallestRate, breakpoints.Length + 1)];
+
+        public override string[] Names => _names;
 
         // lifelines leaves _compare_to_values unset here, so it is the initial point, the bound plus one.
         public override double[] CompareTo => Start([]);
 
-        public override double[] LowerBounds => [.. Enumerable.Repeat(SmallestRate, breakpoints.Length + 1)];
+        public override double[] LowerBounds => _lowerBounds;
 
         // Each piece's exposure per time in it: at most its maximum, where the likelihood is concave. From lifelines' start
         // of one, times of order 1e-3 crept down 11% a step and spent the budget (#1756).

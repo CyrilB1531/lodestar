@@ -255,7 +255,7 @@ public static class AcceleratedFailureTime
         }
         catch (InvalidOperationException)
         {
-            return (UnivariateModel.For(shape.Univariate, []).Start(sample.StartTimes), double.NaN);
+            return (UnivariateModel.For(shape.Univariate, []).Start(sample.StartTimes()), double.NaN);
         }
     }
 
