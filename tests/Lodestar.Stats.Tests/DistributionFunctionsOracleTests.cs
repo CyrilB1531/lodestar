@@ -69,6 +69,47 @@ public sealed class DistributionFunctionsOracleTests
         AssertRelative(expected, actual, call, args);
     }
 
+    /// <summary>The indices of the t and F tails and quantiles, the eight members that take <c>acceptPrecisionLoss</c>.</summary>
+    public static TheoryData<int> PrecisionLossIndices()
+    {
+        string[] calls = ["t.cdf", "t.sf", "t.ppf", "t.isf", "f.cdf", "f.sf", "f.ppf", "f.isf"];
+        var data = new TheoryData<int>();
+        for (int i = 0; i < Cases.Count; i++)
+        {
+            string call = $"{Cases[i].GetProperty("law").GetString()}.{Cases[i].GetProperty("function").GetString()}";
+            if (calls.Contains(call, StringComparer.Ordinal))
+            {
+                data.Add(i);
+            }
+        }
+        return data;
+    }
+
+    /// <summary>The t and F tails and quantiles with <c>acceptPrecisionLoss</c> against the same points, at the same
+    /// tolerance: the double-only path, or the exact one where it does not hold the arguments (#1752).</summary>
+    [Theory]
+    [MemberData(nameof(PrecisionLossIndices))]
+    public void Each_tail_and_quantile_with_precision_loss_matches_scipy(int index)
+    {
+        JsonElement frozen = Cases[index];
+        JsonElement args = frozen.GetProperty("args");
+        double x = args.GetProperty("x").GetDouble();
+        string call = $"{frozen.GetProperty("law").GetString()}.{frozen.GetProperty("function").GetString()}";
+        double actual = call switch
+        {
+            "t.cdf" => Distributions.StudentCdf(x, Arg(args, "df"), acceptPrecisionLoss: true),
+            "t.sf" => Distributions.StudentSf(x, Arg(args, "df"), acceptPrecisionLoss: true),
+            "t.ppf" => Distributions.StudentQuantile(x, Arg(args, "df"), acceptPrecisionLoss: true),
+            "t.isf" => Distributions.StudentIsf(x, Arg(args, "df"), acceptPrecisionLoss: true),
+            "f.cdf" => Distributions.FisherSnedecorCdf(x, Arg(args, "dfn"), Arg(args, "dfd"), acceptPrecisionLoss: true),
+            "f.sf" => Distributions.FisherSnedecorSf(x, Arg(args, "dfn"), Arg(args, "dfd"), acceptPrecisionLoss: true),
+            "f.ppf" => Distributions.FisherSnedecorQuantile(x, Arg(args, "dfn"), Arg(args, "dfd"), acceptPrecisionLoss: true),
+            "f.isf" => Distributions.FisherSnedecorIsf(x, Arg(args, "dfn"), Arg(args, "dfd"), acceptPrecisionLoss: true),
+            _ => throw new InvalidOperationException($"No precision-loss overload for {call}."),
+        };
+        AssertRelative(frozen.GetProperty("value").GetDouble(), actual, call, args);
+    }
+
     private static double Arg(JsonElement args, string name) => args.GetProperty(name).GetDouble();
 
     private static void AssertRelative(double expected, double actual, string call, JsonElement args)

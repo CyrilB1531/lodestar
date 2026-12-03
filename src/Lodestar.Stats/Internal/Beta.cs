@@ -1994,13 +1994,20 @@ internal static class Beta
         private readonly double _logScaledBeta;
 
         internal StudentTail(double df)
+            : this(df, df / 2.0 < SmallShape ? double.NaN : LogBeta(df / 2.0, 0.5))
+        {
+        }
+
+        /// <summary>The same with <c>log B(df/2, ½)</c> already taken, read from SmallShape up: the double-only quantile takes
+        /// it once for its seed and its steps (#1752's review).</summary>
+        internal StudentTail(double df, double logBeta)
         {
             _df = df;
             // Below SmallShape StudentLogScaledBeta's form for the double-form steps; log B is read there only on the fraction's
             // reflected side, which takes it itself. Both cost a quantile below df 0.2 1.4 times 724c7912's (#1690's review).
             bool small = df / 2.0 < SmallShape;
             _logScaledBeta = small ? StudentLogScaledBeta(df / 2.0) : double.NaN;
-            _logBeta = small ? double.NaN : LogBeta(df / 2.0, 0.5);
+            _logBeta = small ? double.NaN : logBeta;
             double halfLogDf = 0.5 * Math.Log(df);
             // Below SmallShape as ½ log df − log 2 − log(a B): df/2 of a subnormal df rounds to zero, and log B of it threw
             // (#1690's review).
