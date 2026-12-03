@@ -91,7 +91,7 @@ public static class Distributions
     /// the double-only path, faster and a statistic whose double-only tail at its internal point lies within 1e-10 of p, relatively, or within two ulps' move of it, up to the statistic's rounding, rather than the smallest double whose exact tail reaches p (spec 1752).</param>
     /// <returns><c>scipy.stats.t.ppf(p, df)</c>, as <see cref="StudentQuantile(double, double)"/> gives it or in doubles alone.</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="p"/> is outside <c>[0, 1]</c>, or <paramref name="df"/> is not positive.</exception>
-    /// <remarks>The double-only path holds df from one below 1e20 and a doubled tail 2 min(p, 1 − p), and one less it, from 1e-280; elsewhere both paths are the exact one (#1752).</remarks>
+    /// <remarks>The double-only path holds df from one below 1e20 and a doubled tail 2 min(p, 1 − p), and one less it, from 1e-280, where the root's small side, df/(df + t²) or one less it, is also from 1e-280; elsewhere both paths are the exact one (#1752).</remarks>
     public static double StudentQuantile(double p, double df, bool acceptPrecisionLoss)
     {
         if (acceptPrecisionLoss)

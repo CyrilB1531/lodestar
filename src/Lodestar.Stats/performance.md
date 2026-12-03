@@ -17,8 +17,8 @@ differences past `1e-9`**.
 
 | operation | Lodestar | Math.NET Numerics | Meta.Numerics |
 | --- | ---: | ---: | ---: |
-| Student's t lower tail, `t = −2`, 10 df | **158.4 ns** | 191.1 ns | 215.7 ns |
-| Student's t quantile, `p = 0.975`, 10 df | **401.2 ns** | 3,496 ns | 770.4 ns |
+| Student's t lower tail, `t = −2`, 10 df | 1,404 ns | **187.4 ns** | 209.6 ns |
+| Student's t quantile, `p = 0.975`, 10 df | 4,262 ns | 3,397 ns | **755.9 ns** |
 | F lower tail, `f = 4`, 2 and 20 df | 480.9 ns | **80.4 ns** | 86.6 ns |
 | F quantile, `p = 0.95`, 2 and 20 df | 1,680 ns | 1,542 ns | **200.1 ns** |
 | chi-squared lower tail, `x = 9.488`, 4 df | **17.8 ns** | 35.8 ns | 42.8 ns |
