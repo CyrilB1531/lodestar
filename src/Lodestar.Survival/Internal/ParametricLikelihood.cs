@@ -32,7 +32,7 @@ internal sealed record CensoredSample(
         && Lower.Where((l, i) => !Events[i] && l > 1e-20 && l > Entries[i]).Any();
 
     /// <summary>The times a model starts from: the durations, or the upper bounds where they are finite.</summary>
-    public double[] StartTimes => Censoring == Censoring.Interval ? [.. Upper.Select((u, i) => u < 1e25 ? u : Lower[i])] : Upper;
+    public double[] StartTimes() => Censoring == Censoring.Interval ? [.. Upper.Select((u, i) => u < 1e25 ? u : Lower[i])] : Upper;
 }
 
 /// <summary>lifelines' log-likelihoods, summed rather than averaged: <c>log_likelihood_</c> is the sum, the objective its mean.</summary>

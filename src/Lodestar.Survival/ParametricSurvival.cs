@@ -172,10 +172,10 @@ public static class ParametricSurvival
             sample.TotalWeight / sample.Count,
             (ownScale, onShift) => ParametricNewton.Maximize(
                 theta => ParametricLikelihood.LogLikelihood(sample, new Univariate(shape, theta), theta.Length),
-                shape.Start(sample.StartTimes),
+                shape.Start(sample.StartTimes()),
                 shape.LowerBounds,
                 settings.MaximumIterations,
-                new NewtonSettings(shape.MaximumReach, ownScale, sample.TotalWeight / sample.Count, shape.OffClip(sample.StartTimes), onShift)));
+                new NewtonSettings(shape.MaximumReach, ownScale, sample.TotalWeight / sample.Count, shape.OffClip(sample.StartTimes()), onShift)));
         // An exponential cannot concentrate on a point: intervals bounding its rate on both sides give it a maximum, however
         // close to one the likelihood reads, as two [0, 1] beside two [1e-11, ∞) do at a rate of 0.023 (#1756).
         if (!(model == ParametricModel.Exponential && sample.BoundsAnExponential))
