@@ -24,12 +24,15 @@ last bits had no way to ask for it.
   path never throws: each of its members answers NaN outside the region, and the public overload then calls the exact
   one, which validates.
 - **The tail** is `I_x(a, b)` from `x = d₁f/(d₁f + d₂)` or `df/(df + t²)`, each half one division. Where a shape is one it
-  is the closed form, `1 − y^b` or `x^a`, the power taken on the side whose logarithm keeps its digits. Where both shapes
-  reach `3e4`, and lie within a factor of 1000 of each other, it is Temme's expansion, `UniformBeta`. Where a shape passes `1e15`, or one reaches 1000 against another
-  of at most 20 or under a thousandth of it, on the side DiDonato and Morris's expansion reads, it is the existing double
-  forms, `Beta.RegularizedIncomplete` (BGRAT, or
-  the fraction). Elsewhere it is A&S 26.5.8's continued fraction on the side of `(a + 1)/(a + b + 2)`, its even part by
-  Steed's method, each pair of terms over one denominator so a pair costs one division, times `Beta.FastFront`.
+  is the closed form, `1 − y^b` or `x^a`, the power taken on the side whose logarithm keeps its digits. Where a shape
+  passes `1e15`, or both reach `3e4` within a factor of 1000 of each other (Temme's expansion, `UniformBeta`), it is the
+  double forms. Elsewhere the method is chosen from an estimate of the error A&S 26.5.8's continued fraction would leave
+  at (a, b, x): where it is under `1e-11`, the fraction, its even part by Steed's method, each pair of terms over one
+  denominator so a pair costs one division, times `Beta.FastFront`; else DiDonato and Morris's expansion (BGRAT) where
+  its region holds; else the exact path. The estimate is `4e-15 (A/B) √h/(1 + z²) + 3e-17 h + 4e-16 κ`, A the shape on
+  the side the fraction runs, B the other, h the harmonic shape, z the point's distance from the mean in standard
+  deviations and κ the condition number of the fraction's first term; it lies above the fraction's worst per decade of
+  A/B and h over 100,000 points against the exact path's double-double.
 - **The quantile** is Halley's iteration on the smaller tail, moving the smaller of `x` and `y` and forming the other as
   one less it, inside the bracket the residuals' signs keep, bisecting a step that leaves it. It stops where the step is
   under `2⁻⁵⁰` of the small side, or where Halley's predicted error, `(c₂² − c₃)e³` at the step for `e`, taken four
@@ -38,10 +41,10 @@ last bits had no way to ask for it.
   Numerics' crude split; for Student, `Beta.StudentTail.Seed`. Sixteen steps without settling hands the call to the exact
   path.
 - **What the quantile promises** is that the double-only tail at its internal point, the beta variable `x` the
-  statistic is formed from, lies within `2e-11` of the target, relatively, or within what two ulps of `x` move the tail,
+  statistic is formed from, lies within `1e-10` of the target, relatively, or within what two ulps of `x` move the tail,
   up to the rounding of the statistic returned: the iteration settles on its steps, then reads the tail there and hands
   the call to the exact path past that bound. Two ulps: the double nearest a root leaves half of one, and the settling
-  may land a neighbour off it. At dfs past 1e12 one ulp of `x` moves the tail some 1e-8, which a fixed `2e-11` never
+  may land a neighbour off it. At dfs past 1e12 one ulp of `x` moves the tail some 1e-8, which the fixed `2e-11` before never
   met: 15.5% of isf calls with dfs to 1e15 ran sixteen steps and then the exact path, 5 times its time (#1752's review);
   with the two-ulp reach none of 19,952 does for that reason, and they take 1.1 µs to the exact path's 3.4 to 9.2. It
   is not the exact path's smallest double whose exact tail reaches `p`. Student's floor is on the one-sided tail it
@@ -137,10 +140,22 @@ from `f` there, and shapes over 1000 apart take BGRAT rather than Temme. Against
 400 random deep tails (`f` 10 to 40 standard deviations below one) stayed within `1.60e-11`; against the exact path, 3 of
 200,000 far tails pass `2e-11`, `2.21e-11` at worst, the exact path's own error included.
 
-**The F tail bound, one statement everywhere**: within `2e-11` of 60-digit binomial sums wherever measured (1.93e-11 at
-worst, in the band above) and within `2.2e-11` of the exact path (2.21e-11 at worst over 200,000 far tails in the band,
-the exact path's own `1.52e-11` included). Student's tails lie within `1.4e-13` of the exact path over 40,000 random
-points, at most 113 ulps over the sums.
+**Superseded: the F tail bound of the fourth round**, `2e-11` of the sums and `2.2e-11` of the exact path, held over the
+sums and the band above but not over the whole sweep below, which reached `5.2e-11` against the exact path.
+
+**The promised bounds and the sweep that holds them** (#1752's review: fixed thresholds kept leaving corners where a
+sampled maximum, written as a bound, was passed). A bound is promised only where the seeded sweep `DoubleOnlySweepTests`
+holds it at `LODESTAR_DOUBLE_ONLY_SWEEP=100`, which pre-review-gate runs: 2 million F draws, dfs log-uniform from 1 to
+`1e15` with a third of the pairs within a factor of two, at statistics a quarter log-uniform from `1e-30` to `1e30` and
+the rest some standard deviations from the mean, both tails each; 2 million Student draws, df from 1 to `1e19`, `t`
+across the centre and both tails; 200,000 quantile draws, p log-uniform down to `1e-280` or uniform. It holds the tails
+within `1e-10` of the exact path and the quantiles within `1e-11` of the exact path's answer; the suite runs a hundredth
+of it in seconds. An independent sweep (other seeds, 3.4 million F tails, 1.8 million Student tails, a million
+quantiles) measured at worst `5.2e-11` for F tails (both shapes from `3e4`, the exact path's own `1.5e-11` included),
+`4.8e-12` for Student's, `2.6e-13` and `1.4e-12` for the F and Student quantiles, and in every region Math.NET Numerics'
+worst far past ours: `3.2e6` for F tails, past `1e200` for Student's, and failures for both quantiles. The tight
+`2e-11` the earlier rounds wrote held over the sums but not over the sweep against the exact path, so it is no longer
+promised.
 
 ## Settled
 

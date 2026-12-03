@@ -17,7 +17,7 @@ public sealed class DoubleOnlyTests
     // Its quantiles' worst against the exact path's over the same points is 41 ulps, under 1e-14 relative.
     private const double QuantileRelative = 1e-13;
 
-    // The quantiles' bound off the sums' points, which the pages promise: 1.8e-13 at worst over 100,000 random points.
+    // Off the sums' points the quantiles keep within 1e-11 of the exact path, which DoubleOnlySweepTests holds; this grid's tighter.
     private const double RandomQuantileRelative = 2.5e-13;
 
     private static readonly JsonDocument Sums = StatsCorpus.Load("stats_double_only.json");
@@ -232,7 +232,7 @@ public sealed class DoubleOnlyTests
         Assert.True(Math.Abs(fast - exact) <= RandomQuantileRelative * exact, $"F, p {p:R}, dfs ({dfn:R}, {dfd:R}): {fast:R} for {exact:R}");
     }
 
-    /// <summary>Past dfs of 1e12 one ulp of the internal point moves the tail past 2e-11 of p, and the settled root is
+    /// <summary>Past dfs of 1e12 one ulp of the internal point moves the tail past 1e-10 of p, and the settled root is
     /// confirmed within two such ulps rather than refused into the exact path (#1752's review).</summary>
     [Theory]
     [InlineData(0.3, 1e12, 2e12)]

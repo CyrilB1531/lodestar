@@ -18,14 +18,18 @@ internal static class DoubleOnly
     // shape of 1e44. Past it the double forms take the shapes.
     private const double MaximumFractionShape = 1e15;
 
-    // From here one shape and at most ExpansionSmallShape the other is DiDonato and Morris's expansion's, where the fraction
-    // on the large shape's side lost 1.2e5 ulps at dfs (1, 911544) (spec 1752).
+    // DiDonato and Morris's expansion holds from this large shape, its small one's cube under its square.
     private const double ExpansionLargeShape = 1000.0;
-    private const double ExpansionSmallShape = 20.0;
 
-    // Past this ratio of the shapes the fraction on the large shape's side cancels in 1 + d·D, some ratio·ε of the tail,
-    // 1e-3 at shapes (20.5, 2e14) (spec 1752), and the expansion takes every small shape.
+    // Temme's expansion takes both shapes from UniformShape only within this ratio: past it, at dfs (3.9e144, 172188), its
+    // tail read 3e-11 from the exact path's, where BGRAT holds 1e-13 (spec 1752).
     private const double LopsidedRatio = 1e3;
+
+    // The fraction's error FractionError may estimate, and its two coefficients, fitted over above the measured worst.
+    private const double FractionTolerance = 1e-11;
+    private const double FractionLoss = 4e-15;
+    private const double FractionDrift = 3e-17;
+    private const double FirstTermLoss = 4e-16;
 
     // From here in both shapes Temme's expansion, UniformBeta, takes the tail: nearer the mean of shapes (99999, 99999) the
     // fraction took 13.6 us to the exact path's 4.9, and the expansion held 1.93e-11 of 60-digit sums at worst (spec 1752).
@@ -47,9 +51,9 @@ internal static class DoubleOnly
     private const double PredictedError = 1.1102230246251565e-16;
     private const double PredictionMargin = 4.0;
 
-    // The residual a settled root's tail may keep, relative to the target: the tails' own reach, 2e-11 of 60-digit sums
-    // (spec 1752), so a root the iteration settles is one the noise allows.
-    private const double ResidualTolerance = 2e-11;
+    // The residual a settled root's tail may keep, relative to the target: the tails' promised reach, 1e-10 of the exact path
+    // over the sweep of DoubleOnlySweepTests (spec 1752), so a root the iteration settles is one the noise allows.
+    private const double ResidualTolerance = 1e-10;
 
     // Ulps of the small side whose move of the tail a settled root's residual may keep: the double nearest a root leaves half
     // of one, and Halley's settling may land a neighbour off it, so two.
@@ -79,7 +83,7 @@ internal static class DoubleOnly
     internal static double StudentSf(double t, double df)
     {
         double a = df / 2.0;
-        // Past 1e50 the square nears the doubles' end, and past NormalLimitDf the law is the normal one's.
+        // Past 1e50 the exact path reads the far tail's leading term, x under 1e-100 df, and past NormalLimitDf the normal law.
         if (!(Math.Abs(t) <= 1e50) || !HoldsShapes(a, 0.5) || df >= Beta.NormalLimitDf)
         {
             return double.NaN;
@@ -206,9 +210,14 @@ internal static class DoubleOnly
             return 0.5;
         }
 #pragma warning restore S1244
-        if (TakesDoubleForms(a, b, x, y))
+        Route route = Chosen(a, b, x, y);
+        if (route == Route.DoubleForms)
         {
             return DoubleForms(a, b, x, y, upper, deviation);
+        }
+        if (route == Route.Exact)
+        {
+            return double.NaN;
         }
         front = Front(a, b, x, y, logBeta);
         bool direct = x <= (a + 1.0) / (a + b + 2.0);
@@ -240,21 +249,65 @@ internal static class DoubleOnly
     /// <summary>A tail from SmallestHeld up, else NaN: below it the double forms lose the digits the exact path keeps.</summary>
     private static double Held(double tail) => tail >= SmallestHeld ? tail : double.NaN;
 
-    /// <summary>Whether the double forms take the tail: both shapes from UniformShape, 3e4, one large against a small other on the side
-    /// its expansion reads, or a shape past MaximumFractionShape.</summary>
-    private static bool TakesDoubleForms(double a, double b, double x, double y) =>
-        (a >= UniformShape && b >= UniformShape)
-        || Math.Max(a, b) > MaximumFractionShape
-        || InExpansion(a, b, x)
-        || InExpansion(b, a, y);
+    /// <summary>The method a tail takes, from the error each would leave at (a, b, x).</summary>
+    private enum Route
+    {
+        Fraction,
+        DoubleForms,
+        Exact,
+    }
 
-    /// <summary>DiDonato and Morris's region, as <see cref="Beta"/> reads it, held to a small shape of ExpansionSmallShape
-    /// or to shapes LopsidedRatio apart.</summary>
+    /// <summary>The fraction where its estimated error is under FractionTolerance; else DiDonato and Morris's expansion
+    /// (BGRAT) where its region holds; else the exact path. Temme's expansion first where both shapes reach UniformShape
+    /// within LopsidedRatio of each other, and the double forms past MaximumFractionShape.</summary>
+    /// <remarks>Fixed thresholds on the shapes alone missed the fraction's loss near the mean of lopsided shapes, 4.4e-11
+    /// at dfs (29810, 2.8e7) (#1752's review); the estimate reads the shapes' ratio and the point's distance too.</remarks>
+    private static Route Chosen(double a, double b, double x, double y)
+    {
+        double large = Math.Max(a, b);
+        double small = Math.Min(a, b);
+        if (large > MaximumFractionShape || (small >= UniformShape && large <= LopsidedRatio * small))
+        {
+            return Route.DoubleForms;
+        }
+        if (FractionError(a, b, x, y) <= FractionTolerance)
+        {
+            return Route.Fraction;
+        }
+        return InExpansion(a, b, x) || InExpansion(b, a, y) ? Route.DoubleForms : Route.Exact;
+    }
+
+    /// <summary>The fraction's relative error at (a, b, x), measured and bounded from above: with A the shape on the side it
+    /// runs and B the other, h = ab/(a + b) and z the point's distance from the mean in standard deviations,
+    /// <c>4e-15 (A/B) √h/(1 + z²) + 3e-17 h</c>, and its first term's cancellation, ε times its condition number.</summary>
+    /// <remarks>Its 1 + d·D cancels by about A/B, most near the mean: over 100,000 points against the exact path's
+    /// double-double, the fraction's worst per decade of A/B and h lay under this, from 6e-11 at (A/B, h, |z|) near (1e3,
+    /// 1e2, 0) to 1.1e-11 at A/B under one and h near 1e5. Its 1 + d₁ cancels near the switch point (a + 1)/(a + b + 2):
+    /// StudentSf(1.732, 3e7) read 8.6e-12 off on the side of the shape ½ (spec 1752).</remarks>
+    private static double FractionError(double a, double b, double x, double y)
+    {
+        bool direct = x <= (a + 1.0) / (a + b + 2.0);
+        (double own, double other, double point, double complement) = direct ? (a, b, x, y) : (b, a, y, x);
+        double sum = a + b;
+        double harmonic = a / sum * b;
+        double deviation = (x - (a / sum)) / Math.Sqrt(harmonic / sum / (sum + 1.0));
+        return (FractionLoss * (own / other) * Math.Sqrt(harmonic) / (1.0 + (deviation * deviation)))
+            + (FractionDrift * harmonic)
+            + (FirstTermLoss * FirstTermCondition(own, other, point, complement));
+    }
+
+    /// <summary>The condition number of <c>1 + d₁</c> as <see cref="EvenFraction"/> forms it, from its two terms.</summary>
+    private static double FirstTermCondition(double own, double other, double point, double complement)
+    {
+        double sum = own + other;
+        (double first, double second) = point > 0.5 ? (1.0 - other, complement * sum) : (own + 1.0, -point * sum);
+        return (Math.Abs(first) + Math.Abs(second)) / Math.Abs(first + second);
+    }
+
+    /// <summary>DiDonato and Morris's region, as <see cref="Beta"/> reads it: one shape from 1000, the other's cube under its
+    /// square, on the side its expansion reads.</summary>
     private static bool InExpansion(double large, double small, double point) =>
-        large >= ExpansionLargeShape
-        && (small <= ExpansionSmallShape || large > LopsidedRatio * small)
-        && small * small * small <= large * large
-        && point >= 0.5;
+        large >= ExpansionLargeShape && small * small * small <= large * large && point >= 0.5;
 
     /// <summary>The tail by the double forms, the upper as the reflection.</summary>
     private static double DoubleForms(double a, double b, double x, double y, bool upper, double deviation)
