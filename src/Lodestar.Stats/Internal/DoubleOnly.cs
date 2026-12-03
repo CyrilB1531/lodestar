@@ -38,7 +38,7 @@ internal static class DoubleOnly
 
     // FarAnswer's thresholds in logs: half the smallest subnormal, under which a tail rounds to 0; half an ulp below one,
     // under which one less a tail rounds to 1; SmallestHeld. log √(2π), and the logs' rounding margin.
-    private const double LogHalfSmallest = -744.5;
+    private const double LogHalfSmallest = -745.1332191019412;
     private const double LogHalfUlpOfOne = -37.43;
     private const double LogSmallestHeld = -644.72;
     private const double LogRootTwoPi = 0.9189385332046728;
@@ -348,9 +348,9 @@ internal static class DoubleOnly
     /// and −1 to go on.</summary>
     /// <remarks>
     /// Stirling's bounds on Γ give <c>log(1/B(a, b)) ≤ (a + b − ½) log(a + b) − (a − ½) log a − (b − ½) log b − ½ log 2π
-    /// + 1/(12(a + b))</c>, so a bound on the front, and the integrand's <c>(1 − t)^(b−1) ≤ max(1, y^(b−1))</c> bounds
-    /// <c>I_x ≤ front/(a min(1, y))</c>, the reflected side likewise. Computed, these far tails cost the exact path's time on
-    /// top of their own: FisherSnedecorCdf(3018.2, 4118.26, 6559.62) took 420 ns to its 231 (#1752's review).
+    /// + 1/(12(a + b))</c>, so a bound on the front, and LogTailOverFront bounds the tail over it, the reflected side
+    /// likewise. Computed, these far tails cost the exact path's time on top of their own:
+    /// FisherSnedecorCdf(3018.2, 4118.26, 6559.62) took 420 ns to its 231 (#1752's review).
     /// </remarks>
     private static double FarAnswer(double a, double b, (double X, double Y) point, bool upper)
     {
@@ -358,14 +358,18 @@ internal static class DoubleOnly
         double sum = a + b;
         // Logs from the complements and log1p's of the shapes' ratios: whole, Stirling's terms of 6e18 at a shape of 1.5e17
         // cancelled to 580 nats, and Math.Log of a point an ulp under one lost 24 (#1752's sweep).
-        double ownTerm = a * Beta.LogComplement(y, x);
-        double otherTerm = b * Beta.LogComplement(x, y);
+        double logX = Beta.LogComplement(y, x);
+        double logY = Beta.LogComplement(x, y);
+        double ownTerm = a * logX;
+        double otherTerm = b * logY;
         double ownRatio = (a - 0.5) * NearZero.Log1P(b / a);
         double otherRatio = (b - 0.5) * NearZero.Log1P(a / b);
         double logFront = ownTerm + otherTerm + ownRatio + otherRatio + (0.5 * Math.Log(sum)) - LogRootTwoPi + (1.0 / (12.0 * sum));
         double magnitude = Math.Abs(ownTerm) + Math.Abs(otherTerm) + Math.Abs(ownRatio) + Math.Abs(otherRatio) + 1.0;
         bool direct = x <= (a + 1.0) / (a + b + 2.0);
-        double logSmall = direct ? logFront - Math.Log(a * Math.Min(1.0, y)) : logFront - Math.Log(b * Math.Min(1.0, x));
+        double logSmall = direct
+            ? logFront + LogTailOverFront((a, b), (x, y), logY)
+            : logFront + LogTailOverFront((b, a), (y, x), logX);
         // A margin for the sum's rounding, a few ε of its terms' magnitude, which reach 1e15 nats where the shapes do.
         logSmall += FarMargin * magnitude;
         bool smallAsked = direct != upper;
@@ -378,6 +382,27 @@ internal static class DoubleOnly
             return logSmall < LogHalfUlpOfOne ? 1.0 : -1.0;
         }
         return logSmall < LogSmallestHeld ? double.NaN : -1.0;
+    }
+
+    /// <summary>An upper bound on <c>log(I_p(own, other)/front)</c>, front = <c>p^own q^other/B</c>, the small side's tail
+    /// below its own mean: the integrand f, log-concave where both shapes reach one, lies under its tangent in logs at p, so
+    /// <c>∫₀ᵖ f ≤ f(p)/g</c>, g = (own − 1)/p − (other − 1)/q, f(p) = front/(pq); else <c>(1 − t)^(other−1)</c> is at most
+    /// <c>q^(other−1)</c> below one and one from it, so <c>I ≤ front/(own q)</c> or <c>front/(own q^other)</c>.</summary>
+    /// <remarks>The bound min(1, q) alone undershot the tail past a second shape of one, and FisherSnedecorCdf(0.9946, 2e8,
+    /// 2e8) read 0 for 6.4e-323 (#1752's review); DoubleOnlySweepTests' tails under 1e-280 check it against the exact path.</remarks>
+    private static double LogTailOverFront((double Own, double Other) shapes, (double P, double Q) point, double logQ)
+    {
+        (double own, double other) = shapes;
+        (double p, double q) = point;
+        if (own >= 1.0 && other >= 1.0)
+        {
+            double slope = ((own - 1.0) / p) - ((other - 1.0) / q);
+            if (slope > 0.0)
+            {
+                return -Math.Log(p * q * slope);
+            }
+        }
+        return other < 1.0 ? -Math.Log(own * q) : -Math.Log(own) - (other * logQ);
     }
 
     /// <summary>The fraction's relative error at (a, b, x), measured and bounded from above: with A the shape on the side it

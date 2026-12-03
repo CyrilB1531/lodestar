@@ -27,9 +27,10 @@ last bits had no way to ask for it.
   is the closed form, `1 − y^b` or `x^a`, the power taken on the side whose logarithm keeps its digits. Where a shape
   passes `1e15`, or both reach `3e4` within a factor of 1000 of each other (Temme's expansion, `UniformBeta`), it is the
   double forms. Elsewhere the method is chosen from an estimate of the error A&S 26.5.8's continued fraction would leave
-  at (a, b, x): where it is under `1e-11`, the fraction, its even part by Steed's method, each pair of terms over one
+  at (a, b, x): where it is under `5e-11`, the fraction, its even part by Steed's method, each pair of terms over one
   denominator so a pair costs one division, times `Beta.FastFront`; else DiDonato and Morris's expansion (BGRAT) where
-  its region holds; else the exact path. The estimate is `4e-15 (A/B) √h/(1 + z²) + 3e-17 h + 4e-16 κ`, A the shape on
+  its region holds; else Temme's expansion where both shapes reach `1e4` within a factor of 1000; else the exact
+  path. The estimate is `4e-15 (A/B) √h/(1 + z²) + 3e-17 h + 4e-16 κ`, A the shape on
   the side the fraction runs, B the other, h the harmonic shape, z the point's distance from the mean in standard
   deviations and κ the condition number of the fraction's first term; it lies above the fraction's worst per decade of
   A/B and h over 100,000 points against the exact path's double-double.
@@ -158,13 +159,18 @@ worst far past ours: `3.2e6` for F tails, past `1e200` for Student's, and failur
 `2e-11` the earlier rounds wrote held over the sums but not over the sweep against the exact path, so it is no longer
 promised.
 
-**Tails past every double, answered here** (#1752's review): where Stirling's bounds on Γ and the integrand's bound
-`I_x ≤ front/(a·min(1, y))` put the small tail under half the smallest subnormal, it reads `0` and the other side `1`
+**Tails past every double, answered here** (#1752's review): where Stirling's bounds on Γ and a bound on the tail over
+its front put the small tail under half the smallest subnormal, `log(4.94e-324/2)`, it reads `0` and the other side `1`
 before any method runs, and the small side between that and `1e-280` is the exact path's; the large side also reads `1`
 wherever its complement's front falls under `1e-280`. Checked only past 30 standard deviations or a point within `1e-20`
-of an end. `FisherSnedecorCdf(3018.2, 4118.26, 6559.62, true)` had taken 420 ns to the exact path's 231; the benchmark
-rows `DoubleOnly_FisherCdf_Underflowed` and `DoubleOnly_FisherSf_Underflowed` time it at 39.4 ns each, the exact path's
-89.6 and 91.4 (2026-12-03, 14:13 to 14:27 UTC).
+of an end. The bound on the tail over its front is an upper bound at every shape: where both shapes reach one the
+integrand is log-concave and lies under its tangent in logs at the point, so the tail is at most `f(x)/g`, g that
+tangent's slope; else `(1 − t)^(b−1)` is at most `y^(b−1)` below one and one from it. The earlier `front/(a·min(1, y))`
+undershot past a second shape of one and read `FisherSnedecorCdf(0.9945841256038314, 2e8, 2e8, true)` as `0` for the
+exact `6.4e-323`; `DoubleOnlySweepTests` now runs below `1e-280`, subnormals included, and there takes nothing but the
+exact path's value. `FisherSnedecorCdf(3018.2, 4118.26, 6559.62, true)` had taken 420 ns to the exact path's 231; the benchmark
+rows `DoubleOnly_FisherCdf_Underflowed` and `DoubleOnly_FisherSf_Underflowed` time it at 42.6 and 43.3 ns, the exact path's
+97.7 and 98.3 (2026-12-03, 17:38 to 17:53 UTC, a run whose exact path stood 9% above the previous one's).
 
 **The fraction's tolerance is `5e-11`, and Temme's expansion takes over from both shapes of `1e4`** where neither the
 fraction nor BGRAT holds: at `1e-11`, the fraction's first-term cancellation near its switch point, `(a + b)ε`, sent the

@@ -17,8 +17,8 @@ differences past `1e-9`**.
 
 | operation | Lodestar | Math.NET Numerics | Meta.Numerics |
 | --- | ---: | ---: | ---: |
-| Student's t lower tail, `t = −2`, 10 df | 1,404 ns | **187.4 ns** | 209.6 ns |
-| Student's t quantile, `p = 0.975`, 10 df | 4,262 ns | 3,397 ns | **755.9 ns** |
+| Student's t lower tail, `t = −2`, 10 df | **158.4 ns** | 191.1 ns | 215.7 ns |
+| Student's t quantile, `p = 0.975`, 10 df | **401.2 ns** | 3,496 ns | 770.4 ns |
 | F lower tail, `f = 4`, 2 and 20 df | 480.9 ns | **80.4 ns** | 86.6 ns |
 | F quantile, `p = 0.95`, 2 and 20 df | 1,680 ns | 1,542 ns | **200.1 ns** |
 | chi-squared lower tail, `x = 9.488`, 4 df | **17.8 ns** | 35.8 ns | 42.8 ns |
@@ -49,27 +49,27 @@ Full method: [`bench/README.md`](https://github.com/CyrilB1531/lodestar/blob/mai
 
 Machine: AMD Ryzen 7 8700G w/ Radeon 780M Graphics, 1 CPU, 16 logical and 8 physical cores
 (BenchmarkDotNet's own header), Ubuntu 26.04.1 LTS, .NET SDK 10.0.404, .NET 10.0.15 runtime — a dedicated machine,
-not a container. Window: one `BenchmarkDotNet` 0.14.0 run, default job with the in-process toolchain, 2026-12-03 14:13
-to 14:27 UTC, across the 44 benchmarks, under the repository's machine lock. Before it the four sides' values were
+not a container. Window: one `BenchmarkDotNet` 0.14.0 run, default job with the in-process toolchain, 2026-12-03 17:38
+to 17:53 UTC, across the 44 benchmarks, under the repository's machine lock. Before it the four sides' values were
 compared with the exact path's: the one difference past `1e-9` is Math.NET Numerics' far-tail inverse, `3e-6` off.
 
 | operation | `acceptPrecisionLoss: true` | Math.NET Numerics | Meta.Numerics |
 | --- | ---: | ---: | ---: |
-| F upper tail, `f = 1.1`, dfs `(2000, 1e6)` | **207.6 ns** | 266.6 ns | 235.9 ns |
-| F lower tail, `f = 0.9`, dfs `(400, 1e5)` | **178.4 ns** | 275.4 ns | 241.6 ns |
-| F upper tail, `f = 1.3`, dfs `(100, 1e6)` | **173.9 ns** | 225.1 ns | 185.5 ns |
-| F inverse upper tail, `p = 1.34e-9`, dfs `(2000, 1e6)` | **460.1 ns** | 4,365 ns | 521.3 ns |
-| F inverse upper tail, `p = 0.3`, dfs `(2000, 1e6)` | **860.1 ns** | 6,681 ns | 4,269 ns |
-| F quantile, `p = 0.05`, dfs `(200, 2e5)` | **482.6 ns** | 3,943 ns | 649.7 ns |
-| Student's t lower tail, `t = −2`, 10 df | **150.2 ns** | 182.2 ns | 205.6 ns |
-| Student's t quantile, `p = 0.975`, 10 df | **389.3 ns** | 3,289 ns | 723.0 ns |
-| F lower tail, `f = 4`, dfs `(2, 20)` | **22.4 ns** | 78.9 ns | 83.4 ns |
-| F quantile, `p = 0.95`, dfs `(2, 20)` | **165.3 ns** | 1,479 ns | 182.2 ns |
+| F upper tail, `f = 1.1`, dfs `(2000, 1e6)` | **214.4 ns** | 277.9 ns | 243.3 ns |
+| F lower tail, `f = 0.9`, dfs `(400, 1e5)` | **184.7 ns** | 286.1 ns | 252.6 ns |
+| F upper tail, `f = 1.3`, dfs `(100, 1e6)` | **180.9 ns** | 235.2 ns | 194.6 ns |
+| F inverse upper tail, `p = 1.34e-9`, dfs `(2000, 1e6)` | **481.4 ns** | 4,538 ns | 543.5 ns |
+| F inverse upper tail, `p = 0.3`, dfs `(2000, 1e6)` | **900.0 ns** | 6,994 ns | 4,518 ns |
+| F quantile, `p = 0.05`, dfs `(200, 2e5)` | **504.4 ns** | 4,137 ns | 682.8 ns |
+| Student's t lower tail, `t = −2`, 10 df | **158.4 ns** | 191.1 ns | 215.7 ns |
+| Student's t quantile, `p = 0.975`, 10 df | **401.2 ns** | 3,496 ns | 770.4 ns |
+| F lower tail, `f = 4`, dfs `(2, 20)` | **23.5 ns** | 83.7 ns | 87.5 ns |
+| F quantile, `p = 0.95`, dfs `(2, 20)` | **175.5 ns** | 1,569 ns | 190.7 ns |
 
 The double-only path does not allocate; Math.NET's quantiles allocate 104 B or 112 B and Meta.Numerics' t quantile 288 B.
 
-**How it reads.** The double-only path is ahead of both libraries on all ten rows: 0.27× to 0.94× Meta.Numerics' time on
-the tails, 0.20× to 0.91× on the quantiles, the last tail of each confirming its root, though Meta.Numerics takes `log B` once, in the law's constructor, outside
+**How it reads.** The double-only path is ahead of both libraries on all ten rows: 0.27× to 0.93× Meta.Numerics' time on
+the tails, 0.20× to 0.92× on the quantiles, the last tail of each confirming its root, though Meta.Numerics takes `log B` once, in the law's constructor, outside
 the timing. Its accuracy is in the same run's setup, which prints `DoubleOnlyAccuracy`'s table against 60-digit finite
 sums: the tails at a median of 0 to 11 ulps and at most 831, Math.NET's at 5 to 6.9e5 and at most 2.5e11, region by
 region in [the spec](https://github.com/CyrilB1531/lodestar/blob/main/docs/superpowers/specs/2026-12-02_1752_double-only-f-and-student-path.md#measured).

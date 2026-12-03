@@ -9,7 +9,8 @@ namespace Lodestar.Stats.Tests;
 /// <summary>
 /// The bound the <c>acceptPrecisionLoss</c> tails promise, held over a seeded sweep of the whole region: dfs log-uniform
 /// from 1 to 1e15, a third of the F pairs within a factor of two of each other, statistics across the centre and both
-/// tails, against the exact path (#1752's review). The suite runs a slice in seconds; <c>LODESTAR_DOUBLE_ONLY_SWEEP</c>
+/// tails, against the exact path (#1752's review), down past the normal doubles, where a tail the exact path keeps as a
+/// subnormal must keep it, and each tail test asserts it drew such points. The suite runs a slice in seconds; <c>LODESTAR_DOUBLE_ONLY_SWEEP</c>
 /// scales it: at 100, 2 million F draws and 2 million Student draws, both tails of each, and 200,000 quantile draws, an F
 /// and a Student quantile of each where the exact path's answer lies in the region.
 /// </summary>
@@ -41,6 +42,7 @@ public sealed class DoubleOnlySweepTests
             FisherTails(f, dfn, dfd, worst);
         }
         Assert.True(worst.Error <= TailBound, $"worst {worst.Error:E2} at {worst.Where}");
+        Assert.True(worst.Subnormals > 0, "no subnormal tail drawn");
     }
 
     [Fact]
@@ -55,6 +57,7 @@ public sealed class DoubleOnlySweepTests
             StudentTails(t, df, worst);
         }
         Assert.True(worst.Error <= TailBound, $"worst {worst.Error:E2} at {worst.Where}");
+        Assert.True(worst.Subnormals > 0, "no subnormal tail drawn");
     }
 
     [Fact]
@@ -82,13 +85,11 @@ public sealed class DoubleOnlySweepTests
         foreach (bool upper in new[] { true, false })
         {
             double exact = upper ? Distributions.FisherSnedecorSf(f, dfn, dfd) : Distributions.FisherSnedecorCdf(f, dfn, dfd);
-            if (exact > 1e-280)
-            {
-                double fast = upper
-                    ? Distributions.FisherSnedecorSf(f, dfn, dfd, acceptPrecisionLoss: true)
-                    : Distributions.FisherSnedecorCdf(f, dfn, dfd, acceptPrecisionLoss: true);
-                worst.Track(Relative(fast, exact), $"F {(upper ? "sf" : "cdf")}({f:R}, {dfn:R}, {dfd:R})");
-            }
+            double fast = upper
+                ? Distributions.FisherSnedecorSf(f, dfn, dfd, acceptPrecisionLoss: true)
+                : Distributions.FisherSnedecorCdf(f, dfn, dfd, acceptPrecisionLoss: true);
+            worst.Count(exact);
+            worst.Track(TailError(fast, exact), $"F {(upper ? "sf" : "cdf")}({f:R}, {dfn:R}, {dfd:R})");
         }
     }
 
@@ -97,11 +98,9 @@ public sealed class DoubleOnlySweepTests
         foreach (bool upper in new[] { true, false })
         {
             double exact = upper ? Distributions.StudentSf(t, df) : Distributions.StudentCdf(t, df);
-            if (exact > 1e-280)
-            {
-                double fast = upper ? Distributions.StudentSf(t, df, acceptPrecisionLoss: true) : Distributions.StudentCdf(t, df, acceptPrecisionLoss: true);
-                worst.Track(Relative(fast, exact), $"t {(upper ? "sf" : "cdf")}({t:R}, {df:R})");
-            }
+            double fast = upper ? Distributions.StudentSf(t, df, acceptPrecisionLoss: true) : Distributions.StudentCdf(t, df, acceptPrecisionLoss: true);
+            worst.Count(exact);
+            worst.Track(TailError(fast, exact), $"t {(upper ? "sf" : "cdf")}({t:R}, {df:R})");
         }
     }
 
@@ -155,15 +154,40 @@ public sealed class DoubleOnlySweepTests
     private static double LogUniform(Random random, double low, double high) =>
         Math.Exp(Math.Log(low) + (random.NextDouble() * (Math.Log(high) - Math.Log(low))));
 
+    /// <summary>A tail's error against the exact path: relative where the exact tail is normal; under the normal doubles,
+    /// where the double-only path answers the exact path's own value or a 0 or 1 its bound rounds to, nothing but equality,
+    /// so a 0 for a positive subnormal fails.</summary>
+    private static double TailError(double fast, double exact)
+    {
+        // S1244: equal doubles, the one acceptable answer under the normal doubles.
+#pragma warning disable S1244
+        if (fast == exact || (double.IsNaN(fast) && double.IsNaN(exact)))
+#pragma warning restore S1244
+        {
+            return 0.0;
+        }
+        return exact >= 2.2250738585072014e-308 ? Relative(fast, exact) : double.PositiveInfinity;
+    }
+
     private static double Relative(double value, double reference) =>
         double.IsNaN(value) ? double.PositiveInfinity : Math.Abs(value - reference) / Math.Abs(reference);
 
-    /// <summary>The sweep's largest error and where it fell.</summary>
+    /// <summary>The sweep's largest error and where it fell, and how many subnormal tails it drew.</summary>
     private sealed class Worst
     {
         internal double Error { get; private set; }
 
         internal string? Where { get; private set; }
+
+        internal int Subnormals { get; private set; }
+
+        internal void Count(double tail)
+        {
+            if (tail > 0.0 && tail < 2.2250738585072014e-308)
+            {
+                Subnormals++;
+            }
+        }
 
         internal void Track(double error, string where)
         {

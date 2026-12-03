@@ -6815,8 +6815,8 @@ def generate_stats_distribution_functions() -> dict:
     }
 
 
-# Even dfs, so F's shapes are integers and its tails finite binomial sums (#1752); both from 2e5 only once, the sum
-# taking a term per unit of the smaller shape.
+# Even dfs, so F's shapes are integers and its tails finite binomial sums (#1752); the equal pairs from 2e5 skipped,
+# (2e5, 2e6) kept in both orders, the sum taking a term per unit of the smaller shape.
 DOUBLE_ONLY_F_DFS = [2.0, 4.0, 10.0, 30.0, 100.0, 400.0, 2000.0, 20000.0, 200000.0, 2000000.0]
 DOUBLE_ONLY_T_DFS = [2.0, 4.0, 10.0, 30.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0]
 DOUBLE_ONLY_F_LEVELS = [1e-12, 1e-06, 0.001, 0.05, 0.5, 0.95, 0.999]

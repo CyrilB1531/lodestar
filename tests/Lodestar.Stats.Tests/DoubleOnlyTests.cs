@@ -265,6 +265,28 @@ public sealed class DoubleOnlyTests
         Assert.Equal(1.0, Lodestar.Stats.Internal.DoubleOnly.StudentSf(-1e40, 20.0));
     }
 
+    /// <summary>A far tail the bound cannot put past every double keeps its subnormal value, the exact path's: the bound
+    /// front/(a min(1, y)) undershot the tail past a second shape of one and read 0 here (#1752's review).</summary>
+    [Fact]
+    public void A_subnormal_far_tail_keeps_its_value()
+    {
+        double exact = Distributions.FisherSnedecorCdf(0.9945841256038314, 2e8, 2e8);
+        Assert.True(exact > 0.0 && exact < 1e-300);
+        Assert.Equal(exact, Distributions.FisherSnedecorCdf(0.9945841256038314, 2e8, 2e8, acceptPrecisionLoss: true));
+    }
+
+    /// <summary>A far tail near 3e-324 rounds to the smallest subnormal, not to 0: the double-only path calls a tail past
+    /// every double only below half of 4.94e-324, where rounding takes it to 0. A threshold at 4.94e-324 itself read 0 at
+    /// both points (#1752's review).</summary>
+    [Theory]
+    [InlineData(50.276404606485514, 100.0, 1000.0)]
+    [InlineData(502.5429347265398, 3.0, 1e5)]
+    public void A_far_tail_near_the_smallest_subnormal_keeps_it(double f, double dfn, double dfd)
+    {
+        Assert.Equal(double.Epsilon, Distributions.FisherSnedecorSf(f, dfn, dfd));
+        Assert.Equal(double.Epsilon, Distributions.FisherSnedecorSf(f, dfn, dfd, acceptPrecisionLoss: true));
+    }
+
     /// <summary>Equal dfs at one read one half at once, as the exact path's symmetry does.</summary>
     [Theory]
     [InlineData(2e4)]
