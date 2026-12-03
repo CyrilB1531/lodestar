@@ -33,7 +33,7 @@ public sealed class TTestEdgeTests
     [Fact]
     public void Independent_answers_NaN_for_an_empty_sample_and_one_value_as_scipy()
     {
-        // A mean of nothing is undefined (decision 0010), in every form of the test.
+        // A mean of nothing is undefined (decision 0007), in every form of the test.
         foreach (TTestResult empty in new[] { TTest.Independent([], [1.0, 2.0]), TTest.OneSample([], 0.0), TTest.Paired([], []) })
         {
             Assert.True(double.IsNaN(empty.Statistic) && double.IsNaN(empty.PValue) && double.IsNaN(empty.DegreesOfFreedom));

@@ -822,8 +822,8 @@ def generate_double_metaphone() -> dict:
     }
 
 
-# Every Unicode entry is kept under 7 UTF-8 bytes so jellyfish's own codex does not
-# corrupt itself on the truncation bug decision 0007 records: parity cases, not divergences.
+# Every Unicode entry is kept under 7 UTF-8 bytes, so the byte-length truncation decision 0007's
+# match rating row follows does not fire here; MatchRatingApproachOracleTests pins that case.
 MRA_WORDS = [
     "Smith", "Smyth", "Byrne", "Boern", "Catherine", "Kathryn", "aeiou",
     "Mississippi", "Bhattacharya", "Schwarzenegger", "Constantinople", "",
@@ -864,7 +864,7 @@ def generate_match_rating_codex() -> dict:
     }
 
 
-# Decision 0009: jellyfish 1.2.1's input contract beyond letters -- apostrophes, spaces, the full
+# Decision 0005: jellyfish 1.2.1's input contract beyond letters -- apostrophes, spaces, the full
 # uppercase, decomposition, grapheme clusters, UTF-8 codex lengths. Fixed points, then seeded strings.
 PHONETIC_CONTRACT_WORDS = [
     "O'Brien", "Keats's", "station's", "Anne-Marie", "van der Berg", "Mac Donald", "  ", "123",
@@ -895,7 +895,7 @@ def _jellyfish_metadata(algorithm: str, calls: list[str], count: int) -> dict:
         "library": "jellyfish",
         "library_version": version("jellyfish"),
         "reference_calls": calls,
-        "corpus": "fixed points beyond ASCII letters, then seeded strings over them (decision 0009)",
+        "corpus": "fixed points beyond ASCII letters, then seeded strings over them (decision 0005)",
         "seed": SEED,
         "count": count,
     }
@@ -928,7 +928,7 @@ def generate_phonetics_contract_pairs() -> dict:
 
 def generate_match_rating_comparison() -> dict:
     # phonetic_words alone, not match_rating_words: its words are ASCII, so character
-    # and UTF-8 byte length always agree and decision 0007's divergence cannot enter.
+    # and UTF-8 byte length always agree and the byte-length rule never decides a pair.
     words = list(phonetic_words(SeededRandom(SEED)))
     pairs = list(MRA_PAIRS)
     # Consecutive words from that list, deterministically -- covers every bucket
@@ -9720,7 +9720,7 @@ def generate_preprocessing_splitters() -> dict:
     Unshuffled, the three are deterministic and this package matches them exactly. These cases pin
     the `order` overloads: the permutation is frozen beside the folds and handed to the C# as an
     input, which pins the allocation rule rather than the draw. The draw itself -- numpy's generator,
-    replayed since #1157 (decision 0008) -- is `preprocessing_splitters_seeded.json`'s subject.
+    replayed since #1157 (decision 0004) -- is `preprocessing_splitters_seeded.json`'s subject.
     """
     import numpy as np
     import sklearn
@@ -9840,7 +9840,7 @@ SEEDS_1157 = (0, 1, 42, 12345, 2**31 - 1, 2**32 - 1)
 
 
 def generate_numpy_random_state() -> dict:
-    """numpy's legacy RandomState, the draws scikit-learn's splitters make (#1157, decision 0008).
+    """numpy's legacy RandomState, the draws scikit-learn's splitters make (#1157, decision 0004).
 
     long-comment: why the raw stream is frozen and not only what the splitters derive from it.
     A Mersenne Twister one bit wrong still returns plausible permutations, so the raw 32-bit outputs

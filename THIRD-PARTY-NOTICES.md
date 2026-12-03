@@ -240,19 +240,36 @@ the shipped libraries, and are **not** transcribed — only their observable
 input/output behavior is reproduced (permitted per §10.2). Running a program to
 generate test data creates no license claim over the output.
 
+Each licence is read at the version `tools/requirements.txt`, `tools/requirements-nodeps.txt` or
+`tools/requirements.lock.txt` pins
+([decision 0002](docs/decisions/0002-provenance-and-the-allowed-references.md)), from the first of
+these the package carries: its wheel METADATA's `License-Expression` (rapidfuzz, scikit-learn,
+sentencepiece, numpy, statsmodels, linearmodels, mapie); its `License` field (textdistance, nltk,
+snowballstemmer, lifelines, rank_bm25, datasketch, simhash, rake-nltk, keybert, and scipy, whose
+field holds the three-clause BSD text in full); the licence text the wheel bundles (jellyfish's
+MIT, doublemetaphone's Artistic License 2.0); the licence text of the source distribution (tokenizers' Apache License 2.0, whose wheel
+carries only the classifier); or, with no text at all, its classifier (summa's MIT).
+
 | Component | License | Usage |
 | --- | --- | --- |
 | rapidfuzz | MIT | Reference values for edit-distance / fuzzy metrics |
 | jellyfish | MIT | Reference values for phonetic / Jaro-family metrics |
 | doublemetaphone | Artistic-2.0 | Reference values for Double Metaphone, which `jellyfish` 1.2.1 does not export |
 | textdistance | MIT | Reference values for set/token similarity metrics |
-| scikit-learn | BSD-3-Clause | Reference values for the vectorizers |
-| nltk | Apache-2.0 | Reference values for Porter and every Snowball stemmer but Hungarian |
-| snowballstemmer | BSD-3-Clause | Reference values for the Hungarian stemmer, which `nltk` 3.10.1 stems incorrectly (decision 0006) |
-| tokenizers | Apache-2.0 | Reference values for WordPiece |
+| scikit-learn | BSD-3-Clause | Reference values for the vectorizers, metrics, decompositions, clustering and preprocessing |
+| nltk | Apache-2.0 | Reference values for Porter and the Snowball stemmers decision 0006 freezes from it |
+| snowballstemmer | BSD-3-Clause | Reference values for the Arabic, French and Hungarian stemmers, where `nltk` is not the current algorithm (decision 0006) |
+| tokenizers | Apache-2.0 | Reference values for WordPiece and for BPE, classic and byte-level |
 | sentencepiece | Apache-2.0 | Reference values for the unigram tokenizer |
-| numpy | BSD-3-Clause | Reference values for pooling and kNN |
-| lifelines | MIT | Reference values for Kaplan-Meier, Nelson-Aalen and the log-rank test |
+| numpy | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 | Reference values for pooling, kNN and the legacy `RandomState` generator |
+| scipy | BSD-3-Clause | Reference values for the hypothesis tests and the distributions, and the Kolmogorov dispatch table (decision 0002) |
+| statsmodels | BSD-3-Clause | Reference values for least squares, the GLM and the time-series diagnostics |
+| linearmodels | NCSA | Reference values for instrumental variables and panel regression |
+| mapie | BSD-3-Clause | Reference values for split and cross-conformal prediction |
+| rake-nltk | MIT | Reference values for RAKE keyword extraction |
+| keybert | MIT | Reference values for MMR selection, installed `--no-deps` |
+| summa | MIT | Reference values for TextRank keyword extraction, installed `--no-deps` |
+| lifelines | MIT | Reference values for Kaplan-Meier, Nelson-Aalen, the log-rank family, the Cox and Aalen models, and the parametric and AFT models |
 | rank_bm25 | Apache-2.0 | Reference values for BM25 Okapi, including its floor on a negative IDF |
 | datasketch | MIT | Reference values for MinHash and the LSH banding solve |
 | simhash | MIT | Reference values for the 64-bit SimHash fingerprint |

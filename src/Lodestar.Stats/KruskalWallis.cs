@@ -51,7 +51,7 @@ public static class KruskalWallis
         // sample), 1 - (t^3-t)/(n^3-n) is exactly 0, not merely close to it.
         double tieCorrection = 1.0 - (tieTerm / (((double)total * total * total) - total));
 
-        // H is then 0/0, which Kruskal and Wallis leave undefined: NaN, as decision 0010 rules, where this threw.
+        // H is then 0/0, which Kruskal and Wallis leave undefined: NaN, as decision 0007 rules, where this threw.
         if (tieCorrection <= 0.0)
         {
             return new TestResult(double.NaN, double.NaN);
@@ -74,7 +74,7 @@ public static class KruskalWallis
     /// <exception cref="ArgumentException">
     /// When <paramref name="nanPolicy"/> is <see cref="NanPolicy.Raise"/> and a group holds a
     /// <c>NaN</c>. A pooled sample left fully tied, or a group left empty, by omission answers
-    /// <c>NaN</c> as it would if passed directly (decision 0010).
+    /// <c>NaN</c> as it would if passed directly (decision 0007).
     /// </exception>
     /// <remarks>
     /// The policy comes first because the groups are a <c>params</c> array and C# allows no

@@ -25,7 +25,7 @@ public static class PointBiserial
             coded[i] = x[i] ? 1.0 : 0.0;
         }
 
-        // Below two pairs Pearson.Test answers NaN itself, after refusing a length mismatch or a raised NaN (decision 0010).
+        // Below two pairs Pearson.Test answers NaN itself, after refusing a length mismatch or a raised NaN (decision 0007).
         PearsonResult result = Pearson.Test(coded, y, Alternative.TwoSided, nanPolicy);
         return new TestResult(result.Statistic, result.PValue);
     }

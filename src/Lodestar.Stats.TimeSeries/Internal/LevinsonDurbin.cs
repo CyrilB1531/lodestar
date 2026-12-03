@@ -4,7 +4,7 @@ namespace Lodestar.Stats.TimeSeries.Internal;
 /// <remarks>
 /// The reference solves each order's Yule-Walker system and keeps its last coefficient, quartic in the order; the
 /// recursion is the same numbers in <c>O(order^2)</c>. Past a prediction error of exactly zero, <see cref="PastZeroError"/>
-/// reads a lag <c>NaN</c> by decision 0010 where its system's product with the predictor is exactly zero as computed,
+/// reads a lag <c>NaN</c> by decision 0007 where its system's product with the predictor is exactly zero as computed,
 /// and solves the others (#1218). A near-zero error is not guarded, and the recursion carries its rounding on, where the
 /// reference's per-lag solve keeps it to the ill-conditioned lags: 41 alternating points read -9.2e10 at lag 2.
 /// </remarks>
@@ -17,7 +17,7 @@ internal static class LevinsonDurbin
     /// <remarks>
     /// A run of such solves costs <c>Σ k³/3</c>, 5.7e9 multiply-adds up to here, where 30,000 lags asked 7 GB of one
     /// system and hours of the run (review pass 12). Past it the lag is refused rather than read <c>NaN</c>, which
-    /// decision 0010 keeps for a statistic that is undefined, not one left uncomputed.
+    /// decision 0007 keeps for a statistic that is undefined, not one left uncomputed.
     /// </remarks>
     internal const int DirectSolveLagLimit = 512;
 

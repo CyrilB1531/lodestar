@@ -241,7 +241,10 @@ A decision number names a different record than it did before 2026-09-20
 ([#1103](https://github.com/CyrilB1531/lodestar/issues/1103) restarted the numbering): read an
 older citation against the tree it was written in, `git show 53af23c2:docs/decisions/<file>`, and a
 citation inside a retrospective spec uses the numbering of its own date. **`0003` changed text on
-2026-09-24**, when the numbering entered epoch 3; its epoch-2 text reads at `9f9406c5`. An
+2026-09-24**, when the numbering entered epoch 3; its epoch-2 text reads at `9f9406c5`. **All seven
+records changed text on 2026-12-03**, when epoch 4 folded `0008` and `0011` into `0004`, and `0009`
+and `0010` into `0005` and `0007`, and deleted the four
+([#1603](https://github.com/CyrilB1531/lodestar/issues/1603)); epoch 3's text reads at `5542ac69`. An
 amendment is a new record, because **a record is never edited and may only be deleted**, and
 `tools/check_adr_immutable.py` enforces exactly that — the one exception being a diff that raises
 `docs/decisions/.numbering-epoch`. [`docs/decisions/index.yaml`](docs/decisions/index.yaml),
@@ -253,7 +256,7 @@ both edges before citing a record that has them.
 Behaviour follows each algorithm's defining document — its paper or published algorithm — and the
 Python library is the numeric oracle where it implements that document; where the document is
 silent and the statistic undefined, the answer is `NaN`
-([decision 0010](docs/decisions/0010-each-algorithm-follows-its-defining-document.md)). The
+([decision 0007](docs/decisions/0007-the-deliberate-divergences.md)). The
 [`docs/decisions/`](docs/decisions/README.md) records are the fastest way to understand why
 something looks wrong. `docs/equivalence.md` maps each Python call to its C#
 counterpart; **a row lands in the same commit as the function**, not afterwards.

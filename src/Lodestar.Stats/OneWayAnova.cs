@@ -71,13 +71,13 @@ public static class OneWayAnova
     /// <returns>The F statistic and its p-value.</returns>
     /// <exception cref="ArgumentException">
     /// Fewer than two groups, or a <c>NaN</c> under <see cref="NanPolicy.Raise"/>; a group omission
-    /// leaves empty, or groups it leaves of one value, answer <c>NaN</c> (decision 0010).
+    /// leaves empty, or groups it leaves of one value, answer <c>NaN</c> (decision 0007).
     /// </exception>
     /// <remarks>
     /// The policy comes first because the groups are a <c>params</c> array and C# allows no
     /// parameter after one — the shape <c>string.Join</c> uses, for the same reason. Omission is
     /// per group and runs before this test's guards, so a group emptied by it answers <c>NaN</c>
-    /// exactly as an empty group passed directly does (decisions 0007 and 0010).
+    /// exactly as an empty group passed directly does (decision 0007).
     /// </remarks>
     /// <exception cref="ArgumentOutOfRangeException">An option is outside its enumeration.</exception>
     public static TestResult Test(NanPolicy nanPolicy, params double[][] groups)

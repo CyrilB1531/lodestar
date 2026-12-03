@@ -24,7 +24,7 @@ and its test no longer reaches it.
   reads off order `k − 1`'s. Where its prediction error is exactly zero, and every row the predictor
   leaves of that system too (review passes 26 and 27), the next system is singular as computed, its coefficient `0/0` or `x/0`, and that
   lag reads `NaN` by
-  [decision 0010](../../decisions/0010-each-algorithm-follows-its-defining-document.md). Past it, every system the last
+  [decision 0010](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0010-each-algorithm-follows-its-defining-document.md). Past it, every system the last
   regular order's predictor still annihilates reads `NaN`; the first it does not is solved directly, `NaN` at a zero
   pivot, and a regular solve resumes the recursion.
 - **VAR trend:** `VarOptions.Trend` is a `TrendTerms`, `Constant` by default, `None` accepted; `Fit` refuses every

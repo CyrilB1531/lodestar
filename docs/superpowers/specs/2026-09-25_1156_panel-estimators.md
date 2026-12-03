@@ -9,7 +9,7 @@
 `docs/equivalence.md` carries `PanelOLS(..., entity_effects=True, time_effects=True)`, `BetweenOLS`,
 `FirstDifferenceOLS` and `RandomEffects` from `linearmodels` as *no counterpart yet*. No .NET
 library estimates a panel model with its inference table
-([decision 0004](../../decisions/0004-what-is-written-here-and-what-is-delegated.md)).
+([decision 0004](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0004-what-is-written-here-and-what-is-delegated.md)).
 
 ## Decisions
 

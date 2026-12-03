@@ -25,7 +25,7 @@ a `NaN`; scipy's `nan_policy`, defaulting to [`NanPolicy.Propagate`](../nanpolic
 **Exceptions** — `ArgumentException` when there are fewer than two groups, or `nanPolicy` is
 [`NanPolicy.Raise`](../nanpolicy.md) and a group holds a `NaN`. A null or empty group, or one of a
 single value, given or left by omission, has no variance for the statistic's logarithm to read,
-which Bartlett (1937) leaves undefined, and answers `NaN` for both ([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
+which Bartlett (1937) leaves undefined, and answers `NaN` for both ([decision 0007](../../../decisions/0007-the-deliberate-divergences.md)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
 
 **Example** — the same three machines [`Levene.Test`](levene-test.md) measures.
 

@@ -77,7 +77,7 @@ internal static class PanelDiagnostics
 
     /// <summary>
     /// Where the response leaves a total zero: as given, within each entity, across its entity means, and on every group
-    /// <paramref name="groups"/> names, which leaves the R² each total divides, and the fit's F, undefined (decision 0010,
+    /// <paramref name="groups"/> names, which leaves the R² each total divides, and the fit's F, undefined (decision 0007,
     /// Review A pass 26).
     /// </summary>
     /// <remarks>
@@ -203,7 +203,7 @@ internal static class PanelDiagnostics
         }
 
         // Nothing to explain, read exactly on the rows as given or, between, the entity means (#1847): its ratio read −df
-        // off the rounding, as linearmodels does, and is undefined, as OLS's (decision 0010, Review A passes 24, 25).
+        // off the rounding, as linearmodels does, and is undefined, as OLS's (decision 0007, Review A passes 24, 25).
         if (noVariance)
         {
             return new WaldTest(double.NaN, double.NaN, numeratorDf, df);
@@ -225,7 +225,7 @@ internal static class PanelDiagnostics
     /// <remarks>
     /// Under any other covariance, residuals exactly zero leave it zero and the test NaN (#1779). Unadjusted, it answers
     /// as <see cref="ClassicalF"/> does where that is degenerate: <c>+∞</c> on residuals exactly zero, then NaN where
-    /// <paramref name="noVariance"/> (decision 0010, #1790, #1847). Beside a constant the columns only span it tests other
+    /// <paramref name="noVariance"/> (decision 0007, #1790, #1847). Beside a constant the columns only span it tests other
     /// coefficients, not 0/0: its NaN there is #1848's decision that the two tests agree
     /// (<c>docs/superpowers/specs/2026-11-26_1846_panel-bitwise-rule-follow-ups.md</c>, Decisions).
     /// </remarks>

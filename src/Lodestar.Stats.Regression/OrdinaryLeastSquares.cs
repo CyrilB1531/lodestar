@@ -326,7 +326,7 @@ public static class OrdinaryLeastSquares
     /// </summary>
     /// <remarks>
     /// Not <c>R²/df_model/((1 − R²)/df_resid)</c>, whose <c>1 − R²</c> read <c>+∞</c> on a noisy fit beside a far row (Review
-    /// A pass 12). Under an intercept, every value a positive weight keeps equal leaves nothing to explain (decision 0010):
+    /// A pass 12). Under an intercept, every value a positive weight keeps equal leaves nothing to explain (decision 0007):
     /// it read <c>−df_resid</c> off the rounding, −98 on 100 rows of 5, as statsmodels does, main −84.65 at 0.1 (passes 23, 25).
     /// </remarks>
     private static double HomoskedasticF(

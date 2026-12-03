@@ -155,7 +155,7 @@ variances is only correct when the populations really share one, which is an
 assumption most callers have not checked. Pass `Variance.Equal` for scipy's
 default. Everything else follows each test's defining document, with
 `scipy.stats` 1.18.1 as the numeric oracle wherever it implements that document
-([decision 0010](../decisions/0010-each-algorithm-follows-its-defining-document.md)):
+([decision 0007](../decisions/0007-the-deliberate-divergences.md)):
 where the document leaves a statistic undefined the answer is `NaN`, even where
 scipy raises, and where it refuses — Shapiro-Wilk below three values or at a
 range under `1e-19` — so does this. The [equivalence table](../equivalence.md)

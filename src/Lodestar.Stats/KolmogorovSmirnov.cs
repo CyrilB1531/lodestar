@@ -29,15 +29,15 @@ public static class KolmogorovSmirnov
     private const long MaxExactProduct = 1_000_000;
 
     /// <summary>Compares two samples by the largest gap between their empirical distributions.</summary>
-    /// <param name="a">The first sample; an empty one answers <c>NaN</c> (decision 0010).</param>
-    /// <param name="b">The second sample; an empty one answers <c>NaN</c> (decision 0010).</param>
+    /// <param name="a">The first sample; an empty one answers <c>NaN</c> (decision 0007).</param>
+    /// <param name="b">The second sample; an empty one answers <c>NaN</c> (decision 0007).</param>
     /// <param name="alternative">
     /// <see cref="Alternative.TwoSided"/> takes the largest gap in either
     /// direction; the one-sided values take the largest gap in one.
     /// </param>
     /// <param name="method">Exact, asymptotic, or chosen by the sample sizes.</param>
     /// <param name="nanPolicy">What to do with a <c>NaN</c> in either sample.</param>
-    /// <returns>The distance, the p-value, where the distance was reached and its sign; <c>NaN</c> where a sample is empty (decision 0010).</returns>
+    /// <returns>The distance, the p-value, where the distance was reached and its sign; <c>NaN</c> where a sample is empty (decision 0007).</returns>
     /// <exception cref="ArgumentException">
     /// When <paramref name="nanPolicy"/> is
     /// <see cref="NanPolicy.Raise"/> and either sample holds a <c>NaN</c>.
@@ -73,7 +73,7 @@ public static class KolmogorovSmirnov
         ReadOnlySpan<double> left = NanFilter.Apply(a, nanPolicy, nameof(a));
         ReadOnlySpan<double> right = NanFilter.Apply(b, nanPolicy, nameof(b));
 
-        // An empty sample has no empirical distribution, so the statistic is undefined: NaN (decision 0010). A NaN is checked
+        // An empty sample has no empirical distribution, so the statistic is undefined: NaN (decision 0007). A NaN is checked
         // before sorting too: sorted[index] == value is false for it, and Walk would spin forever.
         if (left.Length == 0 || right.Length == 0 || Ranks.HasNaN(left) || Ranks.HasNaN(right))
         {

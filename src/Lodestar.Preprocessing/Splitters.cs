@@ -6,7 +6,7 @@ namespace Lodestar.Preprocessing;
 /// <remarks>
 /// The unshuffled splitters are scikit-learn's fold for fold. A shuffled one takes the permutation as an argument
 /// or scikit-learn's <c>random_state</c>. With the seed, the split is the reference's: numpy's legacy generator is
-/// replayed call for call (decision 0008). With a permutation, the rows are read in that order, so a caller who draws
+/// replayed call for call (decision 0004). With a permutation, the rows are read in that order, so a caller who draws
 /// their own gets a split this package can describe without a generator at all.
 /// </remarks>
 public static partial class Splitters

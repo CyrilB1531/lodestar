@@ -14,7 +14,7 @@ namespace Lodestar.Stats;
 public static class Pearson
 {
     /// <summary>Correlates two paired samples.</summary>
-    /// <param name="x">The first sample; fewer than two pairs answer <c>NaN</c> for both (decision 0010).</param>
+    /// <param name="x">The first sample; fewer than two pairs answer <c>NaN</c> for both (decision 0007).</param>
     /// <param name="y">The second sample; the same length as <paramref name="x"/>.</param>
     /// <param name="alternative">Which tail the p-value covers.</param>
     /// <param name="nanPolicy">
@@ -46,7 +46,7 @@ public static class Pearson
         int n = left.Length;
 
         // Fewer than two pairs leave r undefined, which Pearson's definition does not cover: NaN, as Spearman and Kendall
-        // answer, where this threw (decision 0010).
+        // answer, where this threw (decision 0007).
         if (n < 2)
         {
             return new PearsonResult(double.NaN, double.NaN) { N = n, Alternative = alternative };

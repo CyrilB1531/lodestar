@@ -19,7 +19,7 @@ public static class Friedman
     /// </param>
     /// <returns>The Q statistic and the upper-tail p-value.</returns>
     /// <exception cref="ArgumentException">
-    /// Fewer than three treatments, or treatments of different lengths. No block answers <c>NaN</c> (decision 0010).
+    /// Fewer than three treatments, or treatments of different lengths. No block answers <c>NaN</c> (decision 0007).
     /// </exception>
     // S2368: treatments mirrors scipy.stats.friedmanchisquare's own one-array-per-treatment shape.
 #pragma warning disable S2368
@@ -33,7 +33,7 @@ public static class Friedman
     /// <returns>The Q statistic and its p-value.</returns>
     /// <exception cref="ArgumentException">
     /// Fewer than three treatments, a ragged treatment, or a <c>NaN</c> under <see cref="NanPolicy.Raise"/>. No block, given
-    /// or left by omission, answers <c>NaN</c> (decision 0010).
+    /// or left by omission, answers <c>NaN</c> (decision 0007).
     /// </exception>
     /// <remarks>
     /// The measurements are paired across treatments, so <see cref="NanPolicy.Omit"/> drops the
@@ -68,7 +68,7 @@ public static class Friedman
             : BlocksWithoutNaN(treatments, blocks, nanPolicy);
         blocks = kept[0].Length;
 
-        // No block, given or left by omission, leaves the statistic undefined: NaN, as decision 0010 rules, where this threw.
+        // No block, given or left by omission, leaves the statistic undefined: NaN, as decision 0007 rules, where this threw.
         if (blocks == 0)
         {
             return new TestResult(double.NaN, double.NaN);
@@ -95,7 +95,7 @@ public static class Friedman
             / correction;
 
         // Treatments agreeing on every block leave every rank tied, the correction zero and the
-        // statistic 0/0, which Friedman leaves undefined: NaN, as scipy and KruskalWallis.Test answer (decision 0010).
+        // statistic 0/0, which Friedman leaves undefined: NaN, as scipy and KruskalWallis.Test answer (decision 0007).
         return double.IsNaN(statistic)
             ? new TestResult(double.NaN, double.NaN)
             : new TestResult(statistic, Distributions.ChiSquaredSf(statistic, k - 1.0));

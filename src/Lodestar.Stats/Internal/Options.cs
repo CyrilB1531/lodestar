@@ -3,7 +3,7 @@ namespace Lodestar.Stats.Internal;
 /// <summary>Refuses an option outside its enumeration before an early <c>NaN</c> could answer for it.</summary>
 /// <remarks>
 /// Each test refused such an option where its computation read it; an empty or NaN sample, which answers <c>NaN</c> before
-/// that point (decision 0010), let <c>(Alternative)99</c> through (#1712's Review A). Called after each member's own
+/// that point (decision 0007), let <c>(Alternative)99</c> through (#1712's Review A). Called after each member's own
 /// refusals -- last where a refusal is met inside the computation -- so an input refused for another reason still is (#1704),
 /// but for AndersonDarling.KSample's variant, which main refused before the samples and still does.
 /// </remarks>

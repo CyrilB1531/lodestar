@@ -7,7 +7,7 @@ namespace Lodestar.Preprocessing.Tests.Internal;
 /// <summary>Replays numpy's legacy <c>RandomState</c> over <c>tests/oracles/numpy_random_state.json</c> (#1157).</summary>
 /// <remarks>
 /// Before any splitter: a generator one bit wrong fails here by name, where a splitter would only return other folds
-/// (decision 0008).
+/// (decision 0004).
 /// </remarks>
 public sealed class NumpyRandomStateOracleTests
 {

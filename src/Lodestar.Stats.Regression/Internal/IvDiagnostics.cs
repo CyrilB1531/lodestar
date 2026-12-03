@@ -72,7 +72,7 @@ internal static class IvDiagnostics
     /// <summary>The joint Wald test that every coefficient but the first constant column is zero.</summary>
     /// <remarks>
     /// Unadjusted, it is the classical F in Wald form: <c>+∞</c> on residuals exactly zero, then NaN where the constant
-    /// column it leaves out leaves a response that does not vary nothing to explain, as the R² beside it (decision 0010,
+    /// column it leaves out leaves a response that does not vary nothing to explain, as the R² beside it (decision 0007,
     /// #1790). A constant the columns only span leaves out none, and its test of every coefficient is not 0/0.
     /// </remarks>
     private static WaldTest? ModelTest(IvProblem problem, IvFit fit, IvCovarianceSpec spec, bool flatResponse)

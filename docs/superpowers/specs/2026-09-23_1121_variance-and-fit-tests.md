@@ -271,7 +271,7 @@ a record whose member compares by reference would call two equal results unequal
 ## Proof
 
 Five corpora, frozen from scipy 1.18.1 per
-[decision 0005](../../decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md),
+[decision 0005](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md),
 compared at `1e-9` — the statistic absolutely, the p-value relatively.
 
 `stats_levene.json` — the three centres over balanced, unbalanced and unequal-variance groups, a

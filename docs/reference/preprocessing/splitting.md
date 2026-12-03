@@ -27,7 +27,7 @@ wrote this for.
 
 Every shuffled splitter takes `randomState`, scikit-learn's own `random_state`: numpy's legacy
 generator is replayed call for call, so the folds are the reference's for the same seed
-([decision 0008](../../decisions/0008-numpy-s-legacy-generator-is-replayed.md)). NumSharp and
+([decision 0004](../../decisions/0004-what-is-written-here-and-what-is-delegated.md)). NumSharp and
 NumpyDotNet reproduce that generator too, and neither can be a dependency of a core package.
 
 `KFold`, `StratifiedKFold` and `TrainTest` also take `order`, a permutation of `0..n−1` they read the

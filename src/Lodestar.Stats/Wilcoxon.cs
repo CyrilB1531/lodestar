@@ -161,7 +161,7 @@ public static class Wilcoxon
     {
         ReadOnlySpan<double> values = NanFilter.Apply(differences, nanPolicy, nameof(differences));
 
-        // No difference to rank, from the start or once omitted, answers NaN (decision 0010), where this threw; a NaN
+        // No difference to rank, from the start or once omitted, answers NaN (decision 0007), where this threw; a NaN
         // difference too, checked before the zero-drop folds it into the zeros.
         if (values.Length == 0 || Ranks.HasNaN(values))
         {

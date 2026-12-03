@@ -13,7 +13,7 @@ completeness it had not earned.
 
 ## How each fit was judged
 
-[Decision 0004](../../decisions/0004-what-is-written-here-and-what-is-delegated.md)'s test: a fit
+[Decision 0004](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0004-what-is-written-here-and-what-is-delegated.md)'s test: a fit
 is writable when its reference pins its own answer at the `1e-9` a corpus is compared at. For each
 optimiser-based fitter, on three simulated right-censored samples of 300 (Weibull times, covariate
 effects, exponential censoring), `scipy.optimize.minimize` inside lifelines was wrapped so that its

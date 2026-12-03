@@ -13,12 +13,12 @@ namespace Lodestar.Stats;
 public static class TTest
 {
     /// <summary>The two-sample t-test on independent samples.</summary>
-    /// <param name="a">The first sample; an empty one answers <c>NaN</c> (decision 0010).</param>
-    /// <param name="b">The second sample; an empty one answers <c>NaN</c> (decision 0010).</param>
+    /// <param name="a">The first sample; an empty one answers <c>NaN</c> (decision 0007).</param>
+    /// <param name="b">The second sample; an empty one answers <c>NaN</c> (decision 0007).</param>
     /// <param name="alternative">Which tail the p-value covers.</param>
     /// <param name="variance">Whether to pool the two variances.</param>
     /// <param name="nanPolicy">What to do with a <c>NaN</c> in either sample.</param>
-    /// <returns>The statistic, the p-value and the degrees of freedom; <c>NaN</c> for each with no value to read (decision 0010).</returns>
+    /// <returns>The statistic, the p-value and the degrees of freedom; <c>NaN</c> for each with no value to read (decision 0007).</returns>
     /// <exception cref="ArgumentException">
     /// When <paramref name="nanPolicy"/> is
     /// <see cref="NanPolicy.Raise"/> and either sample holds a <c>NaN</c>.
@@ -103,7 +103,7 @@ public static class TTest
     /// <param name="b">The second measurement of each pair, in the same order.</param>
     /// <param name="alternative">Which tail the p-value covers.</param>
     /// <param name="nanPolicy">What to do with a <c>NaN</c> in either sample.</param>
-    /// <returns>The statistic, the p-value and the degrees of freedom; <c>NaN</c> for each with no value to read (decision 0010).</returns>
+    /// <returns>The statistic, the p-value and the degrees of freedom; <c>NaN</c> for each with no value to read (decision 0007).</returns>
     /// <exception cref="ArgumentException">
     /// The samples differ in length. When <paramref
     /// name="nanPolicy"/> is <see cref="NanPolicy.Raise"/> and either sample holds a
@@ -155,11 +155,11 @@ public static class TTest
     }
 
     /// <summary>The one-sample t-test against a stated population mean.</summary>
-    /// <param name="sample">The sample; an empty one answers <c>NaN</c> (decision 0010).</param>
+    /// <param name="sample">The sample; an empty one answers <c>NaN</c> (decision 0007).</param>
     /// <param name="populationMean">The mean the null hypothesis states.</param>
     /// <param name="alternative">Which tail the p-value covers.</param>
     /// <param name="nanPolicy">What to do with a <c>NaN</c> in the sample.</param>
-    /// <returns>The statistic, the p-value and the degrees of freedom; <c>NaN</c> for each with no value to read (decision 0010).</returns>
+    /// <returns>The statistic, the p-value and the degrees of freedom; <c>NaN</c> for each with no value to read (decision 0007).</returns>
     /// <exception cref="ArgumentException">
     /// When <paramref name="nanPolicy"/>
     /// is <see cref="NanPolicy.Raise"/> and the sample holds a <c>NaN</c>.
@@ -213,7 +213,7 @@ public static class TTest
             alternative);
     }
 
-    /// <summary>The result of a test with no value to read: a mean of nothing is undefined, NaN as decision 0010 rules.</summary>
+    /// <summary>The result of a test with no value to read: a mean of nothing is undefined, NaN as decision 0007 rules.</summary>
     private static TTestResult Undefined(Alternative alternative) =>
         Build(double.NaN, double.NaN, double.NaN, new DoubleDouble(double.NaN, 0.0), double.NaN, alternative);
 

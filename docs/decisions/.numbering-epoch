@@ -1,4 +1,4 @@
-3
+4
 # The numbering epoch of docs/decisions/, read by .next-adr.
 #
 # Epoch 1 numbered 0001 to 0147 and ended on 2026-09-20, when #1103 kept the
@@ -17,3 +17,19 @@
 # records kept their bytes. Epoch 2's 0003 reads at 9f9406c5.
 # tools/check_adr_immutable.py admits a rewritten record only in a diff that
 # raises this line.
+#
+# Epoch 4 began on 2026-12-03, when #1603 rewrote all seven records in place:
+# 0008 and 0011 were folded into 0004, 0009 and 0010 into 0005 and 0007, and
+# the four amending records deleted; every record stopped describing the code's
+# state and states only what is decided. The numbers 0001 to 0007 and their file
+# names stayed; 0008 to 0011 now name nothing. Epoch 3's text reads at 5542ac69.
+# The `retired` line below retires those four for the rest of epoch 4, and
+# only in it:
+# .next-adr counts them as taken, so it hands out 0012 next, and
+# tools/check_adr_frontmatter.py refuses a record under one of them, so a 0008
+# cited before 2026-12-03 never comes to name another record in this epoch.
+# Epoch 4 renumbered nothing, so the `shares` line tells .next-adr that a tree
+# or ref still on epoch 3 holds numbers in play here. Only .next-adr reads it, a
+# local script .git/info/exclude keeps untracked; no CI guard enforces it.
+retired in epoch 4: 0008-0011
+shares 3

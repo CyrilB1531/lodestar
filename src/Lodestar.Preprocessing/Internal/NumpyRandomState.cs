@@ -4,7 +4,7 @@ namespace Lodestar.Preprocessing.Internal;
 /// <remarks>
 /// <c>check_random_state(seed)</c> builds a legacy <c>RandomState</c>: MT19937 seeded by <c>init_genrand</c>, bounded
 /// integers by masked rejection, <c>shuffle</c> by Fisher-Yates from the top, and <c>choice(replace=False)</c> as
-/// <c>permutation(n)[:size]</c>. Decision 0008 says why it is written here; the
+/// <c>permutation(n)[:size]</c>. Decision 0004 says why it is written here; the
 /// <c>numpy_random_state.json</c> corpus holds it to numpy's raw outputs before any splitter uses it.
 /// </remarks>
 internal sealed class NumpyRandomState

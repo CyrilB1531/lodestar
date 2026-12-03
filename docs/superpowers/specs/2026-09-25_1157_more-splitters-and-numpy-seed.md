@@ -27,8 +27,8 @@ caller could pass replays it.
    the stratified split as one fold of `StratifiedKFold` at `round(1 / f)` folds, whose test size
    is not `ceil(n·f)`; and tie-breaking by class order, which matches the reference only where no
    remainder tie is partly served. This reverses a row of
-   [decision 0004](../../decisions/0004-what-is-written-here-and-what-is-delegated.md), so
-   [decision 0008](../../decisions/0008-numpy-s-legacy-generator-is-replayed.md) amends it.
+   [decision 0004](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0004-what-is-written-here-and-what-is-delegated.md), so
+   [decision 0008](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0008-numpy-s-legacy-generator-is-replayed.md) amends it.
 2. **The generator stays internal**, `Lodestar.Preprocessing.Internal.NumpyRandomState`. The seed
    crosses the API as a `long` in `[0, 2³² − 1]`, numpy's own range, so no new public type exists
    and nothing goes to `Lodestar.Abstractions`. A second package that needs it moves it to

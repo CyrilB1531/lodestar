@@ -54,7 +54,7 @@ public sealed class CorrelationEdgeTests
     [Fact]
     public void Pearson_answers_NaN_below_two_pairs_as_Spearman_and_Kendall_do()
     {
-        // r is undefined there (decision 0010), where this threw.
+        // r is undefined there (decision 0007), where this threw.
         foreach (PearsonResult result in new[] { Pearson.Test([1.0], [2.0]), Pearson.Test([], []) })
         {
             Assert.True(double.IsNaN(result.Statistic) && double.IsNaN(result.PValue));

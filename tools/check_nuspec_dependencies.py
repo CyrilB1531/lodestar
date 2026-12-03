@@ -91,7 +91,8 @@ STJ = "System.Text.Json"
 # every package carries this pair there only. Floors match what STJ 10.0.x needs.
 POLYFILLS = {"System.Memory": "4.6.3", "System.Numerics.Vectors": "4.6.1"}
 
-# netstandard2.0-only, two-package status: docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md.
+# netstandard2.0 only, and only on the packages that ship artifacts -- Text and Embeddings, the two
+# whose entries below spread it: docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md.
 PERSISTENCE = {STJ: "10.0.12"}
 
 def declared_version(package: str, prop: str) -> str:

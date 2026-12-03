@@ -27,7 +27,7 @@ included. Read out of the restored `netstandard2.0` asset, the way `bench/README
 `Accord`'s names rather than trusting a plan.
 
 So the gap is not existence. It is the reading
-[decision 0004](../../decisions/0004-what-is-written-here-and-what-is-delegated.md) already made for
+[decision 0004](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0004-what-is-written-here-and-what-is-delegated.md) already made for
 the ten families in its own words: *"the gap is not existence: it is agreement with scipy at `1e-9`
 through a frozen corpus, and a span API under Apache-2.0"*. Concretely, against Meta.Numerics: the
 three alternatives, tau-b **and** tau-c, the exact small-sample branch, scipy's tie handling, the
@@ -194,7 +194,7 @@ public API, and would leave the three correlation calls disagreeing with each ot
 caller can see.
 
 **This is an extension, not a divergence in
-[decision 0007](../../decisions/0007-the-deliberate-divergences.md)'s sense**, and the distinction
+[decision 0007](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0007-the-deliberate-divergences.md)'s sense**, and the distinction
 decides which rules apply. That record governs members that answer something *different* from the
 reference, and it names "a parameter's presence" among the things reproduced rather than diverged
 from. Nothing here answers differently: `NanPolicy.Propagate` is the default, and on the default the
@@ -226,7 +226,7 @@ in the mapping table rather than in a signature.
 ## Proof
 
 Three corpora, frozen from scipy 1.18.1 per
-[decision 0005](../../decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md),
+[decision 0005](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md),
 compared at `1e-9` — the statistic absolutely, the p-value relatively, as
 `StatsOracleAsserts` already splits them.
 

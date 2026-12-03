@@ -30,7 +30,7 @@ code then does.
      wherever the rank, capped as above, falls short of the block's order; the panel caps two-way clustering at the
      cells' `G − 1`, and at the other clustering's `G − 1` plus the cells of every cluster holding several when grouped
      by one clustering's clusters, so one nested in the other spans the coarser's; Driscoll-Kraay at the periods less
-     one ([decision 0010](../../decisions/0010-each-algorithm-follows-its-defining-document.md): linearmodels `inv()`s a
+     one ([decision 0010](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0010-each-algorithm-follows-its-defining-document.md): linearmodels `inv()`s a
      block that either raises `LinAlgError` or returns noise such as `-6.1e17`).
    - A GMM weight singular in the second step is refused, naming the cause; the estimator itself is undefined there.
 3. **An automatic kernel bandwidth that is 0/0 is refused** before the cast, as `linearmodels` raises `ValueError`

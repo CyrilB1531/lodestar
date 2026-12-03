@@ -15,7 +15,7 @@ public static partial class AndersonDarling
     private static readonly double[] B2 = [-0.105, -0.305, -0.362, -0.391, -0.396, -0.345, -0.154];
 
     /// <summary>Tests whether several samples come from one distribution, by the mid-rank statistic.</summary>
-    /// <param name="samples">The samples; at least two. An empty one answers <c>NaN</c> (decision 0010).</param>
+    /// <param name="samples">The samples; at least two. An empty one answers <c>NaN</c> (decision 0007).</param>
     /// <returns>As <see cref="KSample(AndersonKSampleVariant, double[][])"/>.</returns>
     /// <exception cref="ArgumentException">As <see cref="KSample(AndersonKSampleVariant, double[][])"/>.</exception>
     // S2368: samples mirrors scipy's list of one array per sample, as Levene.Test does.
@@ -33,7 +33,7 @@ public static partial class AndersonDarling
     /// </returns>
     /// <exception cref="ArgumentException">
     /// Fewer than two samples, or a <c>NaN</c>. An empty or null sample, or fewer than two distinct values, answers
-    /// <c>NaN</c> (decision 0010), where scipy raises.
+    /// <c>NaN</c> (decision 0007), where scipy raises.
     /// </exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="variant"/> is not a declared value.</exception>
     /// <remarks>
@@ -52,7 +52,7 @@ public static partial class AndersonDarling
         double[] critical = KSampleCritical(k);
 
         // An empty sample, or a pool of one distinct value, leaves the statistic 0/0, which Scholz and Stephens leave
-        // undefined: NaN, where this threw (decision 0010).
+        // undefined: NaN, where this threw (decision 0007).
         if (Groups.AnyEmpty(samples))
         {
             return new AndersonResult(double.NaN, double.NaN, critical, [.. KSampleLevels]);

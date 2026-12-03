@@ -132,7 +132,7 @@ public sealed class PrincipalComponentVariance
     /// which are the squared singular values scikit-learn's <c>svd_solver="full"</c> reads, so the
     /// smaller order is the one solved. Forming it squares the condition, as scikit-learn's own
     /// <c>covariance_eigh</c> does for tall blocks; the loss is absolute accuracy near
-    /// <c>ε · λ₁</c>, which no ratio can show. Decision 0003 has the timings that chose it.
+    /// <c>ε · λ₁</c>, which no ratio can show. <c>src/Lodestar.Decomposition/performance.md</c> has the timings that chose it.
     /// </remarks>
     private static double[] Gram(
         ReadOnlySpan<double> matrix, double[] means, int rowCount, int columnCount, double scale, out int order)

@@ -41,7 +41,7 @@ character, whatever it is — a leading vowel is kept, as in `Codex("aeiou")` �
 last three: `BHT` + `HRY`. The six is counted in UTF-8 **bytes**, as `jellyfish` counts it, so a
 four-character name outside ASCII can be truncated too, and repeat its middle:
 `Codex("並丝七世")` is `並丝七丝七世`, jellyfish's own answer
-([decision 0009](../../../decisions/0009-the-phonetic-encoders-follow-jellyfish-whole.md)).
+([decision 0005](../../../decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md)).
 
 A character that is neither alphabetic nor a space throws instead of being dropped —
 `Codex("O'Brien")` and `Codex("Anne-Marie")` both raise `ArgumentException`, naming the character

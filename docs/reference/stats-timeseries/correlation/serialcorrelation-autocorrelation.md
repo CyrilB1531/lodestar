@@ -50,7 +50,7 @@ real disagreement. **Its cost is `n·lagCount` products**, where the reference's
 ([the measurement](https://github.com/CyrilB1531/lodestar/blob/main/docs/superpowers/specs/2026-11-27_1218_timeseries-review-findings.md#evidence)).
 
 **A constant series is refused.** The reference answers `NaN` with a warning; this throws, because
-`avf[0]` is zero and every ratio would be `0/0`. [Decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md) rules
+`avf[0]` is zero and every ratio would be `0/0`. [Decision 0007](../../../decisions/0007-the-deliberate-divergences.md) rules
 `NaN` for such a case where the defining document is silent; this package takes it up at its own
 review.
 

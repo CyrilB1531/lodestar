@@ -39,7 +39,7 @@ Cyril's, after 56 passes of a rounding bound that each found a new edge case:
   #1779's rule, and its robust, kernel and clustered covariances zero, their tests `NaN`.
 - **A response is constant only when its values are bitwise equal**, over the whole sample or within each entity or
   period a transform removes. Every statistic divided by its total sum of squares is then `NaN`, as
-  [decision 0010](../../decisions/0010-each-algorithm-follows-its-defining-document.md) reads an undefined statistic.
+  [decision 0010](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0010-each-algorithm-follows-its-defining-document.md) reads an undefined statistic.
 - **Everything else reads the ordinary formulas, with no tolerance.** A fit exact but for one rounding per residual
   reads the robust F its rounding gives, 5.7e35 here under HC0 on `y = 3 + 2x₁ − x₂`, as statsmodels and linearmodels
   read theirs, each its own rounding's number.

@@ -24,6 +24,14 @@ is a statement. Requiring all four is what makes `[]` mean something.
 A relation naming a number no record carries is a finding here rather than a
 silently dropped edge in the index, and so is a record naming itself.
 
+A record under a retired number is refused too. `docs/decisions/.numbering-epoch`
+carries `retired in epoch 4: 0008-0011`: epoch 4 deleted those four (#1603), and a
+citation of `decision 0008` written before 2026-12-03 must never resolve to another
+record in the same epoch. A line naming another epoch than the file's own retires
+nothing, so raising the epoch releases the numbers, and an inverted range is
+refused rather than read as empty. `.next-adr` skips them too, but it is a local
+script; this is the check every clone runs.
+
 Standard library only: `.githooks/pre-commit` runs this through whichever of
 `python3` or `python` a contributor's machine resolves, so an import outside the
 standard library would turn a missing package into a failed commit.
@@ -37,6 +45,7 @@ Exit:   0 clean, 1 findings printed, 2 bad usage
 from __future__ import annotations
 
 import pathlib
+import re
 import sys
 
 # PYTHONSAFEPATH=1 keeps this script's own directory off sys.path, the way
@@ -46,6 +55,45 @@ sys.path.append(str(pathlib.Path(__file__).resolve().parent))
 import adr_index  # noqa: E402
 
 REQUIRED = ("status", *adr_index.FORWARD)
+
+EPOCH_FILE = adr_index.DECISIONS / ".numbering-epoch"
+
+# `retired in epoch 4: 0008-0011`, or one number, on a line of its own; a `#` comment is prose.
+RETIRED = re.compile(r"^retired in epoch (\d+): (\d{4})(?:-(\d{4}))?$")
+
+
+def retired_numbers(text: str | None) -> tuple[set[str], list[str]]:
+    """The numbers retired for the epoch the text declares, and every inverted range among them.
+
+    A line naming another epoch is inert, an inverted one included: raising the epoch releases it.
+    """
+    epoch = adr_index.epoch_of(text)
+    numbers: set[str] = set()
+    errors: list[str] = []
+    for line in (text or "").splitlines():
+        match = RETIRED.match(line.strip())
+        if not match or int(match.group(1)) != epoch:
+            continue
+        low = int(match.group(2))
+        high = int(match.group(3) or match.group(2))
+        if high < low:
+            errors.append(
+                f"docs/decisions/.numbering-epoch: `{line.strip()}` runs backwards and would "
+                "retire nothing. Write the lower number first.")
+        else:
+            numbers.update(f"{n:04d}" for n in range(low, high + 1))
+    return numbers, errors
+
+
+def retired_findings(paths: list[pathlib.Path], epoch_text: str | None) -> list[str]:
+    """Every inverted range, then every record whose number the epoch file retires."""
+    retired, errors = retired_numbers(epoch_text)
+    return errors + [
+        f"{label(path)}: {adr_index.number_of(path)} is retired by "
+        "docs/decisions/.numbering-epoch -- a citation of it may still name the deleted "
+        "record. Take the next number `.next-adr` gives instead."
+        for path in paths if adr_index.number_of(path) in retired
+    ]
 
 
 def label(path: pathlib.Path) -> str:
@@ -137,7 +185,12 @@ def findings() -> list[str]:
     if not paths:
         return ["docs/decisions/: no ADR files at all, which cannot be right."]
     known = {adr_index.number_of(path) for path in paths}
-    return [finding for path in paths for finding in findings_for(path, known)]
+    try:
+        epoch_text = EPOCH_FILE.read_text(encoding="utf-8")
+    except OSError:
+        epoch_text = None
+    return ([finding for path in paths for finding in findings_for(path, known)]
+            + retired_findings(paths, epoch_text))
 
 
 def main() -> int:
@@ -153,7 +206,7 @@ def main() -> int:
         print(finding)
     if not found:
         print(f"ok  {len(adr_index.adr_paths())} ADRs declare a readable frontmatter, "
-              "and every relation names a record that exists")
+              "and every relation names a record that exists, under no retired number")
     return 1 if found else 0
 
 

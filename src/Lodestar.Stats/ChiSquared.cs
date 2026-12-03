@@ -49,7 +49,7 @@ public static class ChiSquared
         }
 
         // No category, given or left by omission: an empty sum of 0 on -1 degrees of freedom, whose tail Pearson's test leaves
-        // undefined, so a NaN p-value, as decision 0010 rules, where this threw; expectations of another length still refused.
+        // undefined, so a NaN p-value, as decision 0007 rules, where this threw; expectations of another length still refused.
         if (counts.Length < 1)
         {
             if (!expectation.IsEmpty)
@@ -74,7 +74,7 @@ public static class ChiSquared
         Options.Require(nanPolicy);
 
         // A zero expectation reads +inf where a count meets it, a p of 0 as scipy's, and 0/0, undefined, where none does: NaN
-        // (decision 0010), which wins over any +inf. The arithmetic below gives both.
+        // (decision 0007), which wins over any +inf. The arithmetic below gives both.
         double statistic = 0.0;
         for (int i = 0; i < counts.Length; i++)
         {
@@ -158,7 +158,7 @@ public static class ChiSquared
     /// <returns>The statistic, the p-value, the degrees of freedom and the expected table.</returns>
     /// <exception cref="ArgumentException">
     /// The table is empty, ragged, or holds a negative, infinite or NaN count. A zero row or column
-    /// total answers <c>NaN</c> (decision 0010), before one row or one column, which otherwise answers a statistic of 0 and a
+    /// total answers <c>NaN</c> (decision 0007), before one row or one column, which otherwise answers a statistic of 0 and a
     /// p-value of 1.
     /// </exception>
     /// <exception cref="ArgumentOutOfRangeException">An option is outside its enumeration.</exception>
@@ -247,7 +247,7 @@ public static class ChiSquared
     }
 
     // A zero marginal makes an expectation zero, which the statistic divides by: Pearson leaves it undefined, so the test
-    // answers NaN (decision 0010), where it threw. S1244: a sum of non-negative cells is zero only where every cell is.
+    // answers NaN (decision 0007), where it threw. S1244: a sum of non-negative cells is zero only where every cell is.
 #pragma warning disable S1244
     private static bool AnyZeroMarginal(ReadOnlySpan<double> rowTotals, ReadOnlySpan<double> columnTotals)
     {

@@ -173,7 +173,7 @@ public sealed class SerialCorrelationEdgeTests
 
     /// <summary>
     /// Lag 1 leaves a prediction error of exactly zero on an alternating series, so every later system is singular and
-    /// reads NaN by decision 0010, where statsmodels' pinv answers 0.5, -1/3, 0.25 (#1218).
+    /// reads NaN by decision 0007, where statsmodels' pinv answers 0.5, -1/3, 0.25 (#1218).
     /// </summary>
     [Fact]
     public void A_partial_autocorrelation_whose_system_is_singular_is_nan()

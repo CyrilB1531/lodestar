@@ -19,7 +19,7 @@ derivative. The issue named scipy's L-BFGS-B, to be transcribed.
   Nelder-Mead's point, continued by L-BFGS-B in 12 of about 55 fits — then run SLSQP for the Weibull
   (`ftol=1e-10`) and the log-logistic (`ftol=1e-6`), 7 to 34 iterations, and scipy's BFGS for the
   log-normal, which sets no optimiser of its own. The spike did not write BFGS.
-- **Transcription is excluded** by [decision 0002](../../decisions/0002-provenance-and-the-allowed-references.md),
+- **Transcription is excluded** by [decision 0002](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0002-provenance-and-the-allowed-references.md),
   for any licence. Nelder-Mead in scipy's parametrisation and unconstrained SLSQP (Kraft 1988, with
   Fletcher and Powell's 1974 `LDLᵀ` update) were written from their papers in a throwaway Python
   spike; scipy's SLSQP source was read to diagnose one divergence, which was lifelines' `ftol`.

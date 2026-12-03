@@ -22,7 +22,7 @@ sign.
 `NanPolicy.Raise` and either sample holds a `NaN`. `ArgumentOutOfRangeException` when `method`
 is `ExactMethod.Exact`, `a.Length * b.Length` exceeds 1,000,000, and the samples differ in size
 or the alternative is one-sided. An empty sample, given or left by omission, answers `NaN` for the statistic and the p-value
-([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
+([decision 0007](../../../decisions/0007-the-deliberate-divergences.md)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
 
 **Example** — two samples of the same size, shifted apart.
 

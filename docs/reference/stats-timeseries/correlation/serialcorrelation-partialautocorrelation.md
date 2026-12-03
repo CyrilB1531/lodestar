@@ -47,7 +47,7 @@ choosing, and it is the reference's default too. Widening this to an options enu
 change, not a reason to hold this one back.
 
 **A lag whose Yule-Walker system is singular reads `NaN`**, by
-[decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md): the recursion's prediction
+[decision 0007](../../../decisions/0007-the-deliberate-divergences.md): the recursion's prediction
 error reaches exactly zero there, and the predictor leaves every row of the system exactly zero, and the coefficient is `0/0` or `x/0`;
 an error that only rounds to zero is solved directly. The reference answers `pinv`'s minimum-norm
 solution instead — `0.5`, `-1/3`, `0.25` from lag 2 of an alternating `±1` series, `NaN` here. Past such a lag, each

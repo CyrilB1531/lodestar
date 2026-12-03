@@ -296,7 +296,7 @@ public sealed class DistributionsEdgeTests
     {
         Assert.Equal(1.0, Distributions.FisherSnedecorCdf(double.PositiveInfinity, 2.0, 20.0));
         Assert.Equal(0.0, Distributions.FisherSnedecorSf(double.PositiveInfinity, 2.0, 20.0));
-        // At +∞ the densities' limit is zero at every df; scipy's NaN past two is its formula forming ∞/∞ (decision 0010).
+        // At +∞ the densities' limit is zero at every df; scipy's NaN past two is its formula forming ∞/∞ (decision 0007).
         Assert.Equal(0.0, Distributions.FisherSnedecorPdf(double.PositiveInfinity, 2.0, 20.0));
         Assert.Equal(0.0, Distributions.FisherSnedecorPdf(double.PositiveInfinity, 3.0, 20.0));
         Assert.Equal(0.0, Distributions.ChiSquaredPdf(double.PositiveInfinity, 2.0));

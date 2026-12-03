@@ -25,7 +25,7 @@ on `main` at 604602e5 by tests of `ExactFitTests` before the source changed:
 
 Cyril's, from the #1784 spec, unchanged: a fit is exact only when every residual is bitwise `0.0`, which gives `+∞`; a
 response is constant only when its values are bitwise equal, over the whole sample or within each entity, which gives
-`NaN` for every statistic divided by that total ([decision 0010](../../decisions/0010-each-algorithm-follows-its-defining-document.md));
+`NaN` for every statistic divided by that total ([decision 0010](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0010-each-algorithm-follows-its-defining-document.md));
 everything else reads the ordinary formulas, with no tolerance. #1847 and #1848 reopen two points that spec had
 settled, at Cyril's request.
 

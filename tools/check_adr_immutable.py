@@ -11,8 +11,8 @@ A numbering epoch is the one way a number comes to mean something else. When a
 diff raises docs/decisions/.numbering-epoch, an accepted record may be rewritten
 or renamed in it: the raised line is the explicit, reviewed act that tells every
 reader a number now holds a different record, which is what #1103 did to all
-seven in epoch 2 and did to 0003 alone in epoch 3. In any other diff the rule
-below stands unchanged.
+seven in epoch 2 and did to 0003 alone in epoch 3, and what #1603 did to all
+seven again in epoch 4. In any other diff the rule below stands unchanged.
 
 docs/decisions/README.md states the rule directly: a record is never edited,
 and may only be deleted. The convention that came before it -- appending a
@@ -77,24 +77,13 @@ EPOCH_FILE = "docs/decisions/.numbering-epoch"
 ENCODING = "utf-8"
 
 
-def epoch_of(text: str | None) -> int:
-    """The epoch a `.numbering-epoch` text declares on its first line; 1 when it declares none.
-
-    The same reading `.next-adr` makes, so the two cannot disagree about which epoch a tree is in.
-    """
-    if not text or not text.strip():
-        return 1
-    first = text.strip().splitlines()[0].strip()
-    return int(first) if first.isdigit() else 1
-
-
 def epoch_raised(base: str) -> bool:
     """Whether this diff raises the numbering epoch above the one `base` declares."""
     try:
         now = (ROOT / EPOCH_FILE).read_text(encoding=ENCODING)
     except OSError:
         now = None
-    return epoch_of(now) > epoch_of(text_at(base, EPOCH_FILE))
+    return adr_index.epoch_of(now) > adr_index.epoch_of(text_at(base, EPOCH_FILE))
 
 
 def existed_at(base: str, path: str) -> bool:

@@ -9,7 +9,7 @@ public static TestResult GoodnessOfFit(ReadOnlySpan<double> observed, ReadOnlySp
 ```
 
 **Parameters** — `observed` are the observed counts; none, given or left by omission, answers a
-statistic of `0` and a NaN p-value ([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md)), and one alone leaves no
+statistic of `0` and a NaN p-value ([decision 0007](../../../decisions/0007-the-deliberate-divergences.md)), and one alone leaves no
 degree of freedom and a NaN p-value as scipy's does, as does a negative statistic, which negative
 counts can give; the span is read, never modified. `expected` are the expected counts, which must sum to the observed total; omit
 them for a uniform expectation across every category, which is what `scipy.stats.chisquare` does
