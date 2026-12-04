@@ -13,7 +13,7 @@ namespace Lodestar.Text.Benchmarks;
 
 /// <summary>
 /// Fitting and applying a scaler: <see cref="MinMaxScaler"/> and <see cref="RobustScaler"/> against
-/// ML.NET 5.0.0's <c>NormalizeMinMax</c> and <c>NormalizeRobustScaling</c> (#763).
+/// ML.NET 6.0.0's <c>NormalizeMinMax</c> and <c>NormalizeRobustScaling</c> (#763).
 /// </summary>
 /// <remarks>
 /// Its estimator is lazy, so it appears twice: the fit alone, and the fit followed by reading the

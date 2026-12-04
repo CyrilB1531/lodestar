@@ -50,7 +50,7 @@ built for `net10.0` and `netstandard2.0`:
 
 - `Lodestar.Embeddings` 0.8.0 or later
 - `Lodestar.Text` 0.7.0 or later
-- `Microsoft.Extensions.VectorData.Abstractions` 10.10.0 or later
+- `Microsoft.Extensions.VectorData.Abstractions` 11.0.1 or later
 
 ## Documentation
 

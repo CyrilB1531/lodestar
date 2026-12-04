@@ -6,16 +6,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.11.2" />
-    <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.4.0" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
     <!-- Analyzer only, pinned in the root Directory.Build.props so src/, tests/
          and bench/ cannot drift apart. -->
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="$(LodestarSonarAnalyzerVersion)" />
-    <PackageVersion Include="xunit.v3" Version="4.0.0" />
-    <!-- 10.0.12 matches what System.Text.Json 10.0.12 (netstandard2.0) needs; see the
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
+    <!-- 11.0.0 is what System.Text.Json 11.0.0 needs, which Microsoft.Extensions.AI.Abstractions
+         11.0.1 asks for on netstandard2.0; see the
          Lodestar.Extensions.VectorData.NetStandard.Tests reference for why a mirror
          project pins this directly. -->
-    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.12" />
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0" />
   </ItemGroup>
 
 </Project>

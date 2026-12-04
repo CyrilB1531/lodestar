@@ -35,13 +35,13 @@
     below, further down the graph. Restoring *this* net10.0 project reads
     the net10.0 dependency group of every package on the way.
     Microsoft.Extensions.VectorData.Abstractions lists
-    Microsoft.Extensions.AI.Abstractions 10.10.0 in that group, as in all of its
+    Microsoft.Extensions.AI.Abstractions 11.0.1 in that group, as in all of its
     groups, but Microsoft.Extensions.AI.Abstractions's own net10.0 group is empty
-    where its netstandard2.0 one lists System.Text.Json 10.0.12, which in turn lists
-    Microsoft.Bcl.AsyncInterfaces 10.0.12. So this restore never learns that the
+    where its netstandard2.0 one lists System.Text.Json 11.0.0, which in turn lists
+    Microsoft.Bcl.AsyncInterfaces 11.0.0. So this restore never learns that the
     netstandard2.0 build it actually loads at runtime
     (Lodestar.Extensions.VectorData.dll, forced below) was compiled against
-    Microsoft.Bcl.AsyncInterfaces 10.0.12. Left alone, this project's own graph
+    Microsoft.Bcl.AsyncInterfaces 11.0.0. Left alone, this project's own graph
     resolves the package to whatever lower floor xunit.v3 asks for and copies that
     version instead, and every test
     that constructs a LodestarVectorStoreCollection fails with FileNotFoundException:

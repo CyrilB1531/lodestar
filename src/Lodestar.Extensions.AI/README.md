@@ -45,7 +45,7 @@ built for `net10.0` and `netstandard2.0`:
 
 - `Lodestar.Onnx` 0.1.2 or later
 - `Lodestar.Embeddings` 0.8.1 or later
-- `Microsoft.Extensions.AI.Abstractions` 10.10.0 or later
+- `Microsoft.Extensions.AI.Abstractions` 11.0.1 or later
 
 ## Documentation
 

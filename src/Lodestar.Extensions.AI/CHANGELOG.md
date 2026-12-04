@@ -7,6 +7,7 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 
 ### Changed
 
+- `Microsoft.Extensions.AI.Abstractions` moves from 10.10.0 to 11.0.1. ([#1875](https://github.com/CyrilB1531/lodestar/issues/1875))
 - The `Lodestar.Onnx` dependency floor rises from 0.1.0 to 0.1.2 and the `Lodestar.Embeddings` one from 0.8.0 to 0.8.1, for the truncation `GenerateAsync` inherits. ([#1257](https://github.com/CyrilB1531/lodestar/issues/1257))
 - The `Lodestar.Embeddings` dependency floor rises from 0.6.0 to 0.8.0, the release that forwards its data types to `Lodestar.Abstractions`. ([#1142](https://github.com/CyrilB1531/lodestar/issues/1142))
 

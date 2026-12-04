@@ -1487,11 +1487,11 @@ Incumbents are referenced by `bench/` and by nothing under `src/`, pinned exactl
 
 | class | baseline | incumbent |
 | --- | --- | --- |
-| `LevenshteinIncumbentBenchmarks` | `Levenshtein.Distance` | Fastenshtein 1.0.12, Quickenshtein 1.5.1, F23.StringSimilarity 7.0.1 |
-| `FuzzIncumbentBenchmarks` | `Fuzz.*` | Raffinert.FuzzySharp 6.0.0 |
-| `TokenizerIncumbentBenchmarks` | `WordPieceTokenizer`, `SentencePieceTokenizer`, `BpeTokenizer` | Microsoft.ML.Tokenizers 2.0.0 |
-| `VectorizerIncumbentBenchmarks` | `TfidfVectorizer` | ML.NET 5.0.0 `FeaturizeText` |
-| `MetricsIncumbentBenchmarks` | `Lodestar.Metrics` | ML.NET 5.0.0 binary evaluator |
+| `LevenshteinIncumbentBenchmarks` | `Levenshtein.Distance` | Fastenshtein 1.1.1, Quickenshtein 1.5.1, F23.StringSimilarity 7.0.1 |
+| `FuzzIncumbentBenchmarks` | `Fuzz.*` | Raffinert.FuzzySharp 6.0.4 |
+| `TokenizerIncumbentBenchmarks` | `WordPieceTokenizer`, `SentencePieceTokenizer`, `BpeTokenizer` | Microsoft.ML.Tokenizers 3.0.0 |
+| `VectorizerIncumbentBenchmarks` | `TfidfVectorizer` | ML.NET 6.0.0 `FeaturizeText` |
+| `MetricsIncumbentBenchmarks` | `Lodestar.Metrics` | ML.NET 6.0.0 binary evaluator |
 
 **The values agree before the clocks run.** A speed table over two functions that return different
 answers means nothing. Checked over `kitten`/`sitting`, `flaw`/`lawn`, the sentence pair the fuzzy
@@ -1659,7 +1659,7 @@ rows, all at rank 20:
 | --- | --- | --- |
 | `TruncatedSvd` | `TruncatedSvd_Rank20` | uncentred truncated SVD, over the sparse matrix |
 | `Nmf` | `Nmf_Rank20` | non-negative factorization, capped at 50 iterations |
-| ML.NET 5.0.0 | `MlNet_ProjectToPrincipalComponents_Rank20` | centred PCA, over the dense twin |
+| ML.NET 6.0.0 | `MlNet_ProjectToPrincipalComponents_Rank20` | centred PCA, over the dense twin |
 
 Each `[Benchmark]` method calls its package's own `Fit` — the ML.NET pipeline is built and fit
 inside the measured region too, not in `[GlobalSetup]`, so all three rows answer the same
@@ -1921,7 +1921,7 @@ The #427 protocol reads an incumbent's exported surface through a `MetadataLoadC
 than its README, and here it settles which Lucene. **`Lucene.Net` has never shipped a stable
 release** — `4.8.0-beta00018`, published 2026-06-22, is still the newest, twelve years after
 Lucene 4.8.0 shipped in Java, and it carries no `net10.0` asset.
-**`LuceneSharp.Core` 26.8.4415** (Apache-2.0, `curiosity-ai/lucene-sharp`) is the .NET 10 port,
+**`LuceneSharp.Core` 26.12.8878** (Apache-2.0, `curiosity-ai/lucene-sharp`) is the .NET 10 port,
 and loading it names `BM25Similarity` as the default scorer — the same Okapi formula this
 package computes, so the two rows price one algorithm rather than two.
 
@@ -2781,7 +2781,7 @@ the Akaike criterion to `1.6e-15`, at 1,000, 10,000 and 100,000 rows.
 
 ## 44. The splitters against ML.NET and `scikit-learn` (issue #762)
 
-`SplitterIncumbentBenchmarks` races `Splitters` against ML.NET 5.0.0's `CrossValidationSplit` and
+`SplitterIncumbentBenchmarks` races `Splitters` against ML.NET 6.0.0's `CrossValidationSplit` and
 `TrainTestSplit`, the only splitters in .NET, at 10,000 and 100,000 rows and five folds.
 
 **The two sides cannot be made to agree, and that is the finding rather than a caveat.** ML.NET
@@ -2836,7 +2836,7 @@ every run after, on code neither step touched.
 ## 45. The scalers against ML.NET's normalizers (issue #763)
 
 `ScalerIncumbentBenchmarks` races [`MinMaxScaler`](../src/Lodestar.Preprocessing/MinMaxScaler.cs),
-`MaxAbsScaler` and `RobustScaler` against ML.NET 5.0.0's `NormalizeMinMax` and
+`MaxAbsScaler` and `RobustScaler` against ML.NET 6.0.0's `NormalizeMinMax` and
 `NormalizeRobustScaling`, at 1,000 and 20,000 rows of ten features.
 
 **`fixZero: false` is passed, and it matters.** ML.NET's `NormalizeMinMax` defaults to `fixZero:
@@ -2870,7 +2870,7 @@ obvious place to look if that row ever needs to be cheaper.
 ## 46. The encoders and the imputer against ML.NET (issue #764)
 
 `EncoderIncumbentBenchmarks` races [`Encoders`](../src/Lodestar.Preprocessing/Encoders.cs) and
-`SimpleImputer` against ML.NET 5.0.0's `OneHotEncoding` and `ReplaceMissingValues`, at 1,000 and
+`SimpleImputer` against ML.NET 6.0.0's `OneHotEncoding` and `ReplaceMissingValues`, at 1,000 and
 20,000 rows over twenty categories. The job is pinned as section 45's is, and for the same reason.
 
 ### The shape that had to be corrected before any number was published
@@ -3250,7 +3250,7 @@ The numbers, with their machine and window, are in
 
 ## 55. The feature transformers against ML.NET and `scikit-learn` (issue #1122)
 
-`TransformerIncumbentBenchmarks` races the seven #1122 members against the two ML.NET 5.0.0
+`TransformerIncumbentBenchmarks` races the seven #1122 members against the two ML.NET 6.0.0
 estimators that answer the same question, at 1,000 and 20,000 rows and four features.
 
 **Only two of the seven have an incumbent at all, and that is the finding.** ML.NET's

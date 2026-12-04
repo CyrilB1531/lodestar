@@ -11,6 +11,7 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 
 ### Changed
 
+- `System.Text.Json` moves from 10.0.12 to 10.0.15 on `netstandard2.0`. ([#1875](https://github.com/CyrilB1531/lodestar/issues/1875))
 - `Metaphone`, `Nysiis`, `Soundex` and `MatchRatingApproach` follow jellyfish on every input, apostrophes, spaces, full uppercase mapping and UTF-8 codex lengths included, and `MatchRatingApproach.Compare` answers `null` for a name the codex refuses. ([#1194](https://github.com/CyrilB1531/lodestar/issues/1194), [#1195](https://github.com/CyrilB1531/lodestar/issues/1195), [#1198](https://github.com/CyrilB1531/lodestar/issues/1198))
 - `EnglishSnowballStemmer` and `DanishSnowballStemmer` follow nltk, their stated reference, where they followed Snowball: English R2 after a long rewrite, and Danish undoubling over the whole word. ([#1198](https://github.com/CyrilB1531/lodestar/issues/1198))
 - `HashingVectorizer` keeps a bucket whose signs cancel as a stored zero, as scikit-learn does. ([#1198](https://github.com/CyrilB1531/lodestar/issues/1198))

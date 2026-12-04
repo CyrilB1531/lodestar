@@ -18,7 +18,7 @@ public sealed class ProcessSelectionTests
             string[] choices = [.. Enumerable.Range(0, random.Next(0, 300)).Select(_ => random.Next(12).ToString(System.Globalization.CultureInfo.InvariantCulture))];
 
             // Few distinct scores, so almost every eviction is decided by a tie on the index.
-            double Coarse(string query, string choice) => choice.Length == 1 ? double.Parse(choice, System.Globalization.CultureInfo.InvariantCulture) % 4 : 0.0;
+            static double Coarse(string query, string choice) => choice.Length == 1 ? double.Parse(choice, System.Globalization.CultureInfo.InvariantCulture) % 4 : 0.0;
             double cutoff = random.Next(3);
             ExtractResult[] everything = [.. Process.Extract("q", choices, Coarse, limit: null, scoreCutoff: cutoff)];
 

@@ -12,6 +12,7 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 
 ### Changed
 
+- `System.Text.Json` moves from 10.0.12 to 10.0.15 on `netstandard2.0`. ([#1875](https://github.com/CyrilB1531/lodestar/issues/1875))
 - `EmbeddingIndex.Save` and `SaveAsync` write faster, and allocate less where the ids pass a mebibyte. ([#1635](https://github.com/CyrilB1531/lodestar/issues/1635), [#1643](https://github.com/CyrilB1531/lodestar/issues/1643), [#1649](https://github.com/CyrilB1531/lodestar/issues/1649))
 
 ### Fixed

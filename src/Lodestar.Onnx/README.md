@@ -41,7 +41,7 @@ A satellite package ([decision 0003](https://github.com/CyrilB1531/lodestar/blob
 built for `net10.0` and `netstandard2.0`:
 
 - `Lodestar.Embeddings` 0.8.1 or later
-- `Microsoft.ML.OnnxRuntime` 1.30.0 or later
+- `Microsoft.ML.OnnxRuntime` 1.32.0 or later
 
 ## Documentation
 

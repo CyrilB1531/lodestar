@@ -7,7 +7,7 @@ namespace Lodestar.Text.Benchmarks;
 #pragma warning disable CA1822
 
 /// <summary>
-/// The same DBSCAN above two features, where only NumFlat 1.3.4 can follow (#759).
+/// The same DBSCAN above two features, where only NumFlat 1.3.5 can follow (#759).
 /// </summary>
 /// <remarks>
 /// <c>Dbscan</c> 3.0.0 has no entry point here at all — the absence decision 0004 is built on —
@@ -30,7 +30,7 @@ public class DbscanDimensionBenchmarks
     {
         _block = DbscanBlock.Generate(Shape);
 
-        DbscanAgreement.RequireSamePartition(Lodestar_Fit(), NumFlat_Fit(), "NumFlat 1.3.4");
+        DbscanAgreement.RequireSamePartition(Lodestar_Fit(), NumFlat_Fit(), "NumFlat 1.3.5");
     }
 
     [Benchmark(Baseline = true)]

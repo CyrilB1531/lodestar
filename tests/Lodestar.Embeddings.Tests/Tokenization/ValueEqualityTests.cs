@@ -117,7 +117,7 @@ public sealed class ValueEqualityTests
     [Fact]
     public void Two_sentence_piece_vocabularies_with_the_same_content_are_equal()
     {
-        SentencePieceVocabulary Build() => new(
+        static SentencePieceVocabulary Build() => new(
             [new SentencePiece("<unk>", 0.0, 0), new SentencePiece("▁a", -1.5, 1)],
             [SentencePieceType.Unknown, SentencePieceType.Normal],
             UnkId: 0, BosId: -1, EosId: -1, PadId: -1);

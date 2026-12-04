@@ -12,7 +12,7 @@ namespace Lodestar.Text.Benchmarks;
 
 /// <summary>
 /// Encoding categories and filling gaps: <see cref="Encoders"/> and <see cref="SimpleImputer"/>
-/// against ML.NET 5.0.0's <c>OneHotEncoding</c> and <c>ReplaceMissingValues</c> (#764).
+/// against ML.NET 6.0.0's <c>OneHotEncoding</c> and <c>ReplaceMissingValues</c> (#764).
 /// </summary>
 /// <remarks>
 /// Its estimator is lazy, so it appears as a fit and as a fit whose values are read back — the only
