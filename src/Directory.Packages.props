@@ -15,17 +15,17 @@
     <!-- Abstractions only: the interfaces a consumer already has, and no
          implementation. Carried by Lodestar.Extensions.AI alone, which is the
          satellite it earns under decision 0003. -->
-    <PackageVersion Include="Microsoft.Extensions.AI.Abstractions" Version="10.10.0" />
-    <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.30.0" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
     <!-- The dependency Lodestar.Extensions.VectorData exists for. Its own single
-         dependency is Microsoft.Extensions.AI.Abstractions at this same 10.10.0,
+         dependency is Microsoft.Extensions.AI.Abstractions at this same 11.0.1,
          so the two satellites agree without a range to reconcile. -->
-    <PackageVersion Include="Microsoft.Extensions.VectorData.Abstractions" Version="10.10.0" />
+    <PackageVersion Include="Microsoft.Extensions.VectorData.Abstractions" Version="11.0.1" />
     <!-- 5.0.0 (2022-04-03) is still the only stable release; carried by
          Lodestar.Extensions.MathNet alone, which converts to its types rather
          than computing with them (decision 0003). -->
     <PackageVersion Include="MathNet.Numerics" Version="5.0.0" />
-    <PackageVersion Include="PolySharp" Version="1.16.0" />
+    <PackageVersion Include="PolySharp" Version="1.17.1" />
     <!-- Analyzer only, pinned in the root Directory.Build.props so src/, tests/
          and bench/ cannot drift apart. -->
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="$(LodestarSonarAnalyzerVersion)" />
@@ -35,8 +35,10 @@
     <PackageVersion Include="System.Numerics.Vectors" Version="4.6.1" />
     <!-- In-box on net10; referenced only for the netstandard2.0 target. The one
          deliberate runtime dependency of the persistence layer — see
-         docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md. -->
-    <PackageVersion Include="System.Text.Json" Version="10.0.12" />
+         docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md.
+         10.0.x, not 11.0.0: 11 ships no net8.0 or net9.0 asset and warns on both, and a net8.0
+         app restoring this netstandard2.0 build would inherit it (#1875). -->
+    <PackageVersion Include="System.Text.Json" Version="10.0.15" />
   </ItemGroup>
 
 </Project>

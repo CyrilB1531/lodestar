@@ -8,7 +8,7 @@ namespace Lodestar.Text.Benchmarks;
 
 /// <summary>
 /// DBSCAN over planar points, where all three implementations can compete: this package against
-/// NumFlat 1.3.4 and <c>Dbscan</c> 3.0.0 (#759).
+/// NumFlat 1.3.5 and <c>Dbscan</c> 3.0.0 (#759).
 /// </summary>
 /// <remarks>
 /// Two features because that is <c>Dbscan</c> 3.0.0's ceiling — its <c>Point</c> carries <c>X</c>
@@ -31,7 +31,7 @@ public class DbscanIncumbentBenchmarks
         _block = DbscanBlock.Generate(Shape);
 
         LodestarDbscan ours = Lodestar_Fit();
-        DbscanAgreement.RequireSamePartition(ours, NumFlat_Fit(), "NumFlat 1.3.4");
+        DbscanAgreement.RequireSamePartition(ours, NumFlat_Fit(), "NumFlat 1.3.5");
         DbscanAgreement.RequireSamePartition(ours, PlanarLabels(), "Dbscan 3.0.0");
     }
 

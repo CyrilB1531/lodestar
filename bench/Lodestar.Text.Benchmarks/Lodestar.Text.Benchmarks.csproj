@@ -10,9 +10,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BenchmarkDotNet" Version="0.14.0" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
     <!-- V6 of #437 asks how TensorPrimitives compares; the bench references it, src does not. -->
-    <PackageReference Include="System.Numerics.Tensors" Version="10.0.11" />
+    <PackageReference Include="System.Numerics.Tensors" Version="11.0.0" />
   </ItemGroup>
 
   <!--
@@ -23,19 +23,19 @@
     docs/guides/performance.md names a version that can be reproduced.
   -->
   <ItemGroup>
-    <PackageReference Include="Fastenshtein" Version="1.0.12" />
+    <PackageReference Include="Fastenshtein" Version="1.1.1" />
     <PackageReference Include="Quickenshtein" Version="1.5.1" />
     <PackageReference Include="F23.StringSimilarity" Version="7.0.1" />
-    <PackageReference Include="Raffinert.FuzzySharp" Version="6.0.0" />
+    <PackageReference Include="Raffinert.FuzzySharp" Version="6.0.4" />
     <!-- The BM25 incumbent #573 names: the whole Lucene surface, index and all, which is
          the asymmetry Bm25Benchmarks exists to price rather than to hide. Apache-2.0, and
          it ships nothing from here, being a benchmark project like the four above it. -->
-    <PackageReference Include="LuceneSharp.Core" Version="26.8.4415" />
-    <PackageReference Include="Microsoft.ML.Tokenizers" Version="2.0.0" />
-    <PackageReference Include="Microsoft.ML" Version="5.0.0" />
+    <PackageReference Include="LuceneSharp.Core" Version="26.12.8878" />
+    <PackageReference Include="Microsoft.ML.Tokenizers" Version="3.0.0" />
+    <PackageReference Include="Microsoft.ML" Version="6.0.0" />
     <!-- The explained-variance incumbent #701 names: MIT, net8.0 only, and the one .NET
          library that reports a principal component's eigenvalue at all. -->
-    <PackageReference Include="NumFlat" Version="1.3.4" />
+    <PackageReference Include="NumFlat" Version="1.3.5" />
     <!-- The netstandard2.0 k-means incumbent #681 measures beside NumFlat: MS-PL, read in
          decision 0004. -->
     <PackageReference Include="Meta.Numerics" Version="4.2.0" />

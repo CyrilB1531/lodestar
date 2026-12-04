@@ -7,6 +7,7 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 
 ### Changed
 
+- `Microsoft.Extensions.VectorData.Abstractions` moves from 10.10.0 to 11.0.1. ([#1875](https://github.com/CyrilB1531/lodestar/issues/1875))
 - A record type with two vector properties is refused at construction with `NotSupportedException`, where the first reflection listed was searched. ([#1212](https://github.com/CyrilB1531/lodestar/issues/1212))
 - A record type with two keys, a property marked for two roles, a key, vector or sole full-text property without a getter, or a definition listing a property twice or naming one the type lacks is refused at construction with `ArgumentException`. ([#1212](https://github.com/CyrilB1531/lodestar/issues/1212))
 - Two full-text indexed properties fail `HybridSearchAsync` with `NotSupportedException`, where the first was indexed. ([#1212](https://github.com/CyrilB1531/lodestar/issues/1212))

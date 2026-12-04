@@ -18,7 +18,7 @@ public sealed class GammaTests
     [InlineData(2.0, 0.0)]
     [InlineData(3.0, 0.6931471805599453)]      // log 2
     [InlineData(6.0, 4.787491742782046)]       // log 120
-    // Gamma(1/2) = sqrt(pi), so LogGamma(0.5) = log(pi)/2.
+    // Gamma(1/2) is sqrt(pi), so LogGamma(0.5) is log(pi)/2.
     [InlineData(0.5, 0.5723649429247001)]
     // Gamma(3/2) = sqrt(pi)/2.
     [InlineData(1.5, -0.1207822376352452)]

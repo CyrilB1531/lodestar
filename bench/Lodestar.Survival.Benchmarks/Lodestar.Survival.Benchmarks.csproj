@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BenchmarkDotNet" Version="0.14.0" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
     <!-- No incumbent package here to compare against: the #427 reading found zero
          NuGet results for survival analysis, which decision 0002 records. These
          measure the three estimators against each other and against input size. -->

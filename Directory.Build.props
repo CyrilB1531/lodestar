@@ -46,7 +46,7 @@
          tests/ take it through Central Package Management, while bench/ and
          samples/ have none and name the version on the PackageReference itself.
          See CLAUDE.md's "The analyzers gate the build, not the pull request". -->
-    <LodestarSonarAnalyzerVersion>10.34.0.3385</LodestarSonarAnalyzerVersion>
+    <LodestarSonarAnalyzerVersion>10.38.0.16364</LodestarSonarAnalyzerVersion>
 
     <!-- Package identity / provenance (§10). Everything genuinely shared lives
          here; <Version> deliberately does not, because the three packages

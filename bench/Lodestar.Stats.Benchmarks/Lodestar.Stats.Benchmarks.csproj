@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BenchmarkDotNet" Version="0.14.0" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
     <!-- The incumbent: archived November 2020, last published October 2017, and
          still the only .NET library that carried these tests. -->
     <PackageReference Include="Accord.Statistics" Version="3.8.0" />

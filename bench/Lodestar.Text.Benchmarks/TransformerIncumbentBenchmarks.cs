@@ -11,7 +11,7 @@ namespace Lodestar.Text.Benchmarks;
 #pragma warning disable CA1822
 
 /// <summary>
-/// Reshaping a feature: the #1122 transformers against the two ML.NET 5.0.0 estimators that
+/// Reshaping a feature: the #1122 transformers against the two ML.NET 6.0.0 estimators that
 /// answer the same question — <c>NormalizeLpNorm</c> and <c>NormalizeBinning</c> (#1122).
 /// </summary>
 /// <remarks>

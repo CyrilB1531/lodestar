@@ -260,7 +260,7 @@ public sealed class WholeArtifactTests
     /// <summary>What a load of <paramref name="artifact"/> read <paramref name="chunk"/> bytes at a time allocates over a seekable one, both warmed.</summary>
     private static long ExtraAllocated(byte[] artifact, int chunk)
     {
-        long Measure(Func<Stream> open)
+        static long Measure(Func<Stream> open)
         {
             using (Stream warm = open())
             {
@@ -279,7 +279,7 @@ public sealed class WholeArtifactTests
     /// <summary><see cref="ExtraAllocated"/> through <c>LoadAsync</c>, which every read here completes synchronously.</summary>
     private static async Task<long> ExtraAllocatedAsync(byte[] artifact, int chunk)
     {
-        async Task<long> Measure(Func<Stream> open)
+        static async Task<long> Measure(Func<Stream> open)
         {
             await using (Stream warm = open())
             {
