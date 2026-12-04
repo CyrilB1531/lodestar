@@ -5,8 +5,17 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
 
-  <!-- No Lodestar.* entry: src/ reaches its siblings by ProjectReference until the packages are
-       on nuget.org (#1739). -->
+  <!--
+    A Lodestar.* entry is a sibling already on nuget.org: src/ reaches it by PackageReference, at
+    the version written here in full, the floor a consumer is required to take. Every sibling
+    without one is still reached by ProjectReference (#1739). The release adds each wave here as
+    nuget.org takes it (#1877), and this list is the one ci.yml's "src/ references a published
+    sibling by package" step and check_nuspec_dependencies.py read.
+  -->
+  <ItemGroup>
+    <PackageVersion Include="Lodestar.Abstractions" Version="1.0.0" />
+  </ItemGroup>
+
   <ItemGroup>
     <!-- 1.5.3 (2025-07-12) is the newest, and its newest asset is net7.0.
          Carried by Lodestar.Gpu alone, which targets net10.0 and netstandard2.1

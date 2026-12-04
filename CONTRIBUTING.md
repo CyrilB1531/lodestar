@@ -316,11 +316,15 @@ a clean run promises nothing**.
 
 ## Working across two packages
 
-Until the packages are on nuget.org, every `src/` project reaches its `Lodestar.*` siblings by
-`ProjectReference` ([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)), so a branch that
-edits two packages together builds and tests against both working trees with no extra step, and
-the two land in one pull request. `dotnet pack` turns each reference into a dependency on the
-sibling's declared version, which `tools/check_nuspec_dependencies.py` asserts.
+Until a package is on nuget.org, every `src/` project reaches it by `ProjectReference`
+([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)), so a branch that edits two unpublished
+packages together builds and tests against both working trees with no extra step, and the two land
+in one pull request. A sibling already published is reached by `PackageReference` instead, at the
+version `src/Directory.Packages.props` pins: the 1.0.0 release adds each dependency wave there as
+nuget.org takes it ([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)), and a CI step
+refuses a published sibling by project as it refuses an unpublished one by package. `dotnet pack`
+turns a project reference into a dependency on the sibling's declared version and a package
+reference into one on the pinned floor, which `tools/check_nuspec_dependencies.py` asserts.
 [`docs/decisions/0001`](docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md)
 and [`0003`](docs/decisions/0003-the-package-layout-tiers-boundaries-and-edges.md) hold the
 published-floor model that returns after the first nuget.org publication, when the change

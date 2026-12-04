@@ -648,18 +648,29 @@ jobs:
           echo "::error::End analysis failed three times."
           exit 1
 
-      # Until the packages are on nuget.org the libraries reference each other by project, never by
-      # package (#1739): a PackageReference would restore a published release, not the working tree.
+      # A sibling already on nuget.org is the one src/Directory.Packages.props pins, and is reached by
+      # package; any other by project, since a PackageReference would restore a published release
+      # rather than the working tree (#1739). Both halves, so each wave of #1877 is one list.
       # Evaluated MSBuild rather than a grep, so a conditional ItemGroup cannot hide one.
-      - name: src/ references its siblings by project
+      - name: src/ references a published sibling by package, any other by project
         run: |
           for proj in src/Lodestar.Abstractions src/Lodestar.Text src/Lodestar.Embeddings src/Lodestar.Fuzzy src/Lodestar.Metrics src/Lodestar.Conformal src/Lodestar.Decomposition src/Lodestar.Onnx src/Lodestar.Extensions.AI src/Lodestar.Extensions.MathNet src/Lodestar.Extensions.VectorData src/Lodestar.Cluster src/Lodestar.Preprocessing src/Lodestar.Stats src/Lodestar.Stats.Regression src/Lodestar.Stats.TimeSeries src/Lodestar.Survival src/Lodestar.Gpu; do
-            refs=$(dotnet msbuild "$proj" -getItem:PackageReference -p:TargetFramework=net10.0 \
-              | python3 -c 'import sys, json; print(" ".join(i["Identity"] for i in json.load(sys.stdin)["Items"].get("PackageReference", []) if i["Identity"].startswith("Lodestar.")))')
-            if [ -n "$refs" ]; then
-              echo "::error::$proj references $refs by package; until the packages are on nuget.org, src/ references its siblings by project (#1739)."
-              exit 1
-            fi
+            dotnet msbuild "$proj" -getItem:PackageReference,ProjectReference,PackageVersion -p:TargetFramework=net10.0 \
+              | PROJ="$proj" python3 -c '
+          import json, os, pathlib, sys
+          items, proj = json.load(sys.stdin)["Items"], os.environ["PROJ"]
+          def siblings(kind):
+              return {i["Identity"] for i in items.get(kind, []) if i["Identity"].startswith("Lodestar.")}
+          published = siblings("PackageVersion")
+          by_project = {pathlib.PurePosixPath(i["Identity"].replace("\\", "/")).stem for i in items.get("ProjectReference", [])}
+          wrong = [f"{name} by package; it is not on nuget.org yet, so src/ reaches it by project (#1739)"
+                   for name in sorted(siblings("PackageReference") - published)]
+          wrong += [f"{name} by project; it is on nuget.org, so src/ reaches it by package at the version src/Directory.Packages.props pins (#1877)"
+                    for name in sorted(by_project & published)]
+          for line in wrong:
+              print(f"::error::{proj} references {line}.")
+          sys.exit(1 if wrong else 0)
+          ' || exit 1
           done
 
 
@@ -763,9 +774,9 @@ jobs:
       # packages folder is consulted ahead of every source: a Lodestar package
       # already extracted there at the version just packed -- a published one, or
       # one an earlier restore took -- wins over ./artifacts, and the gate silently
-      # validates the wrong assembly. Packing restores no Lodestar package, since src/
-      # reaches its siblings by ProjectReference (#1739), so an empty folder per
-      # consumer means every Lodestar.* it resolves comes from this pack;
+      # validates the wrong assembly. Packing restores from nuget.org only the siblings
+      # already published there (#1877), into its own folder; an empty folder per
+      # consumer means every Lodestar.* it resolves comes from this pack, since
       # samples/NuGet.config maps Lodestar.* to the local feed so it cannot come
       # from anywhere else.
       - name: Pack

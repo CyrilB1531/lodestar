@@ -36,8 +36,9 @@ embedder it adapts, and on ``Lodestar.Embeddings`` because its constructor names
 tails. The prose above walks the first of the twenty-six edges;
 ``EXPECTED`` below is the authority for all of them. The ranges are asserted too, not
 only the ids: a bare ``"0.2.0"`` is NuGet's shorthand for ``[0.2.0, )``, and an
-edge with the wrong floor is a different edge. Until the packages are on nuget.org every Lodestar
-edge is a ProjectReference (#1739), so its floor is the sibling's declared version.
+edge with the wrong floor is a different edge. A Lodestar edge to a sibling already on nuget.org is
+a PackageReference on the floor ``src/Directory.Packages.props`` pins (#1877); every other is a
+ProjectReference until it is published (#1739), so its floor is the sibling's declared version.
 
 Each external dependency on ``net10.0`` belongs to one satellite or interop package, and
 ``EXPECTED`` below is the authority for which -- this prose names none, so it cannot fall
@@ -95,21 +96,28 @@ POLYFILLS = {"System.Memory": "4.6.3", "System.Numerics.Vectors": "4.6.1"}
 # whose entries below spread it: docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md.
 PERSISTENCE = {STJ: "10.0.15"}
 
-def declared_version(package: str, prop: str) -> str:
-    """The version src/<package>/Version.props declares, which pack emits for a ProjectReference."""
-    text = (pathlib.Path(__file__).resolve().parent.parent / "src" / package / "Version.props").read_text()
+SRC = pathlib.Path(__file__).resolve().parent.parent / "src"
+
+
+def edge_floor(package: str, prop: str) -> str:
+    """The floor pack emits for an edge to <package>: the version src/Directory.Packages.props pins
+    once the sibling is on nuget.org and reached by PackageReference (#1877), else the one its
+    Version.props declares, which pack emits for a ProjectReference (#1739)."""
+    pinned = re.search(rf'<PackageVersion Include="{re.escape(package)}" Version="([^"]+)"',
+                       (SRC / "Directory.Packages.props").read_text())
+    if pinned:
+        return pinned.group(1)
+    text = (SRC / package / "Version.props").read_text()
     return re.search(rf"<{prop}>([^<]+)</{prop}>", text).group(1)
 
 
-# Every Lodestar edge is a ProjectReference until the packages are on nuget.org (#1739), and pack
-# emits the sibling's declared version for one, so each edge's floor is that version.
-ABSTRACTIONS_FLOOR = declared_version(ABSTRACTIONS, "LodestarAbstractionsVersion")
-TEXT_FLOOR = declared_version(TEXT, "LodestarTextVersion")
-STATS_FLOOR = declared_version(STATS, "LodestarStatsVersion")
-CLUSTER_FLOOR = declared_version(CLUSTER, "LodestarClusterVersion")
-EMBEDDINGS_FLOOR = declared_version(EMBEDDINGS, "LodestarEmbeddingsVersion")
-ONNX_FLOOR = declared_version(ONNX, "LodestarOnnxVersion")
-STATS_REGRESSION_FLOOR = declared_version(STATS_REGRESSION, "LodestarStatsRegressionVersion")
+ABSTRACTIONS_FLOOR = edge_floor(ABSTRACTIONS, "LodestarAbstractionsVersion")
+TEXT_FLOOR = edge_floor(TEXT, "LodestarTextVersion")
+STATS_FLOOR = edge_floor(STATS, "LodestarStatsVersion")
+CLUSTER_FLOOR = edge_floor(CLUSTER, "LodestarClusterVersion")
+EMBEDDINGS_FLOOR = edge_floor(EMBEDDINGS, "LodestarEmbeddingsVersion")
+ONNX_FLOOR = edge_floor(ONNX, "LodestarOnnxVersion")
+STATS_REGRESSION_FLOOR = edge_floor(STATS_REGRESSION, "LodestarStatsRegressionVersion")
 
 # Directory.Packages.props' PackageVersion for both Microsoft.Extensions.*.Abstractions
 # pins: Extensions.AI and Extensions.VectorData agree on it without a range to reconcile.

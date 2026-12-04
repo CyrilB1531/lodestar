@@ -26,11 +26,11 @@
     chi-squared tail, and decision 0003 published exactly that member for this
     package rather than letting a second far-tail approximation into the tree.
 
-    Siblings by project until the packages are on nuget.org (#1739): pack turns each into a
-    dependency on that project's declared version, which check_nuspec_dependencies.py asserts.
+    A sibling on nuget.org by package, at the floor src/Directory.Packages.props pins (#1877);
+    any other by project until it is published (#1739). check_nuspec_dependencies.py asserts both.
   -->
   <ItemGroup>
-    <ProjectReference Include="../Lodestar.Abstractions/Lodestar.Abstractions.csproj" />
+    <PackageReference Include="Lodestar.Abstractions" />
     <ProjectReference Include="../Lodestar.Stats/Lodestar.Stats.csproj" />
   </ItemGroup>
 

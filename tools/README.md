@@ -518,14 +518,16 @@ python tools/check_nuspec_dependencies.py artifacts
 A package's dependency graph is a *build output*, derived from whatever restore
 resolved, so nobody writes it down and nothing notices when it drifts. This
 script is where it is written down. It matters more since the four packages
-version independently. Until the packages are on nuget.org every `Lodestar.*` edge is a
-`ProjectReference` ([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)).
+version independently. A `Lodestar.*` edge to a sibling already on nuget.org is a
+`PackageReference` on the floor `src/Directory.Packages.props` pins
+([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)); every other is a `ProjectReference`
+until it is published ([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)).
 See [`../docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md`](../docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
 Dependency **ids and version ranges** are both asserted. The range matters as
-much as the id here: a `ProjectReference` emits the sibling's declared version from its
-`Version.props`, and `EXPECTED` reads that same file, so an edge packed against anything else
-fails.
+much as the id here: a `PackageReference` emits the floor `src/Directory.Packages.props` pins and
+a `ProjectReference` the sibling's declared version from its `Version.props`, and `EXPECTED` reads
+the same file pack did, so an edge packed against anything else fails.
 
 ## `check_netstandard_guards.py`
 
@@ -540,8 +542,10 @@ Two rules, both of which failed silently before [#529](https://github.com/CyrilB
 **Every `Lodestar.*` package the library depends on, directly or through another one,
 needs its own pinned `ProjectReference` in the mirror.** `SetTargetFramework` does not travel across a
 `PackageReference`: NuGet resolves package assets against the *consuming* project's
-framework, which for a mirror is `net10.0`. So a mirror that pins only its own library
-still loads its dependencies' `net10.0` build. Measured on 2026-09-02: `Lodestar.Text`
+framework, which for a mirror is `net10.0`. Nor does it reach a transitive `ProjectReference`,
+which negotiates against that same framework, so the check reads both kinds of `src/` edge
+([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)). So a mirror that pins only its own
+library still loads its dependencies' `net10.0` build. Measured on 2026-09-02: `Lodestar.Text`
 and `Lodestar.Decomposition` were running 832 tests against the `net10.0`
 `Lodestar.Abstractions`, all green. The check follows each dependency's own
 `src/` project to the end of the chain, because a leak one hop down is the same leak:
