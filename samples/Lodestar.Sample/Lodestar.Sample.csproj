@@ -10,11 +10,9 @@
     resolution would quietly satisfy these references and the sample would prove
     nothing.
 
-    net10.0 only for now, which resolves lib/net10.0. Adding a net8.0 target would
-    additionally resolve lib/netstandard2.0 and exercise that dependency group
-    (System.Memory, System.Numerics.Vectors) the way a real consumer would; the
-    netstandard2.0 *assemblies* are covered by the mirror test projects, but the
-    netstandard2.0 *package assets* are not yet consumed by anything.
+    net10.0 only, which resolves lib/net10.0. The netstandard2.0 *assemblies* are
+    covered by the mirror test projects; the netstandard2.0 *package assets* are
+    consumed by samples/Lodestar.Net8Consumer, a net8.0 and net9.0 app referencing all eighteen.
   -->
 
   <PropertyGroup>

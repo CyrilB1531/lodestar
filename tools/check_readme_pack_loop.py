@@ -21,6 +21,12 @@ exists and that the sample does not consume has no business in a loop whose stat
 is to make the sample runnable. Order is not compared -- the loop reads dependency-first
 and that is a matter of presentation.
 
+samples/Lodestar.Net8Consumer is held to src/ instead, and to all of it: it is the one
+consumer of the packages' netstandard dependency groups, so a package it does not reference
+is a package whose net8.0 and net9.0 resolution nothing judges (#1881). Its list is read from
+its csproj and compared with the packages that declare a version under src/, and the
+count its Program.cs expects deployed is held to the same number.
+
 Usage:  python tools/check_readme_pack_loop.py
         python tools/check_readme_pack_loop.py --help
 
@@ -36,10 +42,15 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 SAMPLE = ROOT / "samples" / "Lodestar.Sample" / "Lodestar.Sample.csproj"
+CONSUMER = ROOT / "samples" / "Lodestar.Net8Consumer" / "Lodestar.Net8Consumer.csproj"
+CONSUMER_PROGRAM = CONSUMER.parent / "Program.cs"
+SRC = ROOT / "src"
+ENCODING = "utf-8"
 
 # One flat run, not a repeated group: a nested quantifier over optional whitespace splits
 # the same run many ways, which is exponential backtracking (python:S5852, measured at 10s).
 LOOP = re.compile(r"for p in([^;]*);\s*do")
+DEPLOYED_COUNT = re.compile(r'"Lodestar packages deployed",[^;]*"(\d+)"\)')
 PACKAGE_REFERENCE = re.compile(r'<PackageReference\s+Include="(Lodestar\.[A-Za-z.]+)"')
 
 
@@ -55,7 +66,34 @@ def label(path: pathlib.Path) -> str:
 
 def sample_packages() -> set[str]:
     """Every Lodestar package the packaging sample declares a reference to."""
-    return set(PACKAGE_REFERENCE.findall(SAMPLE.read_text(encoding="utf-8")))
+    return set(PACKAGE_REFERENCE.findall(SAMPLE.read_text(encoding=ENCODING)))
+
+
+def src_packages() -> set[str]:
+    """Every publishable package: a project under src/ that declares its own version."""
+    return {path.parent.name for path in SRC.glob("Lodestar.*/Version.props")}
+
+
+def consumer_findings() -> list[str]:
+    """What the netstandard consumer misses of src/, or references that src/ no longer holds."""
+    if not CONSUMER.exists():
+        return [f"{label(CONSUMER)}: missing"]
+    referenced = set(PACKAGE_REFERENCE.findall(CONSUMER.read_text(encoding=ENCODING)))
+    published = src_packages()
+    result = []
+    if missing := sorted(published - referenced):
+        result.append(
+            f"{label(CONSUMER)}: does not reference {', '.join(missing)}, so no net8.0 or "
+            "net9.0 app judges that package's netstandard dependency group (#1881).")
+    if extra := sorted(referenced - published):
+        result.append(
+            f"{label(CONSUMER)}: references {', '.join(extra)}, which src/ does not publish.")
+    count = DEPLOYED_COUNT.search(CONSUMER_PROGRAM.read_text(encoding=ENCODING))
+    if count is None or int(count.group(1)) != len(published):
+        result.append(
+            f"{label(CONSUMER_PROGRAM)}: expects {count.group(1) if count else 'no'} Lodestar "
+            f"packages deployed, where src/ publishes {len(published)}.")
+    return result
 
 
 def loop_packages(text: str) -> set[str] | None:
@@ -78,7 +116,7 @@ def findings() -> list[str]:
         if not path.exists():
             return [f"{label(path)}: missing"]
 
-    packed = loop_packages(README.read_text(encoding="utf-8"))
+    packed = loop_packages(README.read_text(encoding=ENCODING))
     if packed is None:
         return [
             f"{label(README)}: no `for p in src/Lodestar...; do` loop to check. It is what "
@@ -86,10 +124,11 @@ def findings() -> list[str]:
         ]
 
     needed = sample_packages()
+    consumer = consumer_findings()
     missing = sorted(needed - packed)
     extra = sorted(packed - needed)
 
-    result = []
+    result = list(consumer)
     if missing:
         result.append(
             f"{label(README)}: the pack loop does not pack {', '.join(missing)}, which "
@@ -119,7 +158,7 @@ def main() -> int:
         print(finding)
     if not found:
         print(f"ok  the README pack loop packs the {len(sample_packages())} packages "
-              "the sample references")
+              f"the sample references, and the net8 consumer references all {len(src_packages())}")
     return 1 if found else 0
 
 

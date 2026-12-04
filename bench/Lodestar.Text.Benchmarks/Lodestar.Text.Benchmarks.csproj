@@ -19,8 +19,9 @@
     The .NET incumbents #438 names for Lodestar.Fuzzy. They are referenced by the
     benchmarks and by nothing else: no src/ project may take a dependency, and
     tools/check_nuspec_dependencies.py asserts that the shipped packages carry none.
-    Pinned exactly, like every other version here, so a table in
-    docs/guides/performance.md names a version that can be reproduced.
+    Pinned exactly, like every other version here, so a run measures one known
+    version. A src/*/performance.md table names the version it was measured on,
+    which can be older than the pin: re-measuring is what moves it.
   -->
   <ItemGroup>
     <PackageReference Include="Fastenshtein" Version="1.1.1" />

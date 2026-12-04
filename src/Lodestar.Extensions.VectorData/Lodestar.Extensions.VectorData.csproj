@@ -21,6 +21,16 @@
   </ItemGroup>
 
   <!--
+    The netstandard2.0 build's IAsyncEnumerable overrides reference
+    Microsoft.Bcl.AsyncInterfaces 11.0.0.0, and nothing else brings that assembly to a
+    net8.0 or net9.0 app, which receives this build: the abstractions' own net8.0 groups stop
+    at System.Text.Json 10.0.15, so the collection failed to load there (#1881).
+  -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
+  </ItemGroup>
+
+  <!--
     Two Lodestar edges, both load-bearing: Lodestar.Embeddings' VectorMath scores
     the vector half as its EmbeddingIndex does, and Lodestar.Text's CountVectorizer
     tokenizes the keyword half, which ranks as its Bm25Index and RankFusion do.

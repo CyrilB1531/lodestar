@@ -19,6 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_sample_culture as guard  # noqa: E402
 
 PROG = "check_sample_culture.py"
+SAMPLE = "samples/Lodestar.Sample"
+ENTRY_POINT = f"{SAMPLE}/Program.cs"
 
 PINNED = (
     "using System.Globalization;\n"
@@ -26,22 +28,30 @@ PINNED = (
 )
 
 
-def lay_out(tmp_path, monkeypatch, sources, *, entry_point=PINNED):
-    """A repository holding only what the guard reads, with git kept out of it."""
+def lay_out(tmp_path, monkeypatch, sources, *, entry_point=PINNED, projects=None):
+    """A repository holding only what the guard reads, with git kept out of it.
+
+    One project by default; ``projects`` maps further project paths to the text of their
+    entry point, each holding nothing else.
+    """
     monkeypatch.setattr(guard, "ROOT", tmp_path)
-    written = []
-    for name, text in sources.items():
-        path = tmp_path / guard.SAMPLE / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
-        written.append(f"{guard.SAMPLE}/{name}")
+    layout = {SAMPLE: (sources, entry_point), **{
+        project: ({}, entry) for project, entry in (projects or {}).items()}}
+    written = {}
+    for project, (files, entry_text) in layout.items():
+        written[project] = []
+        (tmp_path / project).mkdir(parents=True, exist_ok=True)
+        (tmp_path / project / "App.csproj").write_text(
+            "<Project><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup></Project>",
+            encoding="utf-8")
+        for name, text in {**files, guard.ENTRY_POINT: entry_text}.items():
+            path = tmp_path / project / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+            written[project].append(f"{project}/{name}")
 
-    entry = tmp_path / guard.ENTRY_POINT
-    entry.parent.mkdir(parents=True, exist_ok=True)
-    entry.write_text(entry_point, encoding="utf-8")
-    written.append(guard.ENTRY_POINT)
-
-    monkeypatch.setattr(guard, "tracked_sample_sources", lambda: written)
+    monkeypatch.setattr(guard, "sample_projects", lambda: sorted(written))
+    monkeypatch.setattr(guard, "tracked_sample_sources", lambda project: written[project])
     return written
 
 
@@ -127,10 +137,32 @@ def test_the_pin_is_matched_on_the_assignment_not_on_its_comment(tmp_path, monke
     assert "ok" in capsys.readouterr().out
 
 
+def test_a_second_sample_that_does_not_pin_is_a_finding_naming_it(tmp_path, monkeypatch, capsys):
+    # Every project under samples/ prints, so each entry point owes the pin (#1881 added one).
+    lay_out(tmp_path, monkeypatch, {"Lot1.cs": "// nothing\n"},
+            projects={"samples/Lodestar.Net8Consumer": 'Console.WriteLine("hello");\n'})
+
+    exit_code = guard.main([PROG])
+    captured = capsys.readouterr().out
+
+    assert exit_code == 1
+    assert "samples/Lodestar.Net8Consumer/Program.cs" in captured
+    assert ENTRY_POINT not in captured
+
+
+def test_no_sample_project_is_bad_shape_rather_than_a_clean_tree(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(guard, "ROOT", tmp_path)
+    monkeypatch.setattr(guard, "sample_projects", lambda: [])
+
+    assert guard.main([PROG]) == 2
+    assert capsys.readouterr().err
+
+
 def test_no_tracked_source_is_bad_shape_rather_than_a_clean_tree(tmp_path, monkeypatch, capsys):
     # An empty list means the scan looked at nothing, which must never read as ok.
     monkeypatch.setattr(guard, "ROOT", tmp_path)
-    monkeypatch.setattr(guard, "tracked_sample_sources", lambda: [])
+    monkeypatch.setattr(guard, "sample_projects", lambda: [SAMPLE])
+    monkeypatch.setattr(guard, "tracked_sample_sources", lambda project: [])
 
     exit_code = guard.main([PROG])
 
@@ -141,11 +173,15 @@ def test_no_tracked_source_is_bad_shape_rather_than_a_clean_tree(tmp_path, monke
 def test_a_missing_entry_point_is_bad_shape_rather_than_a_finding(tmp_path, monkeypatch, capsys):
     # Sources present so the empty-list branch above cannot be what returns 2.
     monkeypatch.setattr(guard, "ROOT", tmp_path)
-    source = tmp_path / guard.SAMPLE / "Lot1.cs"
+    source = tmp_path / SAMPLE / "Lot1.cs"
     source.parent.mkdir(parents=True, exist_ok=True)
     source.write_text("// nothing\n", encoding="utf-8")
+    (tmp_path / SAMPLE / "App.csproj").write_text(
+        "<Project><PropertyGroup><OutputType>Exe</OutputType></PropertyGroup></Project>",
+        encoding="utf-8")
+    monkeypatch.setattr(guard, "sample_projects", lambda: [SAMPLE])
     monkeypatch.setattr(guard, "tracked_sample_sources",
-                        lambda: [f"{guard.SAMPLE}/Lot1.cs"])
+                        lambda project: [f"{SAMPLE}/Lot1.cs"])
 
     exit_code = guard.main([PROG])
 
@@ -165,11 +201,23 @@ def test_an_unrecognised_argument_is_bad_usage_on_stderr(capsys):
 def test_the_sources_come_from_git_rather_than_a_glob():
     # bin/ and obj/ hold copies of every sample source, and editing those would
     # turn the guard green while the files that ship still printed in fr-FR.
-    listed = guard.tracked_sample_sources()
+    listed = [path for project in guard.sample_projects()
+              for path in guard.tracked_sample_sources(project)]
 
     assert listed, "the real repository should track sample sources"
-    assert all(part not in ("bin", "obj")
+    assert all(part not in ("bin", "obj", "Generated")
                for path in listed for part in path.split("/"))
+
+
+def test_every_project_under_samples_is_found():
+    # Discovered, not listed: the three consoles CI runs are among them, whatever a later or a
+    # local untracked sample adds, and nothing nested deeper than samples/<project>/ is.
+    found = guard.sample_projects()
+
+    assert {"samples/Lodestar.DocSnippets", "samples/Lodestar.Net8Consumer",
+            "samples/Lodestar.Sample"} <= set(found)
+    assert all(len(project.split("/")) == 2 for project in found)
+
 
 def test_a_hole_whose_expression_holds_braces_is_still_found(tmp_path, monkeypatch, capsys):
     # The shape a first sweep missed: an object initializer in an argument list
@@ -193,3 +241,23 @@ def test_json_in_a_string_literal_is_not_mistaken_for_a_hole(tmp_path, monkeypat
 
     assert guard.main([PROG]) == 0
     assert "ok" in capsys.readouterr().out
+
+
+def test_a_library_sample_owes_no_program_cs(tmp_path, monkeypatch, capsys):
+    # Only a console app has an entry point to pin; a library sample is still scanned for holes.
+    lay_out(tmp_path, monkeypatch, {"Lot1.cs": 'Console.WriteLine($"{Inv.F3(value)}");\n'})
+    library = "samples/Lodestar.Library"
+    (tmp_path / library).mkdir(parents=True)
+    (tmp_path / library / "Library.csproj").write_text("<Project />", encoding="utf-8")
+    (tmp_path / library / "Helper.cs").write_text('var s = $"{value:F3}";\n', encoding="utf-8")
+    monkeypatch.setattr(guard, "sample_projects", lambda: [SAMPLE, library])
+    monkeypatch.setattr(guard, "tracked_sample_sources", lambda project: (
+        [f"{SAMPLE}/Lot1.cs", ENTRY_POINT] if project == SAMPLE else [f"{library}/Helper.cs"]))
+
+    exit_code = guard.main([PROG])
+    captured = capsys.readouterr()
+
+    assert exit_code == 1
+    assert "Helper.cs:1" in captured.out
+    assert "Program.cs" not in captured.out + captured.err
+

@@ -87,3 +87,57 @@ def test_no_loop_at_all_is_a_finding(monkeypatch, tmp_path):
 
     assert len(found) == 1
     assert "no `for p in src/Lodestar...; do` loop" in found[0]
+
+
+def _consumer(monkeypatch, tmp_path, packages, published, deployed=None):
+    """A consumer csproj referencing ``packages``, beside a src/ publishing ``published``.
+
+    Its Program.cs expects ``deployed`` packages, by default as many as src/ publishes.
+    """
+    path = tmp_path / "Lodestar.Net8Consumer.csproj"
+    refs = "\n".join(f'    <PackageReference Include="{p}" Version="1.0.0" />' for p in packages)
+    path.write_text(f"<Project>\n  <ItemGroup>\n{refs}\n  </ItemGroup>\n</Project>", encoding="utf-8")
+    src = tmp_path / "src"
+    for package in published:
+        (src / package).mkdir(parents=True)
+        (src / package / "Version.props").write_text("<Project />", encoding="utf-8")
+    program = tmp_path / "Program.cs"
+    program.write_text(
+        'passed &= Report("Lodestar packages deployed", builds.Count.ToString(), '
+        f'"{len(published) if deployed is None else deployed}");\n', encoding="utf-8")
+    monkeypatch.setattr(check_readme_pack_loop, "CONSUMER", path)
+    monkeypatch.setattr(check_readme_pack_loop, "CONSUMER_PROGRAM", program)
+    monkeypatch.setattr(check_readme_pack_loop, "SRC", src)
+
+
+def test_the_shipped_consumer_references_every_published_package():
+    assert check_readme_pack_loop.consumer_findings() == []
+
+
+def test_a_published_package_the_consumer_omits_is_a_finding(monkeypatch, tmp_path):
+    # #1881: the netstandard groups of a package nothing net8 references are judged by nobody.
+    _consumer(monkeypatch, tmp_path, ["Lodestar.Text"], ["Lodestar.Text", "Lodestar.Survival"])
+
+    found = check_readme_pack_loop.consumer_findings()
+
+    assert len(found) == 1
+    assert "Lodestar.Survival" in found[0]
+
+
+def test_a_consumer_reference_src_does_not_publish_is_a_finding(monkeypatch, tmp_path):
+    _consumer(monkeypatch, tmp_path, ["Lodestar.Text", "Lodestar.Gone"], ["Lodestar.Text"])
+
+    found = check_readme_pack_loop.consumer_findings()
+
+    assert len(found) == 1
+    assert "Lodestar.Gone" in found[0]
+
+
+def test_a_deployed_count_src_does_not_match_is_a_finding(monkeypatch, tmp_path):
+    _consumer(monkeypatch, tmp_path, ["Lodestar.Text", "Lodestar.Survival"],
+              ["Lodestar.Text", "Lodestar.Survival"], deployed=18)
+
+    found = check_readme_pack_loop.consumer_findings()
+
+    assert len(found) == 1
+    assert "expects 18" in found[0] and "publishes 2" in found[0]

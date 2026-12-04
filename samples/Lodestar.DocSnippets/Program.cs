@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Reflection;
 
 namespace Lodestar.DocSnippets;
@@ -10,6 +11,10 @@ internal static class Program
 
     private static int Main()
     {
+        // A snippet that formats a number itself would read differently on a French console;
+        // tools/check_sample_culture.py asserts this line (#205).
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+
         int run = 0;
         int skipped = 0;
         List<string> failures = [];

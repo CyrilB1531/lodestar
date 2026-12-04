@@ -42,6 +42,9 @@ A core package ([decision 0003](https://github.com/CyrilB1531/lodestar/blob/main
 built for `net10.0` and `netstandard2.0`:
 
 - `Lodestar.Abstractions` 0.2.1 or later
+- `System.Memory` 4.6.3 or later, on `netstandard2.0` only
+- `System.Numerics.Vectors` 4.6.1 or later, on `netstandard2.0` only
+- `System.Text.Json` 10.0.15 or later, on `netstandard2.0` only
 
 ## Documentation
 

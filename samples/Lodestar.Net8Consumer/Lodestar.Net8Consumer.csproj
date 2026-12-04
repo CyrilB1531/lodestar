@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    A net8.0 and net9.0 app consuming the packed packages, so NuGet hands it their netstandard
+    builds and resolves those builds' dependency groups against net8.0 and net9.0 assets, which a
+    package's dependencies can carry apart, and which no other project here does: every other
+    consumer is net10.0, and the netstandard mirrors load the netstandard assemblies with a net10.0
+    restore. That is how Lodestar.Extensions.VectorData shipped a
+    netstandard2.0 build referencing Microsoft.Bcl.AsyncInterfaces with nothing bringing it (#1881).
+    Outside Lodestar.slnx for the reason Lodestar.Sample is. CI installs the 8.0 and 9.0 SDKs, and
+    so their runtimes, and runs each build on its own; a local DOTNET_ROLL_FORWARD=Major run on
+    net10.0 keeps the asset resolution but proves less, as the README says.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>net8.0;net9.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <!-- Microsoft.Bcl.AsyncInterfaces 11.0.0 warns below net10.0, a cost the VectorData README
+         documents and accepts (#1881); this is the opt-out that README names. -->
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+    <!-- net8.0 and net9.0 are the point; NETSDK1138 would fail them under warnings-as-errors
+         once SDK 10 marks them EOL. -->
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+
+  <!-- The versions dotnet pack just produced, as Lodestar.Sample reads them; all eighteen packages,
+       each referenced directly so its own netstandard dependency group is the one resolved. -->
+  <Import Project="../../src/Lodestar.Abstractions/Version.props" />
+  <Import Project="../../src/Lodestar.Text/Version.props" />
+  <Import Project="../../src/Lodestar.Embeddings/Version.props" />
+  <Import Project="../../src/Lodestar.Fuzzy/Version.props" />
+  <Import Project="../../src/Lodestar.Metrics/Version.props" />
+  <Import Project="../../src/Lodestar.Conformal/Version.props" />
+  <Import Project="../../src/Lodestar.Decomposition/Version.props" />
+  <Import Project="../../src/Lodestar.Cluster/Version.props" />
+  <Import Project="../../src/Lodestar.Preprocessing/Version.props" />
+  <Import Project="../../src/Lodestar.Stats/Version.props" />
+  <Import Project="../../src/Lodestar.Stats.Regression/Version.props" />
+  <Import Project="../../src/Lodestar.Stats.TimeSeries/Version.props" />
+  <Import Project="../../src/Lodestar.Survival/Version.props" />
+  <Import Project="../../src/Lodestar.Onnx/Version.props" />
+  <Import Project="../../src/Lodestar.Extensions.AI/Version.props" />
+  <Import Project="../../src/Lodestar.Extensions.MathNet/Version.props" />
+  <Import Project="../../src/Lodestar.Extensions.VectorData/Version.props" />
+  <Import Project="../../src/Lodestar.Gpu/Version.props" />
+
+  <ItemGroup>
+    <PackageReference Include="Lodestar.Abstractions" Version="$(LodestarAbstractionsVersion)" />
+    <PackageReference Include="Lodestar.Text" Version="$(LodestarTextVersion)" />
+    <PackageReference Include="Lodestar.Embeddings" Version="$(LodestarEmbeddingsVersion)" />
+    <PackageReference Include="Lodestar.Fuzzy" Version="$(LodestarFuzzyVersion)" />
+    <PackageReference Include="Lodestar.Metrics" Version="$(LodestarMetricsVersion)" />
+    <PackageReference Include="Lodestar.Conformal" Version="$(LodestarConformalVersion)" />
+    <PackageReference Include="Lodestar.Decomposition" Version="$(LodestarDecompositionVersion)" />
+    <PackageReference Include="Lodestar.Cluster" Version="$(LodestarClusterVersion)" />
+    <PackageReference Include="Lodestar.Preprocessing" Version="$(LodestarPreprocessingVersion)" />
+    <PackageReference Include="Lodestar.Stats" Version="$(LodestarStatsVersion)" />
+    <PackageReference Include="Lodestar.Stats.Regression" Version="$(LodestarStatsRegressionVersion)" />
+    <PackageReference Include="Lodestar.Stats.TimeSeries" Version="$(LodestarStatsTimeSeriesVersion)" />
+    <PackageReference Include="Lodestar.Survival" Version="$(LodestarSurvivalVersion)" />
+    <PackageReference Include="Lodestar.Onnx" Version="$(LodestarOnnxVersion)" />
+    <PackageReference Include="Lodestar.Extensions.AI" Version="$(LodestarExtensionsAIVersion)" />
+    <PackageReference Include="Lodestar.Extensions.MathNet" Version="$(LodestarExtensionsMathNetVersion)" />
+    <PackageReference Include="Lodestar.Extensions.VectorData" Version="$(LodestarExtensionsVectorDataVersion)" />
+    <PackageReference Include="Lodestar.Gpu" Version="$(LodestarGpuVersion)" />
+  </ItemGroup>
+
+  <!-- The model and vocabulary the Extensions.AI suite runs against; synthetic, see tools/build_tiny_models.py. -->
+  <ItemGroup>
+    <None Include="../../tests/oracles/tiny_embedder.onnx" Link="tiny_embedder.onnx" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../tests/oracles/batch_encoding.json" Link="batch_encoding.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

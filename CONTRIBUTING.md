@@ -227,7 +227,13 @@ python tools/check_machine_paths.py
 
 If you touched packaging, packing and
 running `python3 tools/check_nuspec_dependencies.py ./artifacts --require-all` (`python …` on
-Windows, per the split above) closes the loop.
+Windows, per the split above) closes the loop. A change that can move a netstandard dependency
+group — a dependency added, dropped or raised, on any target — also runs
+`samples/Lodestar.Net8Consumer` on both its frameworks, each from a fresh package folder: it is the
+only consumer of those groups, and loads every assembly each Lodestar build references
+([#1881](https://github.com/CyrilB1531/lodestar/issues/1881)). Its
+[README](samples/Lodestar.Net8Consumer/README.md) has the command, and what a run on a newer
+runtime does not prove.
 
 `check_machine_paths.py` refuses a tracked file that holds a path under someone's
 home directory. `/tmp` is deliberately allowed, other than the session
