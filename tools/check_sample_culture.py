@@ -136,6 +136,23 @@ def _holes_in(relative: str) -> list[str]:
     return findings
 
 
+def _entry_point_pin(project: str) -> list[str] | None:
+    """The finding for an executable whose entry point leaves the culture unpinned.
+
+    None when the entry point is missing, which main turns into exit code 2.
+    """
+    entry_point = f"{project}/{ENTRY_POINT}"
+    entry = ROOT / entry_point
+    if not entry.exists():
+        print(f"error: {entry_point} is missing", file=sys.stderr)
+        return None
+    if PINS_CULTURE.search(entry.read_text(encoding=ENCODING)):
+        return []
+    return [f"{entry_point}: does not pin CultureInfo.DefaultThreadCurrentCulture "
+            "to InvariantCulture, which is what covers a hole carrying no format "
+            "specifier"]
+
+
 def main(argv: list[str]) -> int:
     if argv[1:]:
         print(USAGE, file=sys.stderr)
@@ -157,18 +174,11 @@ def main(argv: list[str]) -> int:
         for relative in sources:
             findings.extend(_holes_in(relative))
 
-        if not is_executable(project):
-            continue
-        entry_point = f"{project}/{ENTRY_POINT}"
-        entry = ROOT / entry_point
-        if not entry.exists():
-            print(f"error: {entry_point} is missing", file=sys.stderr)
-            return 2
-        if not PINS_CULTURE.search(entry.read_text(encoding=ENCODING)):
-            findings.append(
-                f"{entry_point}: does not pin CultureInfo.DefaultThreadCurrentCulture "
-                "to InvariantCulture, which is what covers a hole carrying no format "
-                "specifier")
+        if is_executable(project):
+            pin = _entry_point_pin(project)
+            if pin is None:
+                return 2
+            findings.extend(pin)
 
     if findings:
         for finding in findings:
