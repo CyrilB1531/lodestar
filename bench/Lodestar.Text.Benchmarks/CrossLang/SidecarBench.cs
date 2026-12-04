@@ -9,9 +9,10 @@ namespace Lodestar.Text.Benchmarks.CrossLang;
 /// What a binary sidecar would cost and save, in bytes first and milliseconds second.
 /// </summary>
 /// <remarks>
-/// Decision 0001 says a sidecar is to be argued on size, and #436 says why: the encode costs
-/// nothing over a memcpy, so removing it buys no write time. This prices the size exactly and
-/// the read approximately, on the corpus the persistence rows use. Issue #436.
+/// Decision 0001 gives the artifact a sidecar only once a block can be ingested whole, and #436
+/// says why size is what it buys: the encode costs nothing over a memcpy, so removing it saves no
+/// write time. This prices the size exactly and the read approximately, on the corpus the
+/// persistence rows use. Issue #436.
 /// </remarks>
 internal static class SidecarBench
 {
