@@ -9,10 +9,13 @@ executed.
 
 Two things make the pin fail silently, and this checks both.
 
-1. **``SetTargetFramework`` does not travel across a ``PackageReference``.** ``src/``
-   projects reach each other through published packages, and NuGet resolves package
-   assets against the *consuming* project's framework — net10.0 for a mirror. So a
-   mirror that pins only its own library still loads its dependencies' net10.0 build.
+1. **``SetTargetFramework`` does not travel across a ``PackageReference``**, nor down to a
+   transitive ``ProjectReference``. ``src/`` reaches a published sibling by package and any
+   other by project (#1877), NuGet resolves package assets against the *consuming* project's
+   framework — net10.0 for a mirror — and a transitive project negotiates against it too:
+   measured on 2026-12-04, the ``Lodestar.Fuzzy`` mirror without its ``Lodestar.Text`` pin
+   loaded ``.NETCoreApp,Version=v10.0``. So a mirror that pins only its own library still
+   loads its dependencies' net10.0 build.
    Every ``Lodestar.*`` package a library depends on, **directly or through another
    one**, therefore needs its own pinned ``ProjectReference`` in the mirror. Measured on
    2026-09-02: ``Lodestar.Text`` and ``Lodestar.Decomposition`` were running against the
@@ -46,8 +49,11 @@ ENCODING = "utf-8"
 # The suffix every mirror's directory carries, spelled once.
 SUFFIX = ".NetStandard.Tests"
 
-# A library's dependencies, as the src project declares them.
-SRC_PACKAGE_REFERENCE = re.compile(r'<PackageReference\s+Include="(Lodestar\.[A-Za-z.]+)"')
+# A library's dependencies, as the src project declares them: by package once the sibling is on
+# nuget.org, by project until then (#1739, #1877).
+SRC_SIBLING_REFERENCE = re.compile(
+    r'<(?:PackageReference\s+Include="|ProjectReference\s+Include="[^"]*/)'
+    r'(Lodestar\.[A-Za-z.]+?)(?:\.csproj)?"')
 
 # long-comment: why the contract is a table rather than a constant. Every package
 # targets netstandard2.0 except Lodestar.Gpu, whose dependency publishes no such asset
@@ -100,7 +106,7 @@ def dependencies_of(package: str) -> set[str]:
         project = source_project(current)
         if not project.is_file():
             continue
-        for dependency in SRC_PACKAGE_REFERENCE.findall(project.read_text(encoding=ENCODING)):
+        for dependency in SRC_SIBLING_REFERENCE.findall(project.read_text(encoding=ENCODING)):
             if dependency != package and dependency not in found:
                 found.add(dependency)
                 pending.append(dependency)
@@ -150,21 +156,22 @@ def failures_in(mirror: pathlib.Path) -> list[str]:
         return found
 
     if declared and not mirror_pins(body, contract) and (
-            package in MIRRORED or SRC_PACKAGE_REFERENCE.search(library)):
+            package in MIRRORED or SRC_SIBLING_REFERENCE.search(library)):
         found.append(
             f"{project.relative_to(ROOT)}: pins nothing to {contract}, so this suite replays "
             f"the net10.0 build of {package} and its guard asserts a framework the assembly "
             f"does not carry.")
 
-    direct = set(SRC_PACKAGE_REFERENCE.findall(library))
+    direct = set(SRC_SIBLING_REFERENCE.findall(library))
     for dependency in sorted(dependencies_of(package)):
         framework = pin_contract(dependency, contract)
         if dependency not in mirror_pins(body, framework):
             how = "depends on" if dependency in direct else "loads, through another package,"
             found.append(
                 f"{project.relative_to(ROOT)}: {package} {how} {dependency}, which is not "
-                f"pinned here. SetTargetFramework does not cross a PackageReference, so this "
-                f"suite loads {dependency}'s net10.0 build. Add a ProjectReference to "
+                f"pinned here. SetTargetFramework does not cross a PackageReference, nor reach a "
+                f"transitive ProjectReference, so this suite loads {dependency}'s net10.0 build. "
+                f"Add a ProjectReference to "
                 f"../../src/{dependency}/{dependency}.csproj with "
                 f"SetTargetFramework=\"TargetFramework={framework}\".")
     return found

@@ -178,22 +178,26 @@ compile-verified and never executed. A new test file is picked up by both automa
 `NetStandardAssemblyGuardTests`, one fact per assembly it must prove it loaded. **Pin every
 `Lodestar.*` package the library depends on, transitive ones included, with its own
 `ProjectReference`** — a `PackageReference` leaks the pin, because `SetTargetFramework` does not
-travel across one and NuGet resolves package assets against the *mirror's* framework, net10.0.
+travel across one and NuGet resolves package assets against the *mirror's* framework, net10.0;
+a transitive `ProjectReference` negotiates against that framework too.
 `python3 tools/check_netstandard_guards.py` enforces both halves.
 
 The one deliberate behavioural split is `VectorMath.Dot` — `Vector<T>` SIMD on
 net10, scalar loop on netstandard2.0.
 
-### 2. Versions are per package, and `src/` references projects until the packages ship
+### 2. Versions are per package, and `src/` references a sibling by project until it ships
 
 Each publishable project declares its version in a sibling `src/<Package>/Version.props` and
-nowhere else. **Until the packages are on nuget.org, every `src/` project reaches its `Lodestar.*`
-siblings by `ProjectReference`** ([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)), so a
-change to one package is seen by its dependents in the same branch, and `dotnet pack` turns each
-reference into a dependency on the sibling's declared version. A CI job asserts through evaluated
-MSBuild that no `src/` project carries a `PackageReference` to a sibling, and
-`tools/check_nuspec_dependencies.py` asserts the packed ranges. Release tags are
-`<PackageId>/v<Version>`.
+nowhere else. **A `src/` project reaches a `Lodestar.*` sibling already on nuget.org by
+`PackageReference`, at the version `src/Directory.Packages.props` pins, and any other by
+`ProjectReference`** ([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)), so a change to an
+unpublished package is seen by its dependents in the same branch. The 1.0.0 release publishes by
+dependency waves and adds each to that file as nuget.org takes it
+([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)), so the file is the list of what is
+published. `dotnet pack` turns a package reference into a dependency on the pinned floor and a
+project reference into one on the sibling's declared version. A CI job asserts both halves through
+evaluated MSBuild against that one list, and `tools/check_nuspec_dependencies.py` asserts the
+packed ranges. Release tags are `<PackageId>/v<Version>`.
 
 ### 3. Conformance is proven by frozen oracles, not by hand-written expectations
 

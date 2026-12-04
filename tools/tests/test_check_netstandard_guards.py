@@ -177,12 +177,22 @@ def test_a_default_package_still_replays_netstandard2_0(monkeypatch, tmp_path):
     assert guard.failures_in(mirror) == []
 
 
-def _chain(tmp_path, *, pins):
-    """Lodestar.Fuzzy on Lodestar.Text on Lodestar.Abstractions, as src/ declares them (#888)."""
+def _reference(dependency, by_project):
+    """A src/ edge, by package as a published sibling is reached, or by project (#1877)."""
+    if by_project:
+        return (f'<ItemGroup><ProjectReference Include="../{dependency}/{dependency}.csproj" />'
+                '</ItemGroup>')
+    return f'<ItemGroup><PackageReference Include="{dependency}" /></ItemGroup>'
+
+
+def _chain(tmp_path, *, pins, by_project=False):
+    """Lodestar.Fuzzy on Lodestar.Text on Lodestar.Abstractions, as src/ declares them (#888):
+    every edge by package, or Fuzzy's by project and Text's by package, the mixed state #1877's
+    first wave left."""
     for package, dependency in (("Lodestar.Fuzzy", "Lodestar.Text"),
                                 ("Lodestar.Text", "Lodestar.Abstractions"),
                                 ("Lodestar.Abstractions", None)):
-        reference = (f'<ItemGroup><PackageReference Include="{dependency}" /></ItemGroup>'
+        reference = (_reference(dependency, by_project and package == "Lodestar.Fuzzy")
                      if dependency else "")
         _library(tmp_path, package, "net10.0;netstandard2.0", reference)
 
@@ -207,6 +217,20 @@ def test_a_dependency_reached_through_another_package_is_reported(monkeypatch, t
     assert len(failures) == 1
     assert "Lodestar.Abstractions" in failures[0]
     assert "through another package" in failures[0]
+
+
+def test_a_dependency_reached_by_project_is_followed_too(monkeypatch, tmp_path):
+    """Before #1877 the guard read PackageReference alone, so every edge #1739 turned into a
+    ProjectReference left it nothing to check; the Lodestar.Fuzzy mirror without its
+    Lodestar.Text pin loaded that assembly's net10.0 build, measured on 2026-12-04."""
+    monkeypatch.setattr(guard, "ROOT", tmp_path)
+    mirror = _chain(tmp_path, pins=["Lodestar.Fuzzy", "Lodestar.Abstractions"], by_project=True)
+
+    failures = guard.failures_in(mirror)
+
+    assert len(failures) == 1
+    assert "depends on Lodestar.Text" in failures[0]
+    assert guard.dependencies_of("Lodestar.Fuzzy") == {"Lodestar.Text", "Lodestar.Abstractions"}
 
 
 def test_a_mirror_pinning_the_whole_chain_passes(monkeypatch, tmp_path):
