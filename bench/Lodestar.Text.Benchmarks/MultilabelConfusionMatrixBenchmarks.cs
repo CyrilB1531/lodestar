@@ -18,8 +18,7 @@ public class MultilabelConfusionMatrixBenchmarks
     private double[] _weights = [];
 
     /// <summary>How many rows, and how many samples of the label vector.</summary>
-    [Params(100_000)]
-    public int Rows { get; set; }
+    private const int Rows = 100_000;
 
     [GlobalSetup]
     public void Setup()

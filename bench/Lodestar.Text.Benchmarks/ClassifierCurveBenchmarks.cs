@@ -14,8 +14,7 @@ public class ClassifierCurveBenchmarks
     private double[] _scores = [];
 
     /// <summary>How many samples.</summary>
-    [Params(1_000_000)]
-    public int Samples { get; set; }
+    private const int Samples = 1_000_000;
 
     [GlobalSetup]
     public void Setup()
