@@ -46,7 +46,6 @@ public sealed record ParametricOptions
     // KMeansOptions.InitialCentres is. S2365: the getter's copy is the point (#1307), and a method would break the API.
 #pragma warning disable CA1819, S2365
     public double[] Breakpoints
-#pragma warning restore CA1819, S2365
     {
         // A copy: the array the init validated is not the caller's to rewrite afterwards (#1307).
         get => [.. _breakpoints];
@@ -64,6 +63,7 @@ public sealed record ParametricOptions
             _breakpoints = [.. value];
         }
     }
+#pragma warning restore CA1819, S2365
 
     /// <summary>Compares every option, the breakpoints element by element.</summary>
     /// <param name="other">The options to compare against.</param>

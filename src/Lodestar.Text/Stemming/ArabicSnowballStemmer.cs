@@ -15,7 +15,7 @@ namespace Lodestar.Text.Stemming;
 /// replays — <c>nltk</c>'s Arabic is not a pure function of its input. An original
 /// implementation of the published Snowball algorithm. Alone among the fifteen it
 /// uses neither R1 nor R2, so it does not derive from
-/// <c>SnowballWorkerBase</c> — decision 0006 says why. Thread-safe.
+/// <c>SnowballWorkerBase</c>. Thread-safe.
 /// </remarks>
 public static class ArabicSnowballStemmer
 {
