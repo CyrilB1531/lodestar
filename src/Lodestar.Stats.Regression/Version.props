@@ -1,29 +1,16 @@
 <Project>
 
   <!--
-    Lodestar.Stats.Regression owns its version here, independently of the other
-    packages (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
+    Lodestar.Stats.Regression owns its version here, independently of the other packages
+    (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.1.0 shipped on 2026-09-10, this package's first release, with two
-    inter-package edges: to Lodestar.Stats for the Student and Fisher tails, and
-    to Lodestar.Decomposition for the Householder QR, which #1223 removed with the
-    robust inverse that was its last call. The floors live in
-    src/Directory.Packages.props and are deliberately decoupled from this number.
-
-    0.2.0 is minor rather than a patch, and it now carries two lots because
-    neither has shipped: GeneralizedLinearModel, GlmFamily, GlmOptions and
-    GlmSummary (decision 0003), and CovarianceType with the two properties that
-    select and echo it (decision 0004). Both are new public surface and nothing
-    existing moved or was removed. No new inter-package edge came with either:
-    the IRLS loop and the robust covariance reuse the same internal
-    least-squares core the OLS half already had.
-
-    It stays declared ahead of its tag, the one package that does, because
-    Lodestar.Stats.TimeSeries depends on this 0.2.0 and must not ship first
-    (CONTRIBUTING.md, Working across two packages).
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarStatsRegressionVersion>0.2.1</LodestarStatsRegressionVersion>
+    <LodestarStatsRegressionVersion>1.0.0</LodestarStatsRegressionVersion>
   </PropertyGroup>
 
 </Project>

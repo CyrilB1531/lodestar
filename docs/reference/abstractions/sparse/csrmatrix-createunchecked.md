@@ -41,10 +41,10 @@ built: [`CountVectorizer`](../../text/vectorizers/countvectorizer.md) and the ot
 it on arrays they have just filled. Anything read from a file, a network or a caller goes through
 [the constructor](csrmatrix-constructor.md), which refuses every malformed shape.
 
-Public since 0.2.0. It was internal before, reached by `Lodestar.Text` through an
+Public, where it was once internal and reached by `Lodestar.Text` through an
 `InternalsVisibleTo` this package no longer grants
 ([decision 0003](../../../decisions/0003-the-package-layout-tiers-boundaries-and-edges.md)); the
-signature did not change, so a `Lodestar.Text` built against 0.1.x still binds to it.
+signature did not change, so a `Lodestar.Text` built against the internal one still binds to it.
 
 **Applies to** — net10.0, netstandard2.0.
 

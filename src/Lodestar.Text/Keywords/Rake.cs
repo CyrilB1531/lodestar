@@ -19,8 +19,8 @@ public sealed class Rake
     /// <summary>Builds an extractor.</summary>
     /// <param name="options">Null takes every default.</param>
     /// <exception cref="ArgumentOutOfRangeException"><c>MinLength</c> is below 1.</exception>
-    /// <exception cref="ArgumentException"><c>MaxLength</c> is below <c>MinLength</c>, so nothing can match, or .NET refuses <c>TokenPattern</c> as written, a leading <c>(?u)</c> included: its <c>RegexParseException</c> where the runtime has one, as 0.7.0 raised it.</exception>
-    /// <exception cref="ArgumentNullException"><c>TokenPattern</c> is null, the parameter named <c>pattern</c>, as 0.7.0's <c>Regex</c> named it.</exception>
+    /// <exception cref="ArgumentException"><c>MaxLength</c> is below <c>MinLength</c>, so nothing can match, or .NET refuses <c>TokenPattern</c> as written, a leading <c>(?u)</c> included: its <c>RegexParseException</c> where the runtime has one.</exception>
+    /// <exception cref="ArgumentNullException"><c>TokenPattern</c> is null, the parameter named <c>pattern</c>.</exception>
     public Rake(RakeOptions? options = null)
     {
         _options = options ?? new RakeOptions();

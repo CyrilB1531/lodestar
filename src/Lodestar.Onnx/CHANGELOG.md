@@ -3,13 +3,16 @@
 What changed in `Lodestar.Onnx`, one release at a time and newest first. Each entry is one
 sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/CyrilB1531/lodestar/blob/main/CONTRIBUTING.md#definition-of-done)'s item 7 sets out.
 
+Everything before 1.0.0 is in [this file as it stood before the release](https://github.com/CyrilB1531/lodestar/blob/cf480848/src/Lodestar.Onnx/CHANGELOG.md), the [release tags](https://github.com/CyrilB1531/lodestar/tags) and the [closed issues](https://github.com/CyrilB1531/lodestar/issues?q=is%3Aissue+is%3Aclosed+label%3ALodestar.Onnx).
+
 ## [Unreleased]
+
+## [1.0.0] — 2026-12-04
 
 ### Changed
 
 - `Microsoft.ML.OnnxRuntime` moves from 1.30.0 to 1.32.0. ([#1875](https://github.com/CyrilB1531/lodestar/issues/1875))
-- The `Lodestar.Embeddings` dependency floor rises from 0.8.0 to 0.8.1, for `BatchEncoder.WithDefaultMaxLength`. ([#1257](https://github.com/CyrilB1531/lodestar/issues/1257))
-- The `Lodestar.Embeddings` dependency floor rises from 0.6.0 to 0.8.0, the release that forwards its data types to `Lodestar.Abstractions`. ([#1142](https://github.com/CyrilB1531/lodestar/issues/1142))
+- The `Lodestar.*` dependencies' floor is 1.0.0. ([#1109](https://github.com/CyrilB1531/lodestar/issues/1109))
 
 ### Fixed
 
@@ -32,20 +35,3 @@ sentence, the issue and the commit, as [`CONTRIBUTING.md`](https://github.com/Cy
 - The reference pages, README, guide and test README say what `EmbedBatch` runs and takes, what `Dimension` returns, what the constructors take and throw, and what the parity is replayed against. ([#1425](https://github.com/CyrilB1531/lodestar/issues/1425), [#1426](https://github.com/CyrilB1531/lodestar/issues/1426), [#1427](https://github.com/CyrilB1531/lodestar/issues/1427), [#1428](https://github.com/CyrilB1531/lodestar/issues/1428), [#1429](https://github.com/CyrilB1531/lodestar/issues/1429), [#1430](https://github.com/CyrilB1531/lodestar/issues/1430), [#1431](https://github.com/CyrilB1531/lodestar/issues/1431), [#1432](https://github.com/CyrilB1531/lodestar/issues/1432))
 - `OnnxTextEmbedder.Dimension` throws `ObjectDisposedException` after `Dispose`, named in full on both targets, and the position-table reader refuses a packed run past any tensor's rank rather than growing without bound. ([#1521](https://github.com/CyrilB1531/lodestar/issues/1521), [#1526](https://github.com/CyrilB1531/lodestar/issues/1526), [#1527](https://github.com/CyrilB1531/lodestar/issues/1527))
 - `OnnxTextEmbedder`'s XML, pages and `docs/equivalence.md` row name the axis-swap refusal, ONNX Runtime's exception for a model it cannot read, the version that took spans and the one name not refused, and the tests pin #1423's three other refusals. ([#1522](https://github.com/CyrilB1531/lodestar/issues/1522), [#1523](https://github.com/CyrilB1531/lodestar/issues/1523), [#1524](https://github.com/CyrilB1531/lodestar/issues/1524), [#1525](https://github.com/CyrilB1531/lodestar/issues/1525), [#1528](https://github.com/CyrilB1531/lodestar/issues/1528))
-
-## [0.1.1] — 2026-09-24
-
-### Changed
-
-- `Microsoft.ML.OnnxRuntime` moves from 1.28.0 to 1.30.0. ([#622](https://github.com/CyrilB1531/lodestar/issues/622), [`8603bb01`](https://github.com/CyrilB1531/lodestar/commit/8603bb01))
-- The `Lodestar.Embeddings` dependency floor rises from 0.5.0 to 0.6.0. ([#682](https://github.com/CyrilB1531/lodestar/issues/682), [`afc1909d`](https://github.com/CyrilB1531/lodestar/commit/afc1909d))
-
-### Fixed
-
-- `OnnxTextEmbedder`'s constructors dispose the ONNX Runtime session they opened when they throw, check the tokenizer before opening one, and name `outputName` for an undeclared output. ([#903](https://github.com/CyrilB1531/lodestar/issues/903))
-
-## [0.1.0] — 2026-09-08
-
-### Added
-
-- **First release, 0.1.0: ONNX inference, and the satellite tier's first member.** One type, `OnnxTextEmbedder`, moved verbatim from `Lodestar.Embeddings` into namespace `Lodestar.Onnx` — every package sets `RootNamespace` equal to its `PackageId`, and the rename is also what let the split land without colliding with the copy published in `Lodestar.Embeddings` 0.4.0 and 0.5.0. It depends on `Lodestar.Embeddings` 0.5.0 for the tokenizers, the encoding options and the pooling it feeds a session with, and on `Microsoft.ML.OnnxRuntime` 1.28.0, which no other package in the repository now references. Ships `net10.0;netstandard2.0` like the rest. ([#533](https://github.com/CyrilB1531/lodestar/issues/533))

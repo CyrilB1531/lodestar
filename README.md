@@ -245,12 +245,14 @@ with it.
 **Each versions and releases on its own**: shared metadata
 (license, icon, repository) lives in `Directory.Build.props`, while the version
 is declared per project in `src/<Package>/Version.props` and each package ships its own
-`src/<Package>/README.md`, with a release-notes link to its own `CHANGELOG.md`. `Lodestar.Fuzzy` depends
-on `Lodestar.Text` as a published package, not as a project reference — see
+`src/<Package>/README.md`, with a release-notes link to its own `CHANGELOG.md`. `Lodestar.Fuzzy` reaches
+`Lodestar.Text` by project reference until the packages are on nuget.org
+([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)), and `dotnet pack` turns that
+reference into a dependency on the version Text's `Version.props` declares — see
 [`docs/decisions/0001`](docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
 **`main` carries the next revision rather than the published one.** A package released at
-`0.2.0` reads `0.2.1` in its `Version.props`, so every branch packs and every sample restores a
+`1.0.0` reads `1.0.1` in its `Version.props`, so every branch packs and every sample restores a
 number nuget.org does not hold — a version on the feed is immutable, and a collision would make two
 different assemblies answer to one identity. A feature pull request therefore never touches
 `Version.props`: it lands on a number already ahead of the feed.
@@ -271,12 +273,14 @@ package alone:
 # 1. src/Lodestar.Fuzzy/Version.props declares the version being cut — already true
 #    for a revision; edit, commit and merge to main for a minor or a major
 # 2. tag the released version — <PackageId>/v<Version>
-git tag Lodestar.Fuzzy/v0.3.0
-git push origin Lodestar.Fuzzy/v0.3.0
+git tag Lodestar.Fuzzy/v1.0.0
+git push origin Lodestar.Fuzzy/v1.0.0
 ```
 
 The tag does not set the version; it names which declared version to release. The
-workflow refuses the job if the tag and `Version.props` disagree. Repository-wide
+workflow refuses the job if the tag and `Version.props` disagree. **Push at most three tags at a
+time**: GitHub [creates no event](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#push) when more than three tags are pushed at once, so a
+release of several packages pushes them in batches of three or fewer, each tag its own run. Repository-wide
 `v*` tags are retired — there is no single version left for one to designate.
 
 **Step 1 is what decides the number.** A revision needs no edit — `main` already carries the next

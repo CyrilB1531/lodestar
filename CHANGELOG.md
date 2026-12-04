@@ -7,10 +7,11 @@ The eighteen packages version and release **independently**, each from its own
 ([#1133](https://github.com/CyrilB1531/lodestar/issues/1133)).
 
 An entry is one sentence, the issue and the commit, under the package's own `## [Unreleased]`:
-[`CONTRIBUTING.md`](CONTRIBUTING.md#definition-of-done)'s item 7 has the shape and why. The
-four packages first published as `DataNet.*` keep those releases in their files, marked
-*published as*, and the joint `0.1.0` and `0.2.0` releases appear in each of the three packages
-they covered.
+[`CONTRIBUTING.md`](CONTRIBUTING.md#definition-of-done)'s item 7 has the shape and why. Each
+file starts at `1.0.0`, which the eighteen released together; everything before it is in each
+file as it stood at [`cf480848`](https://github.com/CyrilB1531/lodestar/tree/cf480848), the last
+commit before the release, in the release tags and in the closed issues
+([#1109](https://github.com/CyrilB1531/lodestar/issues/1109)).
 
 ## Packages
 

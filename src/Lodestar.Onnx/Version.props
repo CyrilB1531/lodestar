@@ -4,13 +4,13 @@
     Lodestar.Onnx owns its version here, independently of the other packages
     (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.1.0 is this package's first release. It carries one edge, to
-    Lodestar.Embeddings, whose tokenizers and pooling it feeds an ONNX session
-    with, so its floor moves when that package publishes API this one needs —
-    which so far it has not.
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarOnnxVersion>0.1.2</LodestarOnnxVersion>
+    <LodestarOnnxVersion>1.0.0</LodestarOnnxVersion>
   </PropertyGroup>
 
 </Project>

@@ -1,16 +1,16 @@
 <Project>
 
   <!--
-    Lodestar.Extensions.MathNet owns its version here, independently of the other
-    packages (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
+    Lodestar.Extensions.MathNet owns its version here, independently of the other packages
+    (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.1.0 is this package's first release. It carries one edge, to
-    Lodestar.Abstractions, because CsrMatrix is the type it converts — so its
-    floor moves when that package publishes API this one needs. It has moved
-    once, from 0.1.1 to 0.2.0 with #1142.
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarExtensionsMathNetVersion>0.1.1</LodestarExtensionsMathNetVersion>
+    <LodestarExtensionsMathNetVersion>1.0.0</LodestarExtensionsMathNetVersion>
   </PropertyGroup>
 
 </Project>

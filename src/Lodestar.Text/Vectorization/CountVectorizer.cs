@@ -28,8 +28,8 @@ public sealed partial class CountVectorizer
 
     /// <summary>Creates a vectorizer with the given options (defaults if omitted).</summary>
     /// <exception cref="ArgumentOutOfRangeException"><c>MinDf</c> or <c>MaxDf</c> is negative, not finite, or a fraction above 1.</exception>
-    /// <exception cref="ArgumentException"><c>NgramRange</c> descends, <c>Analyzer</c> is not an <see cref="AnalyzerKind"/>, or <c>TokenPattern</c> is one .NET refuses as written, whatever the analyzer, a leading <c>(?u)</c> included: its <c>RegexParseException</c> where the runtime has one, as 0.7.0 raised it.</exception>
-    /// <exception cref="ArgumentNullException"><c>TokenPattern</c> is null, the parameter named <c>pattern</c>, as 0.7.0's <c>Regex</c> named it.</exception>
+    /// <exception cref="ArgumentException"><c>NgramRange</c> descends, <c>Analyzer</c> is not an <see cref="AnalyzerKind"/>, or <c>TokenPattern</c> is one .NET refuses as written, whatever the analyzer, a leading <c>(?u)</c> included: its <c>RegexParseException</c> where the runtime has one.</exception>
+    /// <exception cref="ArgumentNullException"><c>TokenPattern</c> is null, the parameter named <c>pattern</c>.</exception>
     public CountVectorizer(CountVectorizerOptions? options = null)
     {
         _options = options ?? new CountVectorizerOptions();

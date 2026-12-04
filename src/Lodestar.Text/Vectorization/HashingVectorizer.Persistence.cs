@@ -18,8 +18,8 @@ public sealed partial class HashingVectorizer
     /// <c>AlternateSign</c> or analyzer silently produces different columns for the same document.
     /// </remarks>
     /// <exception cref="InvalidDataException">MinDf or MaxDf is not finite, which the constructor does not refuse; refused before anything is written.</exception>
-    /// <exception cref="ArgumentException"><paramref name="destination"/> cannot be written to, refused before the options' strings are checked (#1641); or the token pattern or a stop word is beyond what the JSON writer can write, refused before anything is written with the writer's own exception, as 0.7.0 raised it (#1646).</exception>
-    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, as 0.7.0 raised it, before anything is written (#1646).</exception>
+    /// <exception cref="ArgumentException"><paramref name="destination"/> cannot be written to, refused before the options' strings are checked (#1641); or the token pattern or a stop word is beyond what the JSON writer can write, refused before anything is written with the writer's own exception (#1646).</exception>
+    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, before anything is written (#1646).</exception>
     /// <exception cref="ArgumentNullException">the stream or path is null.</exception>
     /// <exception cref="IOException">the stream or file system refuses the write.</exception>
     /// <param name="destination">The stream to write to. It is flushed but never disposed — the caller owns it.</param>
@@ -30,8 +30,8 @@ public sealed partial class HashingVectorizer
     }
 
     /// <summary>Writes the vectorizer's configuration to <paramref name="path"/>, replacing any existing file.</summary>
-    /// <exception cref="ArgumentException">The token pattern or a stop word is beyond what the JSON writer can write; refused once the file is open, before its first byte, with the writer's own exception, as 0.7.0 raised it (#1646).</exception>
-    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, as 0.7.0 raised it, before anything is written (#1646).</exception>
+    /// <exception cref="ArgumentException">The token pattern or a stop word is beyond what the JSON writer can write; refused once the file is open, before its first byte, with the writer's own exception (#1646).</exception>
+    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, before anything is written (#1646).</exception>
     /// <exception cref="InvalidDataException">MinDf or MaxDf is not finite, which the constructor does not refuse; refused once the file is open, before its first byte.</exception>
     /// <exception cref="ArgumentNullException">the stream or path is null.</exception>
     /// <exception cref="IOException">the stream or file system refuses the write.</exception>
@@ -46,10 +46,10 @@ public sealed partial class HashingVectorizer
     /// <summary>Asynchronous counterpart of <see cref="Save(Stream)"/>.</summary>
     /// <param name="destination">The stream to write to; never disposed by this method.</param>
     /// <exception cref="ArgumentNullException">the stream is null.</exception>
-    /// <exception cref="ArgumentException">The token pattern or a stop word is beyond what the JSON writer can write; refused before anything is written, with the writer's own exception, as 0.7.0 raised it (#1646).</exception>
-    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, as 0.7.0 raised it, before anything is written (#1646).</exception>
+    /// <exception cref="ArgumentException">The token pattern or a stop word is beyond what the JSON writer can write; refused before anything is written, with the writer's own exception (#1646).</exception>
+    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, before anything is written (#1646).</exception>
     /// <exception cref="InvalidDataException">MinDf or MaxDf is not finite, which the constructor does not refuse; refused before anything is written.</exception>
-    /// <exception cref="NotSupportedException"><paramref name="destination"/> cannot be written to: the stream's own exception, raised by the write once the artifact is composed, as 0.7.0 raised it.</exception>
+    /// <exception cref="NotSupportedException"><paramref name="destination"/> cannot be written to: the stream's own exception, raised by the write once the artifact is composed.</exception>
     /// <exception cref="OperationCanceledException">the token is cancelled.</exception>
     /// <param name="cancellationToken">Cancels the write.</param>
     public async Task SaveAsync(Stream destination, CancellationToken cancellationToken = default)

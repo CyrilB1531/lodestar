@@ -4,12 +4,13 @@
     Lodestar.Stats.TimeSeries owns its version here, independently of the other packages
     (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.1.0 is this package's first release. It takes Lodestar.Stats for the chi-squared tail and
-    the normal quantile, and Lodestar.Stats.Regression for the least-squares fits the augmented
-    Dickey-Fuller test runs; both floors live in src/Directory.Packages.props.
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarStatsTimeSeriesVersion>0.1.1</LodestarStatsTimeSeriesVersion>
+    <LodestarStatsTimeSeriesVersion>1.0.0</LodestarStatsTimeSeriesVersion>
   </PropertyGroup>
 
 </Project>

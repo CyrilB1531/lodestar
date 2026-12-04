@@ -9,9 +9,8 @@ read CHANGELOG.md and match headings by hand.
 
 The notes are already written. Each package keeps its own `src/<Package>/CHANGELOG.md` since
 #1133, with a `## [<Version>] -- <date>` heading per release, and this prints the body under one
-so the workflow can hand it to `gh release create`. A release published under the pre-rename name
-is headed `(published as DataNet.X)` in its Lodestar file, and is found under that name too, since
-its tag is `DataNet.X/v<Version>`.
+so the workflow can hand it to `gh release create`. The files start at 1.0.0 (#1109); an earlier
+release, `DataNet.*` ones included, keeps the notes its Release was published with.
 
 A section runs from its own heading to the next `## ` or `# ` heading. Anything deeper
 (`### Added`, `### Fixed`) belongs to the section and is kept.
@@ -40,17 +39,14 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 
-# `## [0.6.0] — 2026-09-10`, with the em dash the files use, and the pre-rename suffix
-# `(published as DataNet.Text)` that four tags need to be found under their own name.
-RELEASE = re.compile(
-    r"^## \[(?P<version>\d[^\]]*)\](?: — \S+)?"
-    r"(?: \(published as (?P<as>(?:Lodestar|DataNet)\.[A-Za-z.]+)\))?\s*$", re.MULTILINE)
+# `## [1.0.0] — 2026-12-04`, with the em dash the files use.
+RELEASE = re.compile(r"^## \[(?P<version>\d[^\]]*)\](?: — \S+)?\s*$", re.MULTILINE)
 # A `##` or `#` heading ends a section; `###` and deeper are part of it.
 BOUNDARY = re.compile(r"^#{1,2} ", re.MULTILINE)
 
 
 def sections() -> dict[tuple[str, str], str]:
-    """Every release section the package changelogs carry, keyed by published id and version."""
+    """Every release section the package changelogs carry, keyed by the package directory and version."""
     found = {}
     for path in sorted(SRC.glob("*/CHANGELOG.md")):
         text = path.read_text(encoding="utf-8")
@@ -58,7 +54,7 @@ def sections() -> dict[tuple[str, str], str]:
             start = match.end()
             nxt = BOUNDARY.search(text, start)
             body = text[start:nxt.start() if nxt else len(text)].strip()
-            found[(match.group("as") or path.parent.name, match.group("version"))] = body
+            found[(path.parent.name, match.group("version"))] = body
     return found
 
 
@@ -83,9 +79,8 @@ def main() -> int:
     package, version = args
     body = found.get((package, version))
     if body is None:
-        home = package.replace("DataNet.", "Lodestar.", 1)
         print(
-            f"src/{home}/CHANGELOG.md carries no `## [{version}]` section. The release notes are "
+            f"src/{package}/CHANGELOG.md carries no `## [{version}]` section. The release notes are "
             "the changelog entry, so write it before tagging -- CONTRIBUTING.md's definition of "
             "done, item 7.", file=sys.stderr)
         return 1

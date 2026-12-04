@@ -4,14 +4,13 @@
     Lodestar.Stats owns its version here, independently of the other packages
     (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.1.0 is this package's first release. It releases on its own schedule
-    rather than matching the others: it depends on Lodestar.Abstractions alone,
-    and Lodestar.Stats.Regression, Lodestar.Stats.TimeSeries, Lodestar.Survival
-    and Lodestar.Preprocessing depend on it
-    (tools/check_nuspec_dependencies.py holds the edges).
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarStatsVersion>0.5.1</LodestarStatsVersion>
+    <LodestarStatsVersion>1.0.0</LodestarStatsVersion>
   </PropertyGroup>
 
 </Project>

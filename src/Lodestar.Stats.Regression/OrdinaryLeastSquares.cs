@@ -1,9 +1,5 @@
 using Lodestar.Stats.Regression.Internal;
 
-// CS0618: FisherSf is the F tail's name in the published Lodestar.Stats this package builds against, obsolete in the
-// working tree (#1217); the call moves to FisherSnedecorSf with the floor.
-#pragma warning disable CS0618
-
 namespace Lodestar.Stats.Regression;
 
 /// <summary>
@@ -313,7 +309,7 @@ public static class OrdinaryLeastSquares
             // Rank zero, an exact fit's zero covariance, leaves no numerator degree of freedom to read a tail on.
             FPValue = numeratorDegreesOfFreedom < 1
                 ? double.NaN
-                : single ?? Distributions.FisherSf(fStatistic, numeratorDegreesOfFreedom, denominatorDegreesOfFreedom),
+                : single ?? Distributions.FisherSnedecorSf(fStatistic, numeratorDegreesOfFreedom, denominatorDegreesOfFreedom),
             FNumeratorDegreesOfFreedom = numeratorDegreesOfFreedom,
             ResidualDegreesOfFreedom = residualDegreesOfFreedom,
             ResidualStandardError = residualStandardError,

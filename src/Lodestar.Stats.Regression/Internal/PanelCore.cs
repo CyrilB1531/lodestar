@@ -1,10 +1,6 @@
 using System.Buffers;
 using Lodestar.Stats.Regression.Panel;
 
-// CS0618: FisherSf is the F tail's name in the published Lodestar.Stats this package builds against, obsolete in the
-// working tree (#1217); the call moves to FisherSnedecorSf with the floor.
-#pragma warning disable CS0618
-
 namespace Lodestar.Stats.Regression.Internal;
 
 /// <summary>One panel regression as estimated: the rows it ran on, its estimates and what the summary adds for it.</summary>
@@ -366,7 +362,7 @@ internal static class PanelCore
         double[] pooled = Residuals(y, x, k, LeastSquares(x, y, k));
         double rss = Dot(residuals, residuals);
         double statistic = ((Dot(pooled, pooled) - rss) / numeratorDf) / (rss / residualDf);
-        return new WaldTest(statistic, Distributions.FisherSf(statistic, numeratorDf, residualDf), numeratorDf, residualDf);
+        return new WaldTest(statistic, Distributions.FisherSnedecorSf(statistic, numeratorDf, residualDf), numeratorDf, residualDf);
     }
 
     /// <summary>

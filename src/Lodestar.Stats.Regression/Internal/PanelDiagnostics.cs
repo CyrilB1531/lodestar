@@ -1,9 +1,5 @@
 using Lodestar.Stats.Regression.Panel;
 
-// CS0618: FisherSf is the F tail's name in the published Lodestar.Stats this package builds against, obsolete in the
-// working tree (#1217); the call moves to FisherSnedecorSf with the floor.
-#pragma warning disable CS0618
-
 namespace Lodestar.Stats.Regression.Internal;
 
 /// <summary>Turns a panel fit into the table <c>linearmodels</c> reports.</summary>
@@ -218,7 +214,7 @@ internal static class PanelDiagnostics
 
         double rss = PanelCore.Dot(fit.Residuals, fit.Residuals);
         double statistic = (total - rss) / numeratorDf / (rss / df);
-        return new WaldTest(statistic, Distributions.FisherSf(statistic, numeratorDf, df), numeratorDf, df);
+        return new WaldTest(statistic, Distributions.FisherSnedecorSf(statistic, numeratorDf, df), numeratorDf, df);
     }
 
     /// <summary>The same test as a Wald test under the chosen covariance: an F when debiased, else a χ².</summary>
@@ -262,7 +258,7 @@ internal static class PanelDiagnostics
         (double High, double Low) held = fit.HeldVariances is { } variances && m == 1 ? variances[tested[0]] : (block[0], 0.0);
         double? single = m == 1 ? CoefficientTail.OneRestriction(b[0], held.High, held.Low, Math.Sqrt(block[0]), statistic, debiased, df) : null;
         return debiased
-            ? new WaldTest(statistic / m, single ?? Distributions.FisherSf(statistic / m, m, df), m, df)
+            ? new WaldTest(statistic / m, single ?? Distributions.FisherSnedecorSf(statistic / m, m, df), m, df)
             : new WaldTest(statistic, single ?? Distributions.ChiSquaredSf(statistic, m), m, null);
     }
 

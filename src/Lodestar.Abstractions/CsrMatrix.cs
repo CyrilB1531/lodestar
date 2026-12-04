@@ -86,8 +86,8 @@ public sealed class CsrMatrix
     /// <exception cref="ArgumentException">The array lengths disagree with each other or with <paramref name="rowCount"/>.</exception>
     /// <remarks>
     /// Unvalidated: decreasing row pointers or an out-of-range column are not refused, and surface
-    /// later as a wrong product or an index error; only the null and length checks run. Public
-    /// since 0.2.0, which grants no <c>InternalsVisibleTo</c> (decision 0003, epoch 3).
+    /// later as a wrong product or an index error; only the null and length checks run. Public,
+    /// because this package grants no <c>InternalsVisibleTo</c> (decision 0003, epoch 3).
     /// </remarks>
     public static CsrMatrix CreateUnchecked(int rowCount, int columnCount, double[] values, int[] columnIndices, int[] rowPointers) =>
         new(rowCount, columnCount, values, columnIndices, rowPointers, validate: false);

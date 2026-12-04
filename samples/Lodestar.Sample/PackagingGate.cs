@@ -66,9 +66,6 @@ internal static class PackagingGate
     /// </summary>
     private static readonly Dictionary<string, string> Excluded = new(StringComparer.Ordinal)
     {
-        ["Lodestar.Stats.Distributions.FisherSf"] =
-            "an obsolete binary shim for packages compiled against 0.5.0; calling it here would only earn CS0618 "
-            + "for a name the sample must not teach (#1217)",
         ["Lodestar.Onnx.OnnxTextEmbedder"] =
             "constructing it loads an ONNX model, and model weights are never committed "
             + "(CONTRIBUTING.md); CONTRIBUTING.md's Definition of done already records that the sample stops at the tokenizer",

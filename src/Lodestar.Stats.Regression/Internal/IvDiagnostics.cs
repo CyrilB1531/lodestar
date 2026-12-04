@@ -1,9 +1,5 @@
 using Lodestar.Stats.Regression.Instrumental;
 
-// CS0618: FisherSf is the F tail's name in the published Lodestar.Stats this package builds against, obsolete in the
-// working tree (#1217); the call moves to FisherSnedecorSf with the floor.
-#pragma warning disable CS0618
-
 namespace Lodestar.Stats.Regression.Internal;
 
 /// <summary>Turns an instrumental-variables fit into the table <c>linearmodels</c> reports, diagnostics included.</summary>
@@ -105,7 +101,7 @@ internal static class IvDiagnostics
             ? CoefficientTail.OneRestriction(fit.Coefficients[tested[0]], fit.Covariance[(tested[0] * k) + tested[0]], statistic, debiased, residualDf)
             : null;
         return debiased
-            ? new WaldTest(statistic / df, single ?? Distributions.FisherSf(statistic / df, df, residualDf), df, residualDf)
+            ? new WaldTest(statistic / df, single ?? Distributions.FisherSnedecorSf(statistic / df, df, residualDf), df, residualDf)
             : new WaldTest(statistic, single ?? Distributions.ChiSquaredSf(statistic, df), df, null);
     }
 
@@ -170,7 +166,7 @@ internal static class IvDiagnostics
         return unadjusted
             ? new WaldTest(
                 statistic / instrumentCount,
-                single ?? Distributions.FisherSf(statistic / instrumentCount, instrumentCount, n - l),
+                single ?? Distributions.FisherSnedecorSf(statistic / instrumentCount, instrumentCount, n - l),
                 instrumentCount,
                 n - l)
             : new WaldTest(statistic, single ?? Distributions.ChiSquaredSf(statistic, instrumentCount), instrumentCount, null);

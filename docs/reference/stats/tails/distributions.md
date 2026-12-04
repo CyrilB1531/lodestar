@@ -56,7 +56,6 @@ the [distributions index](../tails.md).
 | [`Distributions.FisherSnedecorPdf`](distributions-fishersnedecorpdf.md) | The *F* density. |
 | [`Distributions.FisherSnedecorQuantile`](distributions-fishersnedecorquantile.md) | The value an *F* falls below with a given probability. |
 | [`Distributions.FisherSnedecorSf`](distributions-fishersnedecorsf.md) | The upper tail of the *F* distribution. |
-| [`Distributions.FisherSf`](distributions-fishersf.md) | Its former name, obsolete, kept for binaries compiled against 0.5.0. |
 | [`Distributions.NormalCdf`](distributions-normalcdf.md) | The lower tail of the standard normal. |
 | [`Distributions.NormalIsf`](distributions-normalisf.md) | The inverse of the standard normal's upper tail. |
 | [`Distributions.NormalPdf`](distributions-normalpdf.md) | The standard normal density. |

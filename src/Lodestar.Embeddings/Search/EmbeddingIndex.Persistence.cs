@@ -30,8 +30,8 @@ public sealed partial class EmbeddingIndex
     /// <param name="destination">The stream to write to. Flushed but never disposed — the caller owns it.</param>
     /// <exception cref="InvalidDataException">A vector holds a non-finite component.</exception>
     /// <exception cref="InvalidOperationException">The vector block, base64-encoded, is longer than the one array a load decodes it into.</exception>
-    /// <exception cref="ArgumentException"><paramref name="destination"/> cannot be written to, refused before the vectors and ids are checked, as 0.8.0 refused it (#1641); or an id is beyond what the JSON writer can write, refused before anything is written with the writer's own exception, as 0.8.0 raised it (#1646).</exception>
-    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, as 0.8.0 raised it, before anything is written (#1646).</exception>
+    /// <exception cref="ArgumentException"><paramref name="destination"/> cannot be written to, refused before the vectors and ids are checked (#1641); or an id is beyond what the JSON writer can write, refused before anything is written with the writer's own exception (#1646).</exception>
+    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, before anything is written (#1646).</exception>
     /// <exception cref="ArgumentNullException"><paramref name="destination"/> is null.</exception>
     public void Save(Stream destination)
     {
@@ -46,8 +46,8 @@ public sealed partial class EmbeddingIndex
     /// <param name="path">The file to write. UTF-8 without a byte-order mark.</param>
     /// <exception cref="InvalidDataException">A vector holds a non-finite component.</exception>
     /// <exception cref="InvalidOperationException">The vector block, base64-encoded, is longer than the one array a load decodes it into.</exception>
-    /// <exception cref="ArgumentException">An id is beyond what the JSON writer can write: the writer's own exception, as 0.8.0 raised it (#1646).</exception>
-    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, as 0.8.0 raised it, before anything is written (#1646).</exception>
+    /// <exception cref="ArgumentException">An id is beyond what the JSON writer can write: the writer's own exception (#1646).</exception>
+    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, before anything is written (#1646).</exception>
     /// <exception cref="IOException">The file cannot be written.</exception>
     /// <exception cref="ArgumentNullException"><paramref name="path"/> is null.</exception>
     public void Save(string path)
@@ -70,8 +70,8 @@ public sealed partial class EmbeddingIndex
     /// <exception cref="InvalidDataException">A vector holds a non-finite component.</exception>
     /// <exception cref="InvalidOperationException">The vector block, base64-encoded, is longer than the one array a load decodes it into.</exception>
     /// <exception cref="OperationCanceledException"><paramref name="cancellationToken"/> was cancelled.</exception>
-    /// <exception cref="ArgumentException"><paramref name="destination"/> cannot be written to, refused before the vectors and ids are checked, as 0.8.0 refused it (#1641); or an id is beyond what the JSON writer can write, refused before anything is written with the writer's own exception, as 0.8.0 raised it (#1646).</exception>
-    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, as 0.8.0 raised it, before anything is written (#1646).</exception>
+    /// <exception cref="ArgumentException"><paramref name="destination"/> cannot be written to, refused before the vectors and ids are checked (#1641); or an id is beyond what the JSON writer can write, refused before anything is written with the writer's own exception (#1646).</exception>
+    /// <exception cref="IndexOutOfRangeException">A string whose escaped form passes the JSON writer's buffer: the writer's own exception, before anything is written (#1646).</exception>
     /// <exception cref="ArgumentNullException"><paramref name="destination"/> is null.</exception>
     public Task SaveAsync(Stream destination, CancellationToken cancellationToken = default) =>
         ArtifactIo.SaveWithBlockAsync(

@@ -144,8 +144,7 @@ given:
   package's own `## [Unreleased]` is a note rather than a failure, because a commit touching only XML comments owes the
   changelog nothing and nothing here can tell the two apart.
 - `changelog_section.py` prints the `## [<Version>]` section of `src/<Package>/CHANGELOG.md`
-  for one package release (a `DataNet.*` release is found in its Lodestar file), which is
-  what `release.yml` hands to `gh release create` as the Release body. A missing section is an
+  for one package release, which is what `release.yml` hands to `gh release create` as the Release body. A missing section is an
   error rather than an empty body: CONTRIBUTING.md makes the entry item 7 of the definition of
   done and says nothing gates it, so this is that gate. `--list` prints every release the
   package changelogs carry, which is what the #626 backfill read.

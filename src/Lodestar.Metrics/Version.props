@@ -4,13 +4,13 @@
     Lodestar.Metrics owns its version here, independently of the other packages
     (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.1.0 shipped on 2026-08-14, this package's first release. It creates no
-    inter-package edge — nothing depends on it and it depends on nothing — so
-    unlike Lodestar.Text it releases on its own schedule, which is why its number
-    trails the other three rather than matching them.
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarMetricsVersion>0.4.1</LodestarMetricsVersion>
+    <LodestarMetricsVersion>1.0.0</LodestarMetricsVersion>
   </PropertyGroup>
 
 </Project>
