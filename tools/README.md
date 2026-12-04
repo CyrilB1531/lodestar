@@ -168,8 +168,9 @@ given:
 - `check_adr_immutable.py` refuses a pull request that touches a
   `docs/decisions/` ADR that already existed at its base commit, addition
   included — an accepted decision is never edited, only amended by a new one.
-  One exception, tools/regen_adr_index.py: a YAML frontmatter block inserted above the title
-  with the body below it byte-identical. Not part of the pre-commit set above: it
+  Two exceptions: a YAML frontmatter block inserted above the title with the body
+  below it byte-identical (tools/regen_adr_index.py), and a diff that raises
+  `docs/decisions/.numbering-epoch`, which may rewrite records in place. Not part of the pre-commit set above: it
   needs the pull request's own base commit, not something a commit made before one
   exists can name.
 - `check_adr_frontmatter.py`, `check_adr_index_sync.py` and
@@ -1175,7 +1176,10 @@ python3 tools/check_adr_index_is_cited.py
 - `check_adr_frontmatter.py` refuses a record whose block is missing, unreadable,
   missing one of `status`, `supersedes`, `amends` or `applies`, carrying a key that
   is none of those, disagreeing with the first word of its own `**Status:**` line,
-  or naming a decision that does not exist or is itself.
+  or naming a decision that does not exist or is itself. It also refuses a record
+  under a number `docs/decisions/.numbering-epoch` retires for its own epoch
+  (`retired in epoch 4: 0008-0011`, the four epoch 4 deleted, [#1603](https://github.com/CyrilB1531/lodestar/issues/1603)),
+  so a citation made before the deletion never resolves to another record.
 - `check_adr_index_sync.py` regenerates in memory and compares the **whole text**
   against what is committed, printing the first lines that differ. The emitter is
   deterministic, so any difference at all means the file was hand-edited or a new

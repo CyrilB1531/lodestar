@@ -125,7 +125,7 @@ public sealed record PearsonResult(double Statistic, double PValue)
                 nameof(level), level, "The confidence level must lie strictly inside (0, 1).");
         }
 
-        // Below two pairs there is no correlation to bound, NaN as decision 0010 rules; from two to three, or a record built
+        // Below two pairs there is no correlation to bound, NaN as decision 0007 rules; from two to three, or a record built
         // without a count, no standard error, and the whole range as scipy answers it. Past that a NaN reaches the bound alone.
         if (N is 0 or 1)
         {

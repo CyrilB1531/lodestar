@@ -9,9 +9,7 @@ log-likelihood, and the four information criteria.
 [Decision 0004](../../decisions/0004-what-is-written-here-and-what-is-delegated.md) records
 the reading of ARIMA, SARIMAX, VAR and state space. The likelihood-fitted three do not reproduce their own answer at the tolerance
 every corpus here is held to; the VAR is least squares on the stacked lags, which `numpy.linalg.lstsq` matches at a
-relative gap of `0.0`, so it could be written, and is
-([decision 0011](../../decisions/0011-vector-autoregression-instrumental-variables-and-panel-regression-are-written-here.md)
-amends `0004`'s row to say so). Forecasting stays delegated to `Microsoft.ML.TimeSeries` ([decision 0004](../../decisions/0004-what-is-written-here-and-what-is-delegated.md)).
+relative gap of `0.0`, so it could be written, and is. The same record delegates forecasting to `Microsoft.ML.TimeSeries`.
 
 ## Types
 

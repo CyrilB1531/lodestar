@@ -3,7 +3,7 @@ using Xunit;
 
 namespace Lodestar.Stats.Tests;
 
-/// <summary>Degenerate inputs the Review B after #1702 found answered or refused unlike their reference (decision 0010).</summary>
+/// <summary>Degenerate inputs the Review B after #1702 found answered or refused unlike their reference (decision 0007).</summary>
 public sealed class DegenerateInputEdgeTests
 {
     [Theory]
@@ -118,7 +118,7 @@ public sealed class DegenerateInputEdgeTests
     [Fact]
     public void Bartlett_and_Friedman_answer_NaN_where_their_statistic_is_undefined()
     {
-        // A group of one has no variance, and no block leaves Friedman's Q 0/0: NaN, given or left by omission (decision 0010).
+        // A group of one has no variance, and no block leaves Friedman's Q 0/0: NaN, given or left by omission (decision 0007).
         foreach (TestResult result in new[]
         {
             Bartlett.Test([1.0], [1.0, 2.0, 3.0]),
@@ -187,7 +187,7 @@ public sealed class DegenerateInputEdgeTests
     [Fact]
     public void An_undefined_Pearson_correlation_has_no_interval()
     {
-        // Below two pairs r is NaN (decision 0010), and so is its interval, where the whole range read as one.
+        // Below two pairs r is NaN (decision 0007), and so is its interval, where the whole range read as one.
         (double low, double high) = Pearson.Test([1.0], [2.0]).ConfidenceInterval();
         Assert.True(double.IsNaN(low) && double.IsNaN(high));
     }
@@ -239,7 +239,7 @@ public sealed class DegenerateInputEdgeTests
         Assert.Equal(1.0, KolmogorovSmirnov.TwoSample([1.5], [1.5]).PValue);
 
         // Every Fligner deviation tied leaves the scores no variance, 0/0: scipy's rounding read NaN for the first and 12 for
-        // the second, this read 15 for the first (decision 0010).
+        // the second, this read 15 for the first (decision 0007).
         TestResult constant = Fligner.Test([5.0, 5.0, 5.0, 5.0], [5.0, 5.0, 5.0, 5.0]);
         Assert.True(double.IsNaN(constant.Statistic) && double.IsNaN(constant.PValue));
         Assert.True(double.IsNaN(Fligner.Test([5.0, 5.0, 5.0, 5.0], [0.0, 0.0, 0.0]).PValue));
@@ -273,7 +273,7 @@ public sealed class DegenerateInputEdgeTests
         Assert.Equal((0.0, 1.0, 0), (row.Statistic, row.PValue, row.DegreesOfFreedom));
         Assert.Equal(0, ChiSquared.Contingency([[2.5], [1.5]]).DegreesOfFreedom);
         Assert.True(double.IsNaN(ChiSquared.Contingency([[0.0, 2.0]]).PValue));
-        // A zero total answers first: a row of zeros is 0/0 throughout (decision 0010), where scipy's zero test misses it.
+        // A zero total answers first: a row of zeros is 0/0 throughout (decision 0007), where scipy's zero test misses it.
         Assert.True(double.IsNaN(ChiSquared.Contingency([[0.0, 0.0]]).PValue));
         Assert.Equal(new TestResult(4.5, 1.0), MannWhitney.Test([1.0, 1.0, 1.0], [1.0, 1.0, 1.0], Alternative.Less));
 

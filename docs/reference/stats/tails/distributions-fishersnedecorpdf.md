@@ -9,7 +9,7 @@ public static double FisherSnedecorPdf(double f, double numeratorDf, double deno
 ```
 
 **Parameters** — `f` is the point; below zero the density is zero, `NaN` answers `NaN`, and `+∞` answers zero, the density's limit at every numerator, where scipy's formula forms
-`∞/∞` past two and answers `NaN` ([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md)). `numeratorDf` and `denominatorDf` are the two degrees of freedom, each of which must be positive and finite.
+`∞/∞` past two and answers `NaN` ([decision 0007](../../../decisions/0007-the-deliberate-divergences.md)). `numeratorDf` and `denominatorDf` are the two degrees of freedom, each of which must be positive and finite.
 
 **Returns** — `scipy.stats.f.pdf(f, dfn, dfd)`.
 

@@ -19,7 +19,7 @@ only, so asking for it on any other shape changes nothing — the same rule
 
 **Exceptions** — `ArgumentException` when `table` is empty, ragged, or holds a negative, infinite
 or NaN count. A zero row or column total makes an expectation zero, which the statistic divides
-by: both numbers are `NaN` ([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md)). Unlike every other family in this package, a NaN or
+by: both numbers are `NaN` ([decision 0007](../../../decisions/0007-the-deliberate-divergences.md)). Unlike every other family in this package, a NaN or
 an infinite cell here is refused rather than propagated: a contingency table's cells are counts,
 not measurements, and the expected-frequency table divides by their marginals. Finite cells whose marginals
 overflow answer `NaN` for both in a table of two rows and two columns or more, where scipy answers

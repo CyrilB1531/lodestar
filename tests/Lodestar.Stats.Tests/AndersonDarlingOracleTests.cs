@@ -72,7 +72,7 @@ public sealed class AndersonDarlingOracleTests
             Assert.Equal(5, result.CriticalValues.Length);
         }
 
-        // An empty sample fits nothing: NaN, critical values NaN in step with the levels (decision 0010), where this threw.
+        // An empty sample fits nothing: NaN, critical values NaN in step with the levels (decision 0007), where this threw.
         AndersonResult empty = AndersonDarling.Test([]);
         Assert.True(double.IsNaN(empty.Statistic) && double.IsNaN(empty.PValue));
         Assert.Equal(empty.SignificanceLevels.Length, empty.CriticalValues.Length);

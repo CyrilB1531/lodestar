@@ -6,17 +6,20 @@ applies: []
 ---
 # 0006 — The stemmers' references
 
-**Status:** accepted · **Date:** 2026-09-20
+**Status:** accepted · **Date:** 2026-12-03
 
 ## Context
 
-`Lodestar.Text.Stemming` ships sixteen stemmers: the Porter algorithm of 1980 and
-fifteen Snowball languages. Each is an original implementation of a published
-algorithm — never a transcription of a reference implementation, which `0003`
-forbids — and each is proven by a corpus in `tests/oracles/` frozen from a Python
-library and compared exactly. Which library, and what happens when that library and
-the published description disagree, is one question asked sixteen times, and eight
-records answered it one language at a time.
+A stemmer in `Lodestar.Text.Stemming` — the Porter algorithm of 1980, or a Snowball
+language — is an original implementation of a published algorithm, never a
+transcription of a reference implementation, which
+[decision 0002](0002-provenance-and-the-allowed-references.md) forbids, and is proven by a
+corpus in `tests/oracles/` frozen from a Python library and compared exactly. Which
+library, and what happens when that library and the published description disagree, is
+one question asked once per language, and eight records of the first numbering answered
+it one language at a time. A bare four-digit number names a record of the first numbering, which reads at
+`git show 53af23c2:docs/decisions/`; a record of this numbering is always cited as a linked
+*decision NNNN*.
 
 The published description and the reference implementation part on four kinds of
 difference, and the eight records resolve them in three different directions.
@@ -38,7 +41,7 @@ halves a final `ъ` and a cut inside `ц` emits `отт^`, which is not a Cyrill
 refreshed in only some branches, which parts from a region read off the current word
 on 35 of 30 252 swept forms and on no Romanian word (`0092`). Neither is followed:
 matching them means porting the reference implementation rather than the algorithm,
-which is the line `0003` draws.
+which is the line [decision 0002](0002-provenance-and-the-allowed-references.md) draws.
 
 **The reference is missing part of the algorithm.** `nltk`'s Hungarian omits `ő` and
 `ű` from its vowel set and `től`, `ről`, `ből` from step 2, so `nő`/`nők` and
@@ -57,7 +60,7 @@ reproduce it (`0094`).
 
 **A stemmer is oracled by `nltk`, whose rule tables win over the published
 description where the two part but whose internal representation does not; the oracle
-moves to `snowballstemmer` 3.1.1 only where `nltk` is not an implementation of the
+moves to `snowballstemmer` only where `nltk` is not an implementation of the
 current algorithm — a letter class missing, a superseded revision, or a stemmer that
 is not a pure function — and that move is decided per language on measured evidence,
 never once for the package.**
@@ -66,34 +69,33 @@ Which reference a corpus froze is readable from the corpus: every
 `tests/oracles/snowball_*.json` carries the library and its version in its metadata,
 and `docs/equivalence.md` names the same call in the language's row.
 
-| language | reference, as the corpus names it | what the choice settles | from |
+| language | reference | what the choice settles | from |
 | --- | --- | --- | --- |
-| Arabic | `snowballstemmer` 3.1.1 | `nltk`'s Arabic is stateful across calls, carries rules the description has not and omits two it states; the same record puts `ArabicSnowballStemmer` outside `SnowballWorkerBase`, the algorithm using neither R1 nor R2 | `0094` |
-| Danish | `nltk` 3.10.3 | R1 is set the standard way and floored at three, with no apostrophe clause; the six apostrophe words are in the corpus so the divergence is pinned | `0087` |
-| Dutch | `nltk` 3.10.3 | no recorded divergence — the default | — |
-| English (Porter2) | `nltk` 3.10.3 | no recorded divergence — the default | — |
-| English (Porter 1980) | `nltk` 3.10.3, `mode=ORIGINAL_ALGORITHM` | no recorded divergence — the default, and the one non-Snowball stemmer | — |
-| Finnish | `nltk` 3.10.3 | a failed condition ends step 3's search, except on the four genitive spellings; constructed forms pin the boundary from both sides | `0090` |
-| French | `snowballstemmer` 3.1.1 | `nltk` is an older revision with region artefacts; the class is named for Snowball, so it implements Snowball | `0145` |
-| German | `nltk` 3.10.3 | no recorded divergence — the default | — |
-| Hungarian | `snowballstemmer` 3.1.1 | `nltk` omits `ő`, `ű` and three step 2 suffixes, which is a letter class rather than a rule | `0091` |
-| Italian | `nltk` 3.10.3 | `enza`/`enze` become `te`, not `ente` — the record that set the rule the others lean on | `0008` |
-| Norwegian | `nltk` 3.10.3 | no recorded divergence — Bokmål, `nltk`'s `norwegian`; Nynorsk is out of scope | — |
-| Portuguese | `nltk` 3.10.3 | no recorded divergence — the default | — |
-| Romanian | `nltk` 3.10.3 | the suffix tables carry the cedilla `ş`/`ţ` the description writes, and the regions are read off the word rather than off `nltk`'s stale copies | `0092` |
-| Russian | `nltk` 3.10.3 | the `ующая` hole in the ending table is reproduced; step 4 runs on Cyrillic letters, so `подъём` keeps its `ъ`; `ё` folds to `е` and the scan is over UTF-16 units | `0086` |
-| Spanish | `nltk` 3.10.3 | no recorded divergence — the default | — |
-| Swedish | `nltk` 3.10.3 | no recorded divergence — the default | — |
+| Arabic | `snowballstemmer` | `nltk`'s Arabic is stateful across calls, carries rules the description has not and omits two it states | `0094` |
+| Danish | `nltk` | R1 is set the standard way and floored at three, with no apostrophe clause; the six apostrophe words are in the corpus so the divergence is pinned | `0087` |
+| Dutch | `nltk` | no recorded divergence — the default | — |
+| English (Porter2) | `nltk` | no recorded divergence — the default | — |
+| English (Porter 1980) | `nltk`, `mode=ORIGINAL_ALGORITHM` | no recorded divergence — the default, and the one non-Snowball stemmer | — |
+| Finnish | `nltk` | a failed condition ends step 3's search, except on the four genitive spellings; constructed forms pin the boundary from both sides | `0090` |
+| French | `snowballstemmer` | `nltk` is an older revision with region artefacts; the class is named for Snowball, so it implements Snowball | `0145` |
+| German | `nltk` | no recorded divergence — the default | — |
+| Hungarian | `snowballstemmer` | `nltk` omits `ő`, `ű` and three step 2 suffixes, which is a letter class rather than a rule | `0091` |
+| Italian | `nltk` | `enza`/`enze` become `te`, not `ente` — the record that set the rule the others lean on | `0008` |
+| Norwegian | `nltk` | no recorded divergence — Bokmål, `nltk`'s `norwegian`; Nynorsk is out of scope | — |
+| Portuguese | `nltk` | no recorded divergence — the default | — |
+| Romanian | `nltk` | the suffix tables carry the cedilla `ş`/`ţ` the description writes, and the regions are read off the word rather than off `nltk`'s stale copies | `0092` |
+| Russian | `nltk` | the `ующая` hole in the ending table is reproduced; step 4 runs on Cyrillic letters, so `подъём` keeps its `ъ`; `ё` folds to `е` and the scan is over UTF-16 units | `0086` |
+| Spanish | `nltk` | no recorded divergence — the default | — |
+| Swedish | `nltk` | no recorded divergence — the default | — |
 
-Thirteen corpora are frozen from `nltk`, three from `snowballstemmer`. The three
-exceptions are all languages added late; no corpus that began on `nltk` and agreed
-with it has been moved.
+A corpus that agrees with `nltk` is not moved to `snowballstemmer` for uniformity: the
+move needs one of the three conditions above, measured.
 
 ## Consequences
 
-- `tools/requirements.txt` pins both references, `nltk==3.10.3` and
-  `snowballstemmer==3.1.1`. The second is a leaf with no dependencies of its own, so
-  three languages cost the resolved graph one package.
+- `tools/requirements.txt` pins both references. `snowballstemmer` is a leaf with no
+  dependencies of its own, so the languages that move to it cost the resolved graph one
+  package.
 - Four stems look wrong read as their own language and are right as parity:
   `esistenza` → `esistt`, `pc'er` → `pc'er`, `ihmisiin` → `ihmis`, `рискующая` →
   `рискующ`. So does a Romanian word typed with the modern `ș`/`ț`, which matches only
@@ -106,7 +108,5 @@ with it has been moved.
   `Oracles are reproducible` job reports it. The decision is then revisited — the
   named condition deleted — rather than the corpus quietly regenerated.
 - The eight records disagree on one number. `0086`, `0087`, `0090`, `0091` and `0092`
-  measured against `nltk` 3.10.1; `0145` and every corpus metadata block name
-  `nltk` 3.10.3, which is what `tools/requirements.txt` pins. The pin moved after the
-  first five were written and no oracle changed, so the measurements stand; 3.10.3 is
-  the version in force.
+  measured against `nltk` 3.10.1; `0145` names `nltk` 3.10.3. The pin moved after the
+  first five were written and no oracle changed, so the measurements stand.

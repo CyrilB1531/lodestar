@@ -4,7 +4,7 @@ using Xunit;
 namespace Lodestar.Preprocessing.Tests;
 
 /// <summary>Replays <c>sklearn.model_selection</c> over <c>tests/oracles/preprocessing_splitters_seeded.json</c> (#1157).</summary>
-/// <remarks>Compared exactly, index for index, with scikit-learn's own <c>random_state</c> passed in (decision 0008).</remarks>
+/// <remarks>Compared exactly, index for index, with scikit-learn's own <c>random_state</c> passed in (decision 0004).</remarks>
 public sealed class SeededSplittersOracleTests
 {
     [Fact]

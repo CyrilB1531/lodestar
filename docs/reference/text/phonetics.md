@@ -36,9 +36,11 @@ countable rather than a matter of reputation:
 | [`Soundex`](phonetics/soundex.md) | one letter and three digits, always 4 characters | 347 | **101** |
 | [`Nysiis`](phonetics/nysiis.md) | letters, 1 to 11 characters | 395 | **13** |
 
-[`Metaphone`](phonetics/metaphone.md) sits between them and is measured on its own corpus of 123
-real words — 117 distinct codes, 1 to 6 characters — for the reason
-[decision 0005](../../decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md) gives.
+[`Metaphone`](phonetics/metaphone.md) sits between them and is measured on its own corpus of 130
+real words — 123 distinct codes, 1 to 6 characters — because those names cover its rules; what
+bounds the parity claim is the differential test over every input that
+[decision 0005](../../decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md)
+records.
 
 **That column is the whole trade-off.** Soundex merges aggressively, so it finds spellings you did
 not think of and also returns names that have nothing to do with the query. NYSIIS barely merges
@@ -100,5 +102,5 @@ is usually the one that matters.
 - [Python → C# equivalence](../../equivalence.md) — the `jellyfish` call each of these replaces.
 - [`Fuzz.Ratio`](../fuzzy/matching/fuzz-ratio.md) — the other way to decide two names match, on
   spelling rather than sound.
-- [`decisions/0005`](../../decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md) — why Metaphone is pinned on real
-  words only.
+- [`decisions/0005`](../../decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md) — why the encoders follow
+  jellyfish on every input, real words or not.

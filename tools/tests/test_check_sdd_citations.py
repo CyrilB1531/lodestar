@@ -69,12 +69,11 @@ def test_the_specs_and_the_vendored_skills_describe_the_workspace_and_are_exempt
     assert _tree(tmp_path, files) == []
 
 
-def test_adr_0082_is_exempt_and_a_new_record_is_not(tmp_path):
-    files = {
-        "docs/decisions/0002-provenance-and-the-allowed-references.md": WORKSPACE,
-        "docs/decisions/0200-a-later-decision.md": WORKSPACE,
-    }
-    assert _tree(tmp_path, files) == ["docs/decisions/0200-a-later-decision.md:1: .superpowers/sdd"]
+def test_a_decision_record_is_not_exempt(tmp_path):
+    # Epoch 4 (#1603) rewrote 0002 without the report it cited, so no record is exempt any more.
+    files = {"docs/decisions/0002-provenance-and-the-allowed-references.md": WORKSPACE}
+    assert _tree(tmp_path, files) == [
+        "docs/decisions/0002-provenance-and-the-allowed-references.md:1: .superpowers/sdd"]
 
 
 def test_every_exempt_file_still_exists():

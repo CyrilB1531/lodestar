@@ -331,14 +331,14 @@ public static class Distributions
     /// <param name="f">The point; below the support the density is zero, and <c>NaN</c> answers <c>NaN</c>.</param>
     /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
     /// <param name="denominatorDf">Denominator degrees of freedom; must be positive and finite.</param>
-    /// <returns><c>scipy.stats.f.pdf(f, dfn, dfd)</c>, and zero at <c>+∞</c>, the density's limit (decision 0010).</returns>
+    /// <returns><c>scipy.stats.f.pdf(f, dfn, dfd)</c>, and zero at <c>+∞</c>, the density's limit (decision 0007).</returns>
     /// <exception cref="ArgumentOutOfRangeException">Either degrees-of-freedom argument is not positive.</exception>
     public static double FisherSnedecorPdf(double f, double numeratorDf, double denominatorDf)
     {
         RequirePositiveDfs(numeratorDf, denominatorDf);
 
         // At +∞ the density's limit is zero at every df; scipy's NaN past a numerator of two is its formula forming ∞/∞
-        // (decision 0010).
+        // (decision 0007).
         return Densities.Fisher(f, numeratorDf, denominatorDf);
     }
 
@@ -451,13 +451,13 @@ public static class Distributions
     /// <summary>The chi-squared density.</summary>
     /// <param name="x">The point; below the support the density is zero, and <c>NaN</c> answers <c>NaN</c>.</param>
     /// <param name="df">Degrees of freedom; must be positive and finite.</param>
-    /// <returns><c>scipy.stats.chi2.pdf(x, df)</c>, and zero at <c>+∞</c>, the density's limit (decision 0010).</returns>
+    /// <returns><c>scipy.stats.chi2.pdf(x, df)</c>, and zero at <c>+∞</c>, the density's limit (decision 0007).</returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="df"/> is not positive.</exception>
     public static double ChiSquaredPdf(double x, double df)
     {
         RequirePositive(df, nameof(df));
 
-        // At +∞ the density's limit is zero at every df; scipy's NaN past two is its formula forming ∞/∞ (decision 0010).
+        // At +∞ the density's limit is zero at every df; scipy's NaN past two is its formula forming ∞/∞ (decision 0007).
         return Densities.ChiSquared(x, df);
     }
 

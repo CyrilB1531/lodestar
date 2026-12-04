@@ -681,8 +681,8 @@ jobs:
   # workflow posted until its build merged into build-test (#857). This keeps the name and its
   # meaning, and it is the only required check that can speak for a job the ruleset does not name:
   # the packaging gate and the nuspec dependency guard moved into `sample` and `docs-snippets` with
-  # #1028, which left both outside the required contexts, so a pull request that broke ADR
-  # 0009's gate or added an external dependency to a core package had every required check green
+  # #1028, which left both outside the required contexts, so a pull request that broke the
+  # packaging gate or added an external dependency to a core package had every required check green
   # (#1055). Adding them to the ruleset would need a protection change; standing for them here does
   # not, and keeps one place that knows which skips are legitimate.
   analysis-gate:

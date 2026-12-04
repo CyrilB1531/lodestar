@@ -9,7 +9,7 @@ public static PearsonResult Test(ReadOnlySpan<double> x, ReadOnlySpan<double> y,
 ```
 
 **Parameters** — `x` and `y` are the two samples, of the same length; fewer than two pairs answer
-`NaN` for both ([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md));
+`NaN` for both ([decision 0007](../../../decisions/0007-the-deliberate-divergences.md));
 both spans are read, never modified. `alternative` says which tail the p-value covers.
 `nanPolicy` says what to do with a `NaN`, defaulting to [`NanPolicy.Propagate`](../nanpolicy.md);
 [`NanPolicy.Omit`](../nanpolicy.md) drops the pair, not the value, so the two samples stay

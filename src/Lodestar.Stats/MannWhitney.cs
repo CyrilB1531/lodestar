@@ -29,8 +29,8 @@ public static class MannWhitney
     private const long MaxExactProduct = 20_000;
 
     /// <summary>Compares two independent samples by their ranks.</summary>
-    /// <param name="x">The first sample; an empty one answers <c>NaN</c> (decision 0010).</param>
-    /// <param name="y">The second sample; an empty one answers <c>NaN</c> (decision 0010).</param>
+    /// <param name="x">The first sample; an empty one answers <c>NaN</c> (decision 0007).</param>
+    /// <param name="y">The second sample; an empty one answers <c>NaN</c> (decision 0007).</param>
     /// <param name="alternative">Which tail the p-value covers.</param>
     /// <param name="continuity">Whether the normal approximation gets the half-unit
     /// correction, ignored on the exact branch.</param>
@@ -40,7 +40,7 @@ public static class MannWhitney
     /// falls back to asymptotic rather than building the table -- it never throws.
     /// </param>
     /// <param name="nanPolicy">What to do with a <c>NaN</c> in either sample.</param>
-    /// <returns>U for the first sample, and the p-value; <c>NaN</c> for both where a sample is empty (decision 0010).</returns>
+    /// <returns>U for the first sample, and the p-value; <c>NaN</c> for both where a sample is empty (decision 0007).</returns>
     /// <exception cref="ArgumentException">
     /// When <paramref name="nanPolicy"/> is
     /// <see cref="NanPolicy.Raise"/> and either sample holds a <c>NaN</c>.
@@ -78,7 +78,7 @@ public static class MannWhitney
         ReadOnlySpan<double> left = NanFilter.Apply(x, nanPolicy, nameof(x));
         ReadOnlySpan<double> right = NanFilter.Apply(y, nanPolicy, nameof(y));
 
-        // An empty sample leaves U undefined, which Mann and Whitney's paper does not cover: NaN, as decision 0010 rules.
+        // An empty sample leaves U undefined, which Mann and Whitney's paper does not cover: NaN, as decision 0007 rules.
         if (left.Length == 0 || right.Length == 0)
         {
             return new TestResult(double.NaN, double.NaN);

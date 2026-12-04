@@ -140,3 +140,45 @@ def test_an_unreadable_list_is_reported_rather_than_raised(tmp_path):
 def test_the_real_corpus_is_clean():
     # The repository's own records, which is the only corpus that matters here.
     assert guard.findings() == []
+
+
+def test_a_retired_range_and_a_single_retired_number_are_both_read():
+    text = ("4\n# retired in epoch 4: 0001-0002 in a comment is prose\n"
+            "retired in epoch 4: 0008-0011\nretired in epoch 4: 0020\n")
+
+    assert guard.retired_numbers(text) == ({"0008", "0009", "0010", "0011", "0020"}, [])
+    assert guard.retired_numbers(None) == (set(), [])
+
+
+def test_a_retirement_holds_only_in_the_epoch_that_declared_it():
+    raised = "5\nretired in epoch 4: 0008-0011\n"
+
+    assert guard.retired_numbers(raised) == (set(), [])
+
+
+def test_an_inverted_range_on_another_epochs_line_is_inert():
+    assert guard.retired_numbers("5\nretired in epoch 4: 0011-0008\n") == (set(), [])
+
+
+def test_an_inverted_range_is_refused():
+    retired, errors = guard.retired_numbers("4\nretired in epoch 4: 0011-0008\n")
+
+    assert retired == set()
+    assert len(errors) == 1
+    assert "runs backwards" in errors[0]
+
+
+def test_a_record_under_a_retired_number_is_refused(tmp_path):
+    reused = write(tmp_path, "0008-reused.md", record(GOOD, number="0008"))
+    fresh = write(tmp_path, "0012-fresh.md", record(GOOD, number="0012"))
+
+    found = guard.retired_findings([reused, fresh], "4\nretired in epoch 4: 0008-0011\n")
+
+    assert len(found) == 1
+    assert "0008 is retired" in found[0]
+
+
+def test_the_committed_epoch_retires_0008_to_0011():
+    text = guard.EPOCH_FILE.read_text(encoding="utf-8")
+
+    assert guard.retired_numbers(text) == ({"0008", "0009", "0010", "0011"}, [])

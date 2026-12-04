@@ -7,7 +7,7 @@ Written from Royston's 1995 published description and its published polynomial c
 
 It follows the algorithm's faults: fewer than three values and a range below `1e-19` are
 refused, and past 5000 values, where the fitted transform is extrapolated, it computes, as AS R94
-does with a warning ([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md)).
+does with a warning ([decision 0007](../../../decisions/0007-the-deliberate-divergences.md)).
 
 ## Members
 

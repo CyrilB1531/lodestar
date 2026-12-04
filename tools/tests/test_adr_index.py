@@ -165,25 +165,18 @@ def test_the_committed_index_is_what_the_records_generate():
     assert adr_index.INDEX.read_text(encoding="utf-8") == adr_index.generate()
 
 
-def test_the_edges_are_0008_0009_0010_and_0011_amending():
-    """#1103 left seven records and no relation; #1157's 0008 amends 0004, #1198's 0009 and
-    #1704's 0010 amend 0005 and 0007, and #1219's 0011 amends 0004 again.
+def test_epoch_4_leaves_seven_records_and_no_edge():
+    """#1603 folded 0008 and 0011 into 0004, and 0009 and 0010 into 0005 and 0007, under a raised
+    numbering epoch, and deleted the four: seven records, one per axis, with no relation.
 
-    An amendment is a new record, so an edge this map does not list means either a new amending
-    record, whose edge the map must gain, or a record edited rather than succeeded -- the one thing
-    immutability forbids.
+    An amendment is a new record, so an edge appearing here means either a new amending record,
+    whose edge this test must then name, or a record edited rather than succeeded -- the one thing
+    immutability forbids outside a raised epoch.
     """
     entries = adr_index.build(adr_index.read_all())
 
-    assert len(entries) == 11
-    expected = {
-        ("0008", "amends"): ["0004"], ("0011", "amends"): ["0004"],
-        ("0004", "amended_by"): ["0008", "0011"],
-        ("0009", "amends"): ["0005", "0007"], ("0010", "amends"): ["0005", "0007"],
-        ("0005", "amended_by"): ["0009", "0010"], ("0007", "amended_by"): ["0009", "0010"],
-    }
+    assert sorted(entries) == [f"{n:04d}" for n in range(1, 8)]
     for number, entry in entries.items():
         for relation in ("supersedes", "amends", "applies",
                          "superseded_by", "amended_by", "applied_by"):
-            want = expected.get((number, relation), [])
-            assert entry[relation] == want, f"{number} declares {relation}: {entry[relation]}"
+            assert entry[relation] == [], f"{number} declares {relation}: {entry[relation]}"

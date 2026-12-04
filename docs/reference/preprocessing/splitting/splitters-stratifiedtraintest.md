@@ -39,7 +39,7 @@ the test rows, from the approximate mode of the multivariate hypergeometric; the
 ascending, read through a permutation and cut there. **Where two classes' remainders tie, the
 reference picks which one gets the extra row at random**, which is why this takes the seed rather
 than a permutation: no permutation a caller could pass carries that choice
-([decision 0008](../../../decisions/0008-numpy-s-legacy-generator-is-replayed.md)).
+([decision 0004](../../../decisions/0004-what-is-written-here-and-what-is-delegated.md)).
 
 There is no unseeded form. The reference refuses `stratify` with `shuffle=False`.
 

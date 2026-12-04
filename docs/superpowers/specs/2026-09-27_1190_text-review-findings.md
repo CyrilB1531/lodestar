@@ -38,7 +38,7 @@ algorithms quadratic in memory or time.
    English moves R2 as nltk does, a string emptied by a rewrite longer than it, and Danish undoubles
    any consonant pair over the whole word. Both used to follow Snowball there, against their rows.
 3. **The phonetic encoders follow jellyfish 1.2.1 on every input**, recorded as
-   [decision 0009](../../decisions/0009-the-phonetic-encoders-follow-jellyfish-whole.md), which
+   [decision 0009](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0009-the-phonetic-encoders-follow-jellyfish-whole.md), which
    amends 0005's real-word boundary and withdraws 0007's byte-length divergence. The issues asked
    for `TCH`, `GH` and one NYSIIS rule; the differential test showed the apostrophe, the space and
    the full uppercase mapping moved thousands of dictionary words, so the whole input contract was

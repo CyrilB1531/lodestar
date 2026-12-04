@@ -21,7 +21,7 @@ than the count of values actually tested. That is `sample.Length - 1` under the 
 
 **Exceptions** — `ArgumentException` when `nanPolicy` is `NanPolicy.Raise` and the sample holds a
 `NaN`. `ArgumentOutOfRangeException` when `populationMean` is `NaN` or infinite. An empty sample, given or left by omission, answers `NaN` for the statistic and the p-value
-([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
+([decision 0007](../../../decisions/0007-the-deliberate-divergences.md)). `ArgumentOutOfRangeException` when an option is outside its enumeration.
 
 **Example** — a sample tested against a stated mean of `10.0`.
 

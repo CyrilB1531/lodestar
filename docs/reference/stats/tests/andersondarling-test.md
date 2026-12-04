@@ -10,7 +10,7 @@ public static AndersonResult Test(ReadOnlySpan<double> x)
 
 **Parameters** — `x` is the sample; the span is read, never modified. One value or a constant
 sample has no spread to standardise by, and answers a NaN statistic and p-value with the table, as
-scipy's does; an empty sample answers them with critical values of `NaN`, since they scale with the size ([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md)).
+scipy's does; an empty sample answers them with critical values of `NaN`, since they scale with the size ([decision 0007](../../../decisions/0007-the-deliberate-divergences.md)).
 
 **Returns** — `AndersonResult`: the A² statistic, the p-value interpolated from Stephens' table,
 and the table itself — the critical values for this sample size, and the significance levels they

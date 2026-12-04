@@ -67,7 +67,7 @@ public sealed class MatchRatingApproachOracleTests
         Assert.Equal(expected, MatchRatingApproach.Compare(a, b));
     }
 
-    // jellyfish measures a codex's length in UTF-8 bytes (decision 0009, amending 0007), so the
+    // jellyfish measures a codex's length in UTF-8 bytes (decisions 0005 and 0007), so the
     // six-character truncation fires on a four-character CJK word and repeats its middle.
     [Fact]
     public void Codex_truncates_on_utf8_bytes_as_jellyfish_does()

@@ -1,6 +1,6 @@
 # DEVELOPMENT-only dependencies (oracle generation).
 # Not part of the distributed package. Permissive licenses (MIT / BSD / Apache).
-# python-Levenshtein (GPL) is deliberately excluded — see docs/decisions/0003.
+# python-Levenshtein (GPL) is deliberately excluded — see docs/decisions/0002.
 #
 # Versions are pinned exactly, not ranged. These libraries are not merely build
 # inputs: the committed corpora under tests/oracles/ ARE their output, and CI

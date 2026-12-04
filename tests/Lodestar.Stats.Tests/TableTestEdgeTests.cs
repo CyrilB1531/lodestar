@@ -27,7 +27,7 @@ public sealed class TableTestEdgeTests
     [Fact]
     public void GoodnessOfFit_reads_a_zero_expectation_as_scipy_and_refuses_a_negative_one()
     {
-        // A count over a zero expectation is +inf with p 0, as scipy's; 0/0 is undefined (decision 0010); NaN propagates.
+        // A count over a zero expectation is +inf with p 0, as scipy's; 0/0 is undefined (decision 0007); NaN propagates.
         TestResult met = ChiSquared.GoodnessOfFit([10.0, 10.0], [20.0, 0.0]);
         Assert.Equal((double.PositiveInfinity, 0.0), (met.Statistic, met.PValue));
         TestResult unmet = ChiSquared.GoodnessOfFit([20.0, 0.0], [20.0, 0.0]);
@@ -41,7 +41,7 @@ public sealed class TableTestEdgeTests
     {
         Assert.Throws<ArgumentException>(
             () => ChiSquared.GoodnessOfFit([10.0, 10.0], [20.0]));
-        // No category is an empty sum on -1 degrees of freedom: (0, NaN), as scipy's chisquare([]) (decision 0010).
+        // No category is an empty sum on -1 degrees of freedom: (0, NaN), as scipy's chisquare([]) (decision 0007).
         TestResult none = ChiSquared.GoodnessOfFit([]);
         Assert.Equal(0.0, none.Statistic);
         Assert.True(double.IsNaN(none.PValue));
@@ -121,7 +121,7 @@ public sealed class TableTestEdgeTests
         double[][] emptyRow = [[0.0, 0.0], [3.0, 4.0]];
 
         Assert.Throws<ArgumentException>(() => ChiSquared.Contingency(ragged));
-        // A zero marginal makes an expectation zero, which the statistic divides by (decision 0010).
+        // A zero marginal makes an expectation zero, which the statistic divides by (decision 0007).
         ChiSquaredContingencyResult zero = ChiSquared.Contingency(emptyRow);
         Assert.True(double.IsNaN(zero.Statistic) && double.IsNaN(zero.PValue));
         Assert.Equal(1, zero.DegreesOfFreedom);

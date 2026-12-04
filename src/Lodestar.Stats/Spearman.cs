@@ -44,7 +44,7 @@ public static partial class Spearman
         Options.Require(alternative);
         Options.Require(nanPolicy);
 
-        // Below two pairs rho is undefined: NaN, as scipy's spearmanr answers and Pearson.Test does too (decision 0010).
+        // Below two pairs rho is undefined: NaN, as scipy's spearmanr answers and Pearson.Test does too (decision 0007).
         if (left.Length < 2 || Ranks.HasNaN(left) || Ranks.HasNaN(right))
         {
             return new TestResult(double.NaN, double.NaN);

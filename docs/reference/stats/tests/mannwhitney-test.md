@@ -20,7 +20,7 @@ a `NaN`; scipy's `nan_policy`, defaulting to [`NanPolicy.Propagate`](../nanpolic
 **Exceptions** — `ArgumentException` when `nanPolicy` is
 `NanPolicy.Raise` and either sample holds a `NaN`. `ArgumentOutOfRangeException` when `method`
 is `ExactMethod.Exact` and `x.Length * y.Length` exceeds 20,000. An empty sample, given or left by omission, answers `NaN` for the statistic and the p-value
-([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md)), and so does
+([decision 0007](../../../decisions/0007-the-deliberate-divergences.md)), and so does
 the normal approximation's p-value on a pool tied throughout, which leaves it no variance — two-sided,
 or without the continuity correction; one-sided with it, the half-unit shift over a zero variance
 reads `1`, as scipy's does. `ArgumentOutOfRangeException` when an option is outside its enumeration.

@@ -30,7 +30,7 @@ public sealed class Issue1162EdgeTests
     {
         Assert.Throws<ArgumentException>(() => AndersonDarling.KSample(First));
         Assert.Throws<ArgumentException>(() => AndersonDarling.KSample(First, [1.0, double.NaN]));
-        // An empty sample, or one distinct value in the pool, leaves the statistic 0/0 (decision 0010), where scipy raises.
+        // An empty sample, or one distinct value in the pool, leaves the statistic 0/0 (decision 0007), where scipy raises.
         foreach (AndersonResult result in new[] { AndersonDarling.KSample(First, []), AndersonDarling.KSample([1.0, 1.0], [1.0, 1.0, 1.0]) })
         {
             Assert.True(double.IsNaN(result.Statistic) && double.IsNaN(result.PValue));

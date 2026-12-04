@@ -9,7 +9,7 @@
 `docs/equivalence.md` carries `IV2SLS(y, exog, endog, instruments).fit()`, `IVLIML` and `IVGMM`
 (two-step) from `linearmodels` as *no counterpart yet*. No .NET library publishes an
 instrumental-variables estimator with its inference table
-([decision 0004](../../decisions/0004-what-is-written-here-and-what-is-delegated.md) reads them as
+([decision 0004](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0004-what-is-written-here-and-what-is-delegated.md) reads them as
 writable closed forms).
 
 ## Decisions

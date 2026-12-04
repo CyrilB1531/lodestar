@@ -9,7 +9,7 @@
 `Lodestar.Preprocessing` ships four scalers, two encoders, one imputer and the splitters.
 `Normalizer`, `KBinsDiscretizer`, `PolynomialFeatures`, `QuantileTransformer`,
 `PowerTransformer`, `LabelEncoder` and `KNNImputer` appear nowhere: not as a written type, not as
-a delegation in [decision 0004](../../decisions/0004-what-is-written-here-and-what-is-delegated.md),
+a delegation in [decision 0004](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0004-what-is-written-here-and-what-is-delegated.md),
 and not as a row in `docs/equivalence.md`. Measured against its reference this is the thinnest
 package in the repository, and [#680](https://github.com/CyrilB1531/lodestar/issues/680) closed the
 splitter half of that scope while leaving this half unstated.
@@ -83,7 +83,7 @@ objective, and no corpus can honestly claim `1e-9` on λ or on the values it pro
 
 **This family therefore ships with a stated tolerance of `1e-5`**, which is two orders of magnitude
 inside what the measurement allows and two outside
-[decision 0005](../../decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md)'s
+[decision 0005](https://github.com/CyrilB1531/lodestar/blob/5542ac69/docs/decisions/0005-the-proof-standard-and-the-oracle-each-family-is-frozen-from.md)'s
 standard. `docs/equivalence.md` and the reference page carry the measurement and the arithmetic,
 not the conclusion alone. It is not a void: the reference agrees with itself, a caller is served,
 and the limit is a property of the problem that the documentation can state exactly.

@@ -9,7 +9,7 @@ public sealed class RankTestEdgeTests
     [Fact]
     public void MannWhitney_answers_NaN_for_an_empty_sample()
     {
-        // U of nothing is undefined (decision 0010).
+        // U of nothing is undefined (decision 0007).
         foreach (TestResult result in new[] { MannWhitney.Test([], [1.0, 2.0]), MannWhitney.Test([1.0, 2.0], []) })
         {
             Assert.True(double.IsNaN(result.Statistic) && double.IsNaN(result.PValue));

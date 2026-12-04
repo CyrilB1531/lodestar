@@ -6,7 +6,7 @@ namespace Lodestar.Text.Tests.Phonetics;
 
 public sealed class MetaphoneOracleTests
 {
-    // Real words and names chosen to cover the rules; decision 0009 puts every other input
+    // Real words and names chosen to cover the rules; decision 0005 puts every other input
     // inside the claim too, and phonetics_contract.json replays those.
     private static readonly OracleFile<PhoneticCase> Corpus =
         OracleCorpus.Load<PhoneticCase>("metaphone.json");

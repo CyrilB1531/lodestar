@@ -100,7 +100,7 @@ public static class Fligner
         // The normal scores of the pooled ranks: Φ⁻¹(r / (2(N + 1)) + 1/2), from Wichura's AS 241 alone, about 1e-16
         // relative: the published quantile, scipy's ndtri, took the test from 8.34 to 9.59 ms at 100,000 rows (#1684).
         double[] ranks = Ranks.AverageWithTies(deviations, out double tieCorrection, out _);
-        // Every deviation tied, one group of all N: the scores have no variance, 0/0 (decision 0010), where rounding read 15
+        // Every deviation tied, one group of all N: the scores have no variance, 0/0 (decision 0007), where rounding read 15
         // and scipy NaN or 12. Read off the tie term the ranking already summed, not a pass of its own (#1724).
         // S1244: Ranks forms each group's t³ − t by these same operations, and two or more groups sum at least about 3N² below.
 #pragma warning disable S1244

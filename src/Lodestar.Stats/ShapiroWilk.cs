@@ -7,7 +7,7 @@ namespace Lodestar.Stats;
 /// Written from Royston's 1995 published description and its polynomial constants (Applied
 /// Statistics 44:547-551), not from any implementation of it (ADR 0002). It follows the algorithm's
 /// faults: fewer than three values and a range below 1e-19 are refused, and past 5000 values, where
-/// the fitted transform is extrapolated, it computes, as AS R94 does with a warning (decision 0010).
+/// the fitted transform is extrapolated, it computes, as AS R94 does with a warning (decision 0007).
 /// </remarks>
 public static class ShapiroWilk
 {
@@ -38,7 +38,7 @@ public static class ShapiroWilk
     /// <returns>Royston's W statistic and its p-value; <c>NaN</c> for both where a NaN or infinite range, an overflowing one included, makes them undefined.</returns>
     /// <exception cref="ArgumentException">
     /// Fewer than 3 values, or a range below 1e-19, the two cases AS R94 refuses (ifault 1 and 6) -- checked after
-    /// <paramref name="nanPolicy"/> has run, so omission that leaves either still raises (decisions 0007 and 0010). When
+    /// <paramref name="nanPolicy"/> has run, so omission that leaves either still raises (decision 0007). When
     /// <paramref name="nanPolicy"/> is <see cref="NanPolicy.Raise"/> and the sample holds a <c>NaN</c>.
     /// </exception>
     /// <exception cref="ArgumentOutOfRangeException">An option is outside its enumeration.</exception>
@@ -49,7 +49,7 @@ public static class ShapiroWilk
         ReadOnlySpan<double> values = NanFilter.Apply(sample, nanPolicy, nameof(sample));
 
         // Royston's AS R94 refuses fewer than three values (ifault 1), and past 5000 only warns (ifault 2) that its fitted
-        // transform is extrapolated: it computes, and so does this, where it refused (decision 0010).
+        // transform is extrapolated: it computes, and so does this, where it refused (decision 0007).
         int n = values.Length;
         if (n < MinimumSample)
         {

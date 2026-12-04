@@ -6,7 +6,7 @@
   "reference_calls": [
    "jellyfish.match_rating_comparison"
   ],
-  "corpus": "fixed points beyond ASCII letters, then seeded strings over them (decision 0009)",
+  "corpus": "fixed points beyond ASCII letters, then seeded strings over them (decision 0005)",
   "seed": 20260801,
   "count": 330
  },

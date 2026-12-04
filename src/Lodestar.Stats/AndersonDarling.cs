@@ -19,7 +19,7 @@ public static partial class AndersonDarling
     private static readonly double[] Levels = [15.0, 10.0, 5.0, 2.5, 1.0];
 
     /// <summary>Tests a sample against the normal distribution, fitting its mean and spread.</summary>
-    /// <param name="x">The sample. Empty, one value or constant, it has no spread, and answers NaN (decision 0010).</param>
+    /// <param name="x">The sample. Empty, one value or constant, it has no spread, and answers NaN (decision 0007).</param>
     /// <returns>
     /// The A² statistic, the p-value interpolated from the table, and the table itself — the
     /// critical values for this sample size, and the significance levels they belong to. The statistic and the
@@ -33,7 +33,7 @@ public static partial class AndersonDarling
     public static AndersonResult Test(ReadOnlySpan<double> x)
     {
         // An empty sample fits no normal, which Anderson and Darling leave undefined: NaN, the table's critical values NaN in
-        // step with its levels, since they scale with n (decision 0010).
+        // step with its levels, since they scale with n (decision 0007).
         if (x.Length < 1)
         {
             double[] undefined = [.. Levels.Select(_ => double.NaN)];

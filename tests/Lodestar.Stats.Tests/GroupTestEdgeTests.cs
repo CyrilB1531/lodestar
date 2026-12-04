@@ -111,7 +111,7 @@ public sealed class GroupTestEdgeTests
     }
 
     // Deleting KruskalWallis's tieCorrection<=0 guard throws Gamma.Validate's ArgumentOutOfRangeException on NaN, since h
-    // becomes 0.0/0.0, which Kruskal and Wallis leave undefined: NaN (decision 0010).
+    // becomes 0.0/0.0, which Kruskal and Wallis leave undefined: NaN (decision 0007).
     [Fact]
     public void Kruskal_answers_NaN_for_a_pooled_sample_where_every_value_is_tied()
     {
@@ -134,7 +134,7 @@ public sealed class GroupTestEdgeTests
     [Fact]
     public void Ks_answers_NaN_for_an_empty_sample()
     {
-        // No empirical distribution, so the statistic is undefined (decision 0010).
+        // No empirical distribution, so the statistic is undefined (decision 0007).
         KsResult result = KolmogorovSmirnov.TwoSample([], [1.0, 2.0]);
         Assert.True(double.IsNaN(result.Statistic));
         Assert.True(double.IsNaN(result.PValue));

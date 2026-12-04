@@ -45,7 +45,7 @@ which has nothing to say at three pairs or fewer, so `(-1, 1)` is returned rathe
 the same answer scipy gives there, and an honest one: the data constrains nothing. Below two
 pairs there is no correlation at all, and both bounds are `NaN` — the computed ones; a one-sided
 interval keeps its fixed bound
-([decision 0010](../../../decisions/0010-each-algorithm-follows-its-defining-document.md)). A record
+([decision 0007](../../../decisions/0007-the-deliberate-divergences.md)). A record
 built by its constructor carries no pair count, and answers the whole range.
 
 ```csharp

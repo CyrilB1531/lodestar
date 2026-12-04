@@ -46,7 +46,7 @@ public static class Bartlett
         Options.Require(nanPolicy);
 
         // An empty or null group, or one of a single value, has no variance at ddof = 1, which Bartlett (1937)
-        // leaves undefined: NaN, as decision 0010 rules, where both threw.
+        // leaves undefined: NaN, as decision 0007 rules, where both threw.
         if (Array.Exists(samples, group => group is not { Length: > 1 }))
         {
             return new TestResult(double.NaN, double.NaN);

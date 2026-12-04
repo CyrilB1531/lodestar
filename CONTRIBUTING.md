@@ -314,12 +314,12 @@ Until the packages are on nuget.org, every `src/` project reaches its `Lodestar.
 `ProjectReference` ([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)), so a branch that
 edits two packages together builds and tests against both working trees with no extra step, and
 the two land in one pull request. `dotnet pack` turns each reference into a dependency on the
-sibling's declared version, which `tools/check_nuspec_dependencies.py` asserts. This suspends the
-published-floor model of
+sibling's declared version, which `tools/check_nuspec_dependencies.py` asserts.
 [`docs/decisions/0001`](docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md)
-and [`0003`](docs/decisions/0003-the-package-layout-tiers-boundaries-and-edges.md) until that first
-publication, when the change that made it is reverted and each floor raised to the version just
-published.
+and [`0003`](docs/decisions/0003-the-package-layout-tiers-boundaries-and-edges.md) hold the
+published-floor model that returns after the first nuget.org publication, when the change
+[#1739](https://github.com/CyrilB1531/lodestar/issues/1739) made is reverted and each floor raised
+to the version just published.
 
 **A feature pull request never touches `Version.props`.** `main` carries the next revision rather
 than the published one, so the number your branch packs is already ahead of the feed. Moving it is
@@ -445,15 +445,19 @@ scikit-learn.
 records that boundary, both packages' reasons for needing it, and the options each beat.
 
 **A decision record is never edited, and may only be deleted.** An amendment is therefore a new
-record, which is why `0008` amends `0004` rather than `0004` changing, and why
-[`docs/decisions/index.yaml`](docs/decisions/index.yaml) lists `0008` under `0004`'s `amended_by`
-while every `applied_by` list stays empty: `tools/check_adr_immutable.py` refuses a diff that rewrites an accepted record, and allows
-one that removes it. Should a record ever amend another, it declares `supersedes`, `amends` or
-`applies` in its own frontmatter and the index is regenerated with
-`python tools/regen_adr_index.py`; `tools/check_adr_frontmatter.py` and
-`tools/check_adr_index_sync.py` refuse the commit otherwise. **The numbering restarted at `0001` on
-2026-09-20** ([#1103](https://github.com/CyrilB1531/lodestar/issues/1103)), so read a citation older
-than that against the tree that carried it: `git show 53af23c2:docs/decisions/<file>`.
+record, which [`docs/decisions/index.yaml`](docs/decisions/index.yaml) lists under the amended
+record's `amended_by`, as it would list a reuse under `applied_by`:
+`tools/check_adr_immutable.py` refuses a diff that rewrites an accepted record, and allows one that
+removes it. The one way past that is a diff raising `docs/decisions/.numbering-epoch`, which may
+rewrite records in place: epoch 4 ([#1603](https://github.com/CyrilB1531/lodestar/issues/1603))
+folded every amendment into the record it amended and deleted `0008` to `0011`, so the index
+carries no edge; a citation of those four reads at `git show 5542ac69:docs/decisions/<file>`.
+Should a record ever amend another, it declares `supersedes`, `amends` or `applies` in its own
+frontmatter and the index is regenerated with `python tools/regen_adr_index.py`;
+`tools/check_adr_frontmatter.py` and `tools/check_adr_index_sync.py` refuse the commit otherwise.
+**The numbering restarted at `0001` on 2026-09-20**
+([#1103](https://github.com/CyrilB1531/lodestar/issues/1103)), so read a citation older than that
+against the tree that carried it: `git show 53af23c2:docs/decisions/<file>`.
 
 Where behavior deliberately diverges from the Python reference, record it in
 [`docs/decisions/`](docs/decisions/README.md) rather than in a code comment alone — see

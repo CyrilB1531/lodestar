@@ -95,6 +95,19 @@ class AdrError(Exception):
     """A record this module cannot read, reported rather than guessed at."""
 
 
+def epoch_of(text: str | None) -> int:
+    """The epoch a `.numbering-epoch` text declares on its first line; 1 when it declares none.
+
+    The one reading `check_adr_immutable.py` and `check_adr_frontmatter.py` share, so the two cannot
+    disagree about which epoch a tree is in. The local `.next-adr` keeps its own copy, which does
+    not strip the first line, and is kept in step by hand.
+    """
+    if not text or not text.strip():
+        return 1
+    first = text.strip().splitlines()[0].strip()
+    return int(first) if first.isdigit() else 1
+
+
 def adr_paths(directory: pathlib.Path | None = None) -> list[pathlib.Path]:
     """Every ADR file, in number order."""
     where = DECISIONS if directory is None else directory

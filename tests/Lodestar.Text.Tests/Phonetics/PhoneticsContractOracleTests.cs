@@ -21,7 +21,7 @@ public sealed record PhoneticContractCase
 /// <summary>
 /// Replays <c>phonetics_contract.json</c> and its pairs: apostrophes, spaces, the full uppercase
 /// mapping, decomposition and grapheme clusters, answered as jellyfish 1.2.1 answers them
-/// (decision 0009).
+/// (decision 0005).
 /// </summary>
 public sealed class PhoneticsContractOracleTests
 {
