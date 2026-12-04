@@ -15,10 +15,10 @@ public Task SaveAsync(Stream destination, CancellationToken cancellationToken = 
 
 **Exceptions** — `ArgumentException` when the stream cannot be written to, refused before the
 vectors and ids are checked ([#1641](https://github.com/CyrilB1531/lodestar/issues/1641)), and when
-an id is beyond what the JSON writer can write — the writer's own, as 0.8.0 raised it
+an id is beyond what the JSON writer can write — the writer's own
 ([#1618](https://github.com/CyrilB1531/lodestar/issues/1618),
 [#1646](https://github.com/CyrilB1531/lodestar/issues/1646)). `IndexOutOfRangeException`, the
-writer's own as well, for a string whose escaped form passes its buffer, as 0.8.0 raised it.
+writer's own as well, for a string whose escaped form passes its buffer.
 `ArgumentNullException` when `destination` is null. `InvalidDataException` when any stored vector
 holds a non-finite component. `InvalidOperationException` when the vector block, base64-encoded, is
 longer than the one array a load decodes it into

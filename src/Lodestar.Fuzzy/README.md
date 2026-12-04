@@ -34,8 +34,8 @@ counterpart, with every deliberate divergence.
 A core package ([decision 0003](https://github.com/CyrilB1531/lodestar/blob/main/docs/decisions/0003-the-package-layout-tiers-boundaries-and-edges.md)),
 built for `net10.0` and `netstandard2.0`:
 
-- `Lodestar.Text` 0.7.1 or later
-- `Lodestar.Abstractions` 0.2.1 or later
+- `Lodestar.Text` 1.0.0 or later
+- `Lodestar.Abstractions` 1.0.0 or later
 - `System.Memory` 4.6.3 or later, on `netstandard2.0` only
 - `System.Numerics.Vectors` 4.6.1 or later, on `netstandard2.0` only
 

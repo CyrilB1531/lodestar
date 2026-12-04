@@ -4,21 +4,18 @@
     Lodestar.Text owns its version here, independently of the other packages
     (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    The property is named, not just <Version>, because this file is imported in
-    three places that each need the number for a different reason: the csproj
-    (its own identity), src/Directory.Packages.props (the floor Lodestar.Fuzzy
-    depends on) and samples/Lodestar.Sample.csproj (the version just packed).
-    One source of truth, no tooling.
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
 
-    Never leave this equal to a version that is already on the feed. A package's
-    identity is id+version, so a declared version that collides with a published
-    one makes two different assemblies answer to the same number: restore serves
-    whichever it already has cached, and a duplicate push is absorbed by the feed
-    while the job reports success. 0.3.0 shipped on 2026-08-14, so this number
-    moves ahead of the feed rather than sitting on it.
+    The property is named, not just <Version>, because this file is imported
+    wherever the number is needed: the csproj (its own identity) and the three
+    samples under samples/ (the version just packed), while
+    tools/check_nuspec_dependencies.py reads it for the floor its dependents ship.
   -->
   <PropertyGroup>
-    <LodestarTextVersion>0.7.1</LodestarTextVersion>
+    <LodestarTextVersion>1.0.0</LodestarTextVersion>
   </PropertyGroup>
 
 </Project>

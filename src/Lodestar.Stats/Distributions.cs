@@ -1,4 +1,3 @@
-using System.ComponentModel;
 using Lodestar.Stats.Internal;
 
 namespace Lodestar.Stats;
@@ -104,24 +103,6 @@ public static class Distributions
         }
         return StudentQuantile(p, df);
     }
-
-    /// <summary>The former name of <see cref="FisherSnedecorSf(double, double, double)"/>, which it calls.</summary>
-    /// <param name="f">The statistic.</param>
-    /// <param name="numeratorDf">Numerator degrees of freedom; must be positive and finite.</param>
-    /// <param name="denominatorDf">Denominator degrees of freedom; must be positive and finite.</param>
-    /// <returns><c>scipy.stats.f.sf(f, dfn, dfd)</c>.</returns>
-    /// <exception cref="ArgumentOutOfRangeException">Either degrees-of-freedom argument is not positive.</exception>
-    /// <remarks>
-    /// Kept for binaries compiled against 0.5.0 — <c>Lodestar.Stats.Regression</c> 0.2 among them — until their floors
-    /// move past this release (#1217).
-    /// </remarks>
-    // S1133: the removal is scheduled, not forgotten — when Lodestar.Stats.Regression's floor passes this release.
-#pragma warning disable S1133
-    [Obsolete("Renamed FisherSnedecorSf, so that \"Fisher\" names Fisher's exact test alone (#1217).")]
-#pragma warning restore S1133
-    [EditorBrowsable(EditorBrowsableState.Never)]
-    public static double FisherSf(double f, double numeratorDf, double denominatorDf) =>
-        FisherSnedecorSf(f, numeratorDf, denominatorDf);
 
     /// <summary>The upper tail of the <em>F</em> distribution: <c>P(F &gt; f)</c>.</summary>
     /// <param name="f">The statistic.</param>

@@ -13,7 +13,7 @@ move and what it cost.
 The package has no dependencies, no I/O and nothing to configure. Its code is `CsrMatrix` and
 `SparseNorm` with the helpers they compile, and, beside the data types, the records' structural
 `Equals` and `GetHashCode` with the `ValueEquality` helper they call, `UndefinedMetricException`'s
-constructors and the constructors of the instrumental and panel designs; since 0.2.0 it also holds the public data types the packages declare that
+constructors and the constructors of the instrumental and panel designs; it also holds the public data types the packages declare that
 carry no logic — options, results and enums, each under its original namespace — so that upgrading
 one package never duplicates a type ([#1142](https://github.com/CyrilB1531/lodestar/issues/1142)).
 

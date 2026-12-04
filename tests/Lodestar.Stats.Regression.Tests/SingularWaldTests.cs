@@ -132,9 +132,7 @@ public sealed class SingularWaldTests
         OlsSummary fit = OrdinaryLeastSquares.Fit(TwoColumns, PanelY, TwoGroups, 2, new OlsOptions { CovarianceType = CovarianceType.Cluster });
 
         Assert.True(fit.FStatistic > 0.0 && !double.IsInfinity(fit.FStatistic), $"F = {fit.FStatistic}");
-#pragma warning disable CS0618 // FisherSf is the name both the published Stats and the working tree export.
-        Assert.Equal(Distributions.FisherSf(fit.FStatistic, 1, 1), fit.FPValue, 1e-12);
-#pragma warning restore CS0618
+        Assert.Equal(Distributions.FisherSnedecorSf(fit.FStatistic, 1, 1), fit.FPValue, 1e-12);
     }
 
     [Fact]

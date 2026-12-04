@@ -4,16 +4,13 @@
     Lodestar.Fuzzy owns its version here, independently of the other packages
     (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.4.0 alongside Lodestar.Text and Lodestar.Embeddings, each for reasons of its
-    own. Three packages at the same number is not the split failing: the point is
-    that each number now describes its own package, so a package that had not
-    changed would have been free to stay behind rather than be dragged along.
-
-    Independent versions do not have to mean different versions. Releasing all
-    three together is a normal outcome. What changed is that it is now a choice.
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarFuzzyVersion>0.5.1</LodestarFuzzyVersion>
+    <LodestarFuzzyVersion>1.0.0</LodestarFuzzyVersion>
   </PropertyGroup>
 
 </Project>

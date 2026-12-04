@@ -1,15 +1,16 @@
 <Project>
 
   <!--
-    Lodestar.Abstractions owns its version here, independently of the other
-    packages (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
+    Lodestar.Abstractions owns its version here, independently of the other packages
+    (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.1.0 is this package's first release, and it is the release Lodestar.Text
-    0.5.0 depends on: src/ references published packages, so this number has to
-    be on nuget.org before that branch can go green.
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarAbstractionsVersion>0.2.1</LodestarAbstractionsVersion>
+    <LodestarAbstractionsVersion>1.0.0</LodestarAbstractionsVersion>
   </PropertyGroup>
 
 </Project>

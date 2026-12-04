@@ -46,7 +46,7 @@ deliberately rather than corrected; `docs/equivalence.md`'s loader row names the
 The vocabulary comes back with
 [`WordPieceVocabulary.BasicTokenization`](../tokenization/wordpiecevocabulary.md) set, which is BERT's
 pipeline; `vocab with { BasicTokenization = false }` splits as `pre_tokenizers.Whitespace()` does
-instead, which is what this route did through `Lodestar.Embeddings` 0.7.0.
+instead.
 
 The defaults `[UNK]` and `##` are BERT's. A model using other markers has to say so here, because
 `vocab.txt` records neither.

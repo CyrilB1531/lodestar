@@ -14,12 +14,12 @@ note the two `\w`, which is why **single-letter words are dropped**. It is read 
 reads it, not as .NET does: `\w` is a letter, a number of any kind or `_` and never a combining
 mark, `\b`, `\d` and `\s` follow, all over code points, and scikit-learn's own spelling
 `(?u)\b\w\w+\b` is accepted; so are Python's repeats, groups, flags and comments, read as Python reads them,
-while a construct Python refuses — `\p{L}`, `(?<name>…)` — is read as .NET reads it, as 0.7.0 did
+while a construct Python refuses — `\p{L}`, `(?<name>…)` — is read as .NET reads it
 ([#1650](https://github.com/CyrilB1531/lodestar/issues/1650)). A token is what `re.findall` returns: the whole match, or the text of
 the pattern's one capturing group when it has one — `(\w+)ing\b` makes `running` the token `runn`,
 and a group that took no part in a match gives the empty token. A pattern with two groups or more
-gives the whole match, as 0.7.0 read it, where scikit-learn refuses it
-([#1657](https://github.com/CyrilB1531/lodestar/issues/1657)); every analyzer refuses a null pattern, or one .NET refuses as written, as 0.7.0 did.
+gives the whole match, where scikit-learn refuses it
+([#1657](https://github.com/CyrilB1531/lodestar/issues/1657)); every analyzer refuses a null pattern, or one .NET refuses as written.
 `Analyzer` (default
 [`AnalyzerKind.Word`](analyzerkind.md)) chooses words or character n-grams. `NgramRange` (default
 `(1, 1)`) is the inclusive range of n-gram lengths. `StopWords` (default none) is a set removed

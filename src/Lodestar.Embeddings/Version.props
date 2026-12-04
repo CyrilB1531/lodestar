@@ -4,16 +4,13 @@
     Lodestar.Embeddings owns its version here, independently of the other packages
     (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.5.0 made BatchEncoder.EncodeAll and BatchEncoder.Pad public, so that a
-    package sub-batching a corpus itself needs no second copy of the padding.
-    0.6.0 is what that was for: OnnxTextEmbedder moves to Lodestar.Onnx and this
-    package carries no external dependency at all (#533). Removing a public type
-    is breaking, hence the minor. This is the next declared version, and it must
-    stay ahead of the feed: a number already published would make two different
-    assemblies answer to the same identity.
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarEmbeddingsVersion>0.8.1</LodestarEmbeddingsVersion>
+    <LodestarEmbeddingsVersion>1.0.0</LodestarEmbeddingsVersion>
   </PropertyGroup>
 
 </Project>

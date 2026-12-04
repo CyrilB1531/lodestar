@@ -1,9 +1,9 @@
 name: Release
 
 # Publishes ONE NuGet package to GitHub Packages when a per-package tag is
-# pushed, e.g.:  git tag Lodestar.Fuzzy/v0.3.0 && git push origin Lodestar.Fuzzy/v0.3.0
+# pushed, e.g.:  git tag Lodestar.Fuzzy/v1.0.0 && git push origin Lodestar.Fuzzy/v1.0.0
 #
-# The three packages version independently, so a tag names which one it releases
+# The eighteen packages version independently, so a tag names which one it releases
 # (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md). The old repository-wide
 # `v*` tag is retired: it can no longer mean anything, since there is no single
 # version left for it to designate.
@@ -134,13 +134,18 @@ jobs:
         run: |
           date=$(git log -1 --format=%ad --date=short "$GITHUB_REF_NAME")
           target="Release $date"
-          if ! gh api "repos/$GITHUB_REPOSITORY/milestones?state=all&per_page=100" \
-                 --jq '.[].title' | grep -qxF "$target"; then
+          exists() {
+            gh api --paginate "repos/$GITHUB_REPOSITORY/milestones?state=all&per_page=100" \
+              --jq '.[].title' | grep -qxF "$target"
+          }
+          # Tags cut on one day run side by side, and two can both find the milestone missing: the
+          # loser's POST is refused as a duplicate, which is success as long as the title now exists.
+          if ! exists; then
             gh api --method POST "repos/$GITHUB_REPOSITORY/milestones" \
               -f title="$target" -f state=closed -f due_on="${date}T00:00:00Z" \
-              -f description="The batch published on $date." >/dev/null
+              -f description="The batch published on $date." >/dev/null || exists
           fi
-          next=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=all&per_page=100" \
+          next=$(gh api --paginate "repos/$GITHUB_REPOSITORY/milestones?state=all&per_page=100" \
                  --jq '.[] | select(.title=="Next release") | .number')
           [ -z "$next" ] && { echo "no 'Next release' milestone; nothing to move."; exit 0; }
 
@@ -159,7 +164,7 @@ jobs:
               git tag --list "$p/v*" --contains "$sha" | grep -q . || waiting=yes
             done; unset IFS
             if [ "$waiting" = "no" ]; then
-              number=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=all&per_page=100" \
+              number=$(gh api --paginate "repos/$GITHUB_REPOSITORY/milestones?state=all&per_page=100" \
                        --jq ".[] | select(.title==\"$target\") | .number")
               gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/$pr" \
                 -F milestone="$number" >/dev/null

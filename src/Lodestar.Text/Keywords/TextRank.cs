@@ -29,8 +29,8 @@ public sealed class TextRank
     /// <summary>Builds an extractor.</summary>
     /// <param name="options">Null takes every default.</param>
     /// <exception cref="ArgumentOutOfRangeException"><c>Window</c> is below 1, <c>Damping</c> is outside <c>(0, 1)</c>, <c>Ratio</c> is outside <c>(0, 1]</c>, <c>Tolerance</c> is negative or not finite, <c>MaxIterations</c> is below 1, or <c>Words</c> is set and negative.</exception>
-    /// <exception cref="ArgumentException">.NET refuses <c>TokenPattern</c> as written, a leading <c>(?u)</c> included: its <c>RegexParseException</c> where the runtime has one, as 0.7.0 raised it.</exception>
-    /// <exception cref="ArgumentNullException"><c>TokenPattern</c> is null, the parameter named <c>pattern</c>, as 0.7.0's <c>Regex</c> named it.</exception>
+    /// <exception cref="ArgumentException">.NET refuses <c>TokenPattern</c> as written, a leading <c>(?u)</c> included: its <c>RegexParseException</c> where the runtime has one.</exception>
+    /// <exception cref="ArgumentNullException"><c>TokenPattern</c> is null, the parameter named <c>pattern</c>.</exception>
     public TextRank(TextRankOptions? options = null)
     {
         _options = options ?? new TextRankOptions();

@@ -1,16 +1,16 @@
 <Project>
 
   <!--
-    Lodestar.Extensions.AI owns its version here, independently of the other
-    packages (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
+    Lodestar.Extensions.AI owns its version here, independently of the other packages
+    (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.1.0 is this package's first release. It carries two edges — to
-    Lodestar.Onnx, whose OnnxTextEmbedder it adapts, and to Lodestar.Embeddings,
-    whose BatchEncoder its constructor names — so each floor moves when one of
-    those publishes API this package needs, which so far neither has.
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarExtensionsAIVersion>0.1.2</LodestarExtensionsAIVersion>
+    <LodestarExtensionsAIVersion>1.0.0</LodestarExtensionsAIVersion>
   </PropertyGroup>
 
 </Project>

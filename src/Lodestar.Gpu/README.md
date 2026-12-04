@@ -35,7 +35,7 @@ A satellite package ([decision 0003](https://github.com/CyrilB1531/lodestar/blob
 built for `net10.0` and `netstandard2.1`:
 
 - `ILGPU` 1.5.3 or later
-- `Lodestar.Abstractions` 0.2.1 or later
+- `Lodestar.Abstractions` 1.0.0 or later
 
 ## Documentation
 

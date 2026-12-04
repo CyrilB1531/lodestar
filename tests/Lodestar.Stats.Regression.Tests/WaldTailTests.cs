@@ -100,7 +100,7 @@ public sealed class WaldTailTests
     /// <summary>
     /// A square past the doubles, <c>|b|/√v = 1e155</c>, the debiased IV and panel tests on one and two degrees of freedom:
     /// the statistic is <c>+∞</c>, and the test still reads its row's tail, mpmath's at 80 digits, where it read
-    /// <c>FisherSf(∞) = 0</c>. No public fit of this branch's grid reached such a square, so it is held here.
+    /// <c>FisherSnedecorSf(∞) = 0</c>. No public fit of this branch's grid reached such a square, so it is held here.
     /// </summary>
     [Theory]
     [InlineData(1, 6.366197723675813e-156)]

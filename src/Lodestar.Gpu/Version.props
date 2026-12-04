@@ -4,13 +4,13 @@
     Lodestar.Gpu owns its version here, independently of the other packages
     (see docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-    0.1.0 is this package's first release. Its one inter-package edge, taken in
-    0.2.0 (#1142), floors it on Lodestar.Abstractions; the kernels take spans and
-    dimensions, so it floors on no other sibling. Decision 0003 is why nothing may
-    floor on *this* one.
+    1.0.0 is the release the eighteen packages cut together (#1109). A release
+    pull request sets the version being cut, and the release issue closes by
+    bumping the revision again (README.md, Publishing), so main stays ahead of
+    the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarGpuVersion>0.2.1</LodestarGpuVersion>
+    <LodestarGpuVersion>1.0.0</LodestarGpuVersion>
   </PropertyGroup>
 
 </Project>

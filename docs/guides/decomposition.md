@@ -178,11 +178,14 @@ why the second [`Nmf.Fit`](../reference/decomposition/factorization/nmf-fit.md) 
 starting point and sets `Tolerance` to zero, which turns `MaxIterations` into an exact iteration
 count.
 
-## What is not here in 0.1.0
+## What is not here
 
 **PCA.** Not an oversight and not one flag away — centring is what this package refuses to do to
-a sparse matrix, and a dense implementation would be Math.NET Numerics' job rather than this
-package's.
+a sparse matrix, and [ADR 0004](../decisions/0004-what-is-written-here-and-what-is-delegated.md)
+delegates the dense components and projection to ML.NET and NumFlat.
+[`PrincipalComponentVariance`](../reference/decomposition/factorization/principalcomponentvariance.md)
+reports the variance each component explains, which ML.NET's PCA reports on no target and which
+is how many components to keep.
 
 **`solver="cd"`.** Only the multiplicative updates ship. Coordinate descent is scikit-learn's
 default solver and converges differently, so it is a second parity target rather than a faster
@@ -199,10 +202,6 @@ caller's to arrange.
 so it cannot be checked against the reference entry by entry — the reason above, and
 [ADR 0004](../decisions/0004-what-is-written-here-and-what-is-delegated.md) again. `NndSvda` is what it
 approximates, without the noise.
-
-**A `Transform` for NMF.** Projecting an unseen row onto a non-negative basis is a factorization
-with `H` held fixed, not a product, and shipping it under the SVD's name would promise a cost it
-does not have.
 
 ## Parity
 
