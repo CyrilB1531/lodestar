@@ -746,21 +746,28 @@ jobs:
     if: ${{ !cancelled() && github.event.pull_request.draft == false && needs.changes.outputs.skip_build != 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The 8.0 and 9.0 SDKs bring the runtimes the consumer below runs on, rather than relying on
+      # the image to carry them. The build still uses SDK 10, the newest installed, because
+      # global.json pins no SDK.
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
 
       # The sample restores from ./artifacts, so the packages must exist before
       # it: this gate tests what is about to ship, not what already shipped.
       #
-      # Packing Lodestar.Fuzzy restores Lodestar.Text from nuget.org, because src/
-      # reaches it by PackageReference and has no local feed. That extraction
-      # must not be visible to the sample: the global packages folder is
-      # consulted ahead of every source, so a published package sitting in it
-      # wins over the one just built whenever the two share a version, and the
-      # gate silently validates the wrong assembly. Separate folders make the
-      # two restores independent; samples/NuGet.config maps Lodestar.* to the
-      # local feed so the sample's restore can only succeed from ./artifacts.
+      # Each restore below gets a package folder of its own, because the global
+      # packages folder is consulted ahead of every source: a Lodestar package
+      # already extracted there at the version just packed -- a published one, or
+      # one an earlier restore took -- wins over ./artifacts, and the gate silently
+      # validates the wrong assembly. Packing restores no Lodestar package, since src/
+      # reaches its siblings by ProjectReference (#1739), so an empty folder per
+      # consumer means every Lodestar.* it resolves comes from this pack;
+      # samples/NuGet.config maps Lodestar.* to the local feed so it cannot come
+      # from anywhere else.
       - name: Pack
         env:
           NUGET_PACKAGES: ${{ runner.temp }}/pack-packages
@@ -793,6 +800,22 @@ jobs:
         env:
           NUGET_PACKAGES: ${{ runner.temp }}/sample-packages
         run: dotnet run --project samples/Lodestar.Sample --configuration Release
+
+      # The sample above is net10.0, so it never reads a netstandard dependency group. A net8.0 or
+      # net9.0 app does, and resolves it against that framework's assets: that is where
+      # Extensions.VectorData's build referenced Microsoft.Bcl.AsyncInterfaces with nothing
+      # bringing it (#1881). Each build runs on its own runtime, installed above, and with no
+      # roll-forward: on 10 a reference newer than net8.0's in-box version would resolve and pass.
+      # A missing runtime fails the step instead. A wrong answer exits 1. Here rather than in a job
+      # of its own, because these are the packages it must judge and packing them again would cost
+      # another 81 s (#1077).
+      - name: A net8.0 and a net9.0 app consume the netstandard builds
+        env:
+          NUGET_PACKAGES: ${{ runner.temp }}/net8-consumer-packages
+        run: |
+          for framework in net8.0 net9.0; do
+            dotnet run --project samples/Lodestar.Net8Consumer --configuration Release --framework "$framework"
+          done
 
   docs-snippets:
     name: Guide snippets compile, reference snippets run

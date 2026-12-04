@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Fail when the sample can print a number in the contributor's culture.
+"""Fail when a sample can print a number in the contributor's culture.
 
-The sample is the packaging gate: CI runs it on every pull request and a
-contributor reads its output to see that a package works. String interpolation
+Every console app under samples/ is one CI runs, and a contributor reads its
+output to see that a package works. Lodestar.Sample, the packaging gate, is
+where this was found. String interpolation
 formats through CurrentCulture, so `{value:F3}` printed 0,807 on a French
 console and 0.807 on CI -- the same commit, two outputs, and nothing failing,
 because the gate checks that every public type is reachable rather than what
@@ -16,7 +17,7 @@ Two things are checked, because neither covers the other:
 
   1. No interpolated hole carries a numeric format specifier. Those are the
      rewritable ones, and Inv.F3(...) is what they become.
-  2. Program.cs still pins the thread culture. That covers what a syntactic
+  2. Each console app's Program.cs still pins the thread culture. That covers what a syntactic
      scan cannot -- a bare {value} hole whose expression is a double, which
      reads exactly like a bare {count} hole whose expression is an int.
 
@@ -31,9 +32,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SAMPLE = "samples/Lodestar.Sample"
-ENTRY_POINT = f"{SAMPLE}/Program.cs"
-HELPER = f"{SAMPLE}/Inv.cs"
+SAMPLES = "samples"
+ENTRY_POINT = "Program.cs"
+HELPER = "samples/Lodestar.Sample/Inv.cs"
 
 # A hole's closing half, walked backwards to its brace by _opening_brace below.
 # Letter then digits only -- the sample embeds JSON, where ":10}" is data.
@@ -43,16 +44,41 @@ FORMAT_SUFFIX = re.compile(r":[A-Za-z]\d*\}")
 # Inv.F3(expr) has to keep the alignment rather than swallow it.
 ALIGNED_HOLE = re.compile(r"^\{.*,\s*-?\d+\s*:[A-Za-z]\d*\}$")
 
+# What makes a project a console app, and so one owing a Program.cs that pins the culture.
+EXECUTABLE = re.compile(r"<OutputType>\s*Exe\s*</OutputType>", re.IGNORECASE)
+
 # What Program.cs must still do. Matched on the assignment rather than on the
 # comment above it, so rewording the comment does not fail the build.
 PINS_CULTURE = re.compile(
     r"CultureInfo\.DefaultThreadCurrentCulture\s*=\s*CultureInfo\.InvariantCulture")
 
 USAGE = "usage: check_sample_culture.py"
+ENCODING = "utf-8"
 
 
-def tracked_sample_sources() -> list[str]:
-    """The sample's tracked .cs files, repository-relative, and never bin/ or obj/.
+def sample_projects() -> list[str]:
+    """Every project directly under samples/, repository-relative, found by its .csproj.
+
+    Discovered rather than listed, so a sample added later is checked without anyone
+    remembering this file; a committed and an uncommitted one count alike, as the
+    sources below do, while an ignored one does not.
+    """
+    listed = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files",
+         "--cached", "--others", "--exclude-standard", f"{SAMPLES}/*/*.csproj"],
+        capture_output=True, text=True, check=True)
+    return sorted({str(Path(p).parent.as_posix()) for p in listed.stdout.split()
+                   if len(Path(p).parts) == 3 and (ROOT / p).is_file()})
+
+
+def is_executable(project: str) -> bool:
+    """Whether a sample's .csproj builds a console app, the one kind with a Program.cs to pin."""
+    return any(EXECUTABLE.search(csproj.read_text(encoding=ENCODING))
+               for csproj in (ROOT / project).glob("*.csproj"))
+
+
+def tracked_sample_sources(project: str) -> list[str]:
+    """One sample's .cs files, committed or not, repository-relative, never bin/ or obj/.
 
     git ls-files rather than a glob: the build output holds copies of these same
     sources, and a sweep that reached them would report findings nobody can fix
@@ -60,11 +86,11 @@ def tracked_sample_sources() -> list[str]:
     """
     listed = subprocess.run(
         ["git", "-C", str(ROOT), "ls-files",
-         "--cached", "--others", "--exclude-standard", f"{SAMPLE}/*.cs"],
+         "--cached", "--others", "--exclude-standard", f"{project}/*.cs"],
         capture_output=True, text=True, check=True)
 
-    # `--others` reaches a sample not yet committed; `--exclude-standard` keeps
-    # the build output this docstring rules out from coming back in through it.
+    # `--others` reaches a sample not yet committed; `--exclude-standard` keeps the build
+    # output this docstring rules out, and DocSnippets' generated sources, from coming back in.
     return [p for p in listed.stdout.split() if (ROOT / p).is_file()]
 
 
@@ -100,7 +126,7 @@ def formatted_holes(line: str) -> list[str]:
 def _holes_in(relative: str) -> list[str]:
     """Every formatted hole in one file, already rendered as a finding line."""
     findings = []
-    text = (ROOT / relative).read_text(encoding="utf-8")
+    text = (ROOT / relative).read_text(encoding=ENCODING)
     for number, line in enumerate(text.splitlines(), start=1):
         for hole in formatted_holes(line):
             kind = "aligned " if ALIGNED_HOLE.match(hole) else ""
@@ -110,38 +136,59 @@ def _holes_in(relative: str) -> list[str]:
     return findings
 
 
+def _entry_point_pin(project: str) -> list[str] | None:
+    """The finding for an executable whose entry point leaves the culture unpinned.
+
+    None when the entry point is missing, which main turns into exit code 2.
+    """
+    entry_point = f"{project}/{ENTRY_POINT}"
+    entry = ROOT / entry_point
+    if not entry.exists():
+        print(f"error: {entry_point} is missing", file=sys.stderr)
+        return None
+    if PINS_CULTURE.search(entry.read_text(encoding=ENCODING)):
+        return []
+    return [f"{entry_point}: does not pin CultureInfo.DefaultThreadCurrentCulture "
+            "to InvariantCulture, which is what covers a hole carrying no format "
+            "specifier"]
+
+
 def main(argv: list[str]) -> int:
     if argv[1:]:
         print(USAGE, file=sys.stderr)
         return 2
 
-    sources = tracked_sample_sources()
-    if not sources:
-        print(f"error: no tracked .cs files under {SAMPLE}", file=sys.stderr)
+    projects = sample_projects()
+    if not projects:
+        print(f"error: no project under {SAMPLES}/", file=sys.stderr)
         return 2
 
     findings = []
-    for relative in sources:
-        findings.extend(_holes_in(relative))
+    scanned = 0
+    for project in projects:
+        sources = tracked_sample_sources(project)
+        if not sources:
+            print(f"error: no .cs files under {project}", file=sys.stderr)
+            return 2
+        scanned += len(sources)
+        for relative in sources:
+            findings.extend(_holes_in(relative))
 
-    entry = ROOT / ENTRY_POINT
-    if not entry.exists():
-        print(f"error: {ENTRY_POINT} is missing", file=sys.stderr)
-        return 2
-    if not PINS_CULTURE.search(entry.read_text(encoding="utf-8")):
-        findings.append(
-            f"{ENTRY_POINT}: no longer pins CultureInfo.DefaultThreadCurrentCulture "
-            "to InvariantCulture, which is what covers a hole carrying no format "
-            "specifier")
+        if is_executable(project):
+            pin = _entry_point_pin(project)
+            if pin is None:
+                return 2
+            findings.extend(pin)
 
     if findings:
         for finding in findings:
             print(finding)
-        print(f"\n{len(findings)} finding(s). Print numbers through Inv.F3 and its "
-              f"siblings in {HELPER}; see issue #205.")
+        print(f"\n{len(findings)} finding(s). Print numbers through an invariant formatter, "
+              f"as Inv.F3 and its siblings in {HELPER} do; see issue #205.")
         return 1
 
-    print(f"ok  {len(sources)} sample sources print no number in the contributor's culture")
+    print(f"ok  {scanned} sources in {len(projects)} samples print no number in the "
+          "contributor's culture")
     return 0
 
 

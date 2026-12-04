@@ -39,14 +39,13 @@ only the ids: a bare ``"0.2.0"`` is NuGet's shorthand for ``[0.2.0, )``, and an
 edge with the wrong floor is a different edge. Until the packages are on nuget.org every Lodestar
 edge is a ProjectReference (#1739), so its floor is the sibling's declared version.
 
-Each external dependency appears exactly once: ``Microsoft.ML.OnnxRuntime`` under
-``Lodestar.Onnx``, ``Microsoft.Extensions.AI.Abstractions`` under
-``Lodestar.Extensions.AI``, ``MathNet.Numerics`` under
-``Lodestar.Extensions.MathNet``. That is the tier rule of #533, restated by decision
-0003 -- a core package carries no external dependency, and an external dependency
-earns its own satellite named for it -- in assertable form, and decision 0003 adds
-that an interop satellite may take a dependency a core package refused. This file is
-what fails when one reappears where it should not.
+Each external dependency on ``net10.0`` belongs to one satellite or interop package, and
+``EXPECTED`` below is the authority for which -- this prose names none, so it cannot fall
+behind the table again, as it did when three were added without it. That is the tier rule
+of #533, restated by decision 0003 -- a core package carries no external dependency, and
+an external dependency earns its own satellite named for it -- in assertable form, and
+decision 0003 adds that an interop satellite may take a dependency a core package refused.
+This file is what fails when one reappears where it should not.
 """
 
 from __future__ import annotations
@@ -86,9 +85,10 @@ MS_EXTENSIONS_AI = "Microsoft.Extensions.AI.Abstractions"
 MS_VECTORDATA = "Microsoft.Extensions.VectorData.Abstractions"
 MATHNET = "MathNet.Numerics"
 STJ = "System.Text.Json"
+BCL_ASYNC = "Microsoft.Bcl.AsyncInterfaces"
 
 # Span/Memory/Vector<T> are in-box on net10.0, packaged on netstandard2.0 --
-# every package carries this pair there only. Floors match what STJ 10.0.x needs.
+# every netstandard2.0 package carries this pair there only. Floors match what STJ 10.0.x needs.
 POLYFILLS = {"System.Memory": "4.6.3", "System.Numerics.Vectors": "4.6.1"}
 
 # netstandard2.0 only, and only on the packages that ship artifacts -- Text and Embeddings, the two
@@ -169,6 +169,9 @@ EXPECTED: dict[str, dict[str, dict[str, str]]] = {
             EMBEDDINGS: EMBEDDINGS_FLOOR,
             TEXT: TEXT_FLOOR,
             MS_VECTORDATA: MS_ABSTRACTIONS_FLOOR,
+            # IAsyncEnumerable for the net8.0 and net9.0 apps that receive this build, whose
+            # graph brings no Microsoft.Bcl.AsyncInterfaces otherwise (#1881).
+            BCL_ASYNC: "11.0.0",
             **POLYFILLS,
         },
     },

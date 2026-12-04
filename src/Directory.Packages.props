@@ -21,6 +21,12 @@
          dependency is Microsoft.Extensions.AI.Abstractions at this same 11.0.1,
          so the two satellites agree without a range to reconcile. -->
     <PackageVersion Include="Microsoft.Extensions.VectorData.Abstractions" Version="11.0.1" />
+    <!-- netstandard2.0 of Lodestar.Extensions.VectorData alone (#1881). 11.0.0, not 10.0.x:
+         the build compiles against 11.0.0.0, because on that target
+         Microsoft.Extensions.AI.Abstractions 11.0.1 asks for System.Text.Json 11.0.0, which
+         outranks the 10.0.15 pin below there and asks for this package at 11.0.0. A lower
+         assembly version does not satisfy that reference at run time. -->
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0" />
     <!-- 5.0.0 (2022-04-03) is still the only stable release; carried by
          Lodestar.Extensions.MathNet alone, which converts to its types rather
          than computing with them (decision 0003). -->

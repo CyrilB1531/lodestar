@@ -53,9 +53,9 @@ internal sealed class DbscanBlock
     /// <remarks>
     /// One constant cannot serve: the blobs are unit-variance Gaussian, so the distance to a fifth
     /// neighbour grows with the dimension. The margin over the smallest radius that works is not
-    /// cosmetic either — where most of the matrix is noise, NumFlat 1.3.4 loses border samples the
+    /// cosmetic either — where most of the matrix is noise, NumFlat loses border samples the
     /// ascending scan reaches first, and disagreeing libraries cannot be timed against each other.
-    /// <c>bench/README.md</c> section 48 has the nine-point reproducer.
+    /// Found on 1.3.4, still there on 1.3.5; <c>bench/README.md</c> section 48 has the reproducer.
     /// </remarks>
     public static double RadiusFor(int featureCount) => featureCount switch
     {

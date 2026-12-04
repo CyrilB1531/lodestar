@@ -8,7 +8,7 @@ which workflow answers which question, and what has to be green before the merge
 
 | file | name | runs on | what it answers |
 | --- | --- | --- | --- |
-| [`ci.yml`](ci.yml) | `CI` | every pull request, and every push to `main` | everything three of the four required checks stand for: lint, build, test, analyze, pack, the sample, the snippets, the oracles and Windows |
+| [`ci.yml`](ci.yml) | `CI` | every pull request, and every push to `main` | everything three of the four required checks stand for: lint, build, test, analyze, pack, the sample, a net8.0 and net9.0 consumer of the netstandard builds, the snippets, the oracles and Windows |
 | [`pr-closes.yml`](pr-closes.yml) | `Pull request closes` | every pull request, drafts included, and every edit of its description or labels | whether it closes an issue, each an open issue of this repository assigned to its author, unless a bot opened it or it carries `no-issue` — the fourth required check, `Pull request closes only open issues` |
 | [`classify-pull-request.yml`](classify-pull-request.yml) | `Classify a pull request` | a pull request opening, and every push to it | which milestone, labels and boards the changed files earn it. Reconciled on every push, so the attribution follows the diff |
 | [`release.yml`](release.yml) | `Release` | a `Lodestar.*/v*` tag | packs and publishes that one package to GitHub Packages, refusing the job when the tag and `Version.props` disagree |
@@ -51,6 +51,16 @@ packaging gate and `check_nuspec_dependencies.py` blocking after
 packed until #1028 and was named for it until
 [#1073](https://github.com/CyrilB1531/lodestar/issues/1073) — is therefore no longer required by
 name.
+
+`Sample consumes the packages` runs two consumers of the packages it packs: `Lodestar.Sample`, on
+`net10.0`, and `Lodestar.Net8Consumer`, built for `net8.0` and `net9.0`, which receives the
+netstandard builds of all eighteen and resolves their dependency groups against each framework's
+assets. The job installs the `8.0.x` and `9.0.x` SDKs beside `10.0.x`, for the runtimes they bring;
+the build itself stays on SDK 10, the newest installed, because `global.json` pins no SDK.
+Each build runs on its own runtime, with no roll-forward onto `net10.0`, where a reference newer
+than the older framework's in-box version would resolve and pass. The second consumer is what fails when a netstandard build references an assembly no `net8.0` or
+`net9.0` dependency brings ([#1881](https://github.com/CyrilB1531/lodestar/issues/1881)); it
+shares the job because those are the packages it must judge.
 
 The ruleset has **no bypass list, and it binds the administrator**. That is deliberate: a guard
 rail the sole maintainer can step over on a tired evening is a suggestion. Getting past it means

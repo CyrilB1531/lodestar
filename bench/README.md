@@ -2489,8 +2489,9 @@ the row can be read, and `performance.md` gives it.
 
 ## 34. k-means against NumFlat and Meta.Numerics (issue #681)
 
-`Lodestar.Cluster` ships `KMeans` alone. NumFlat 1.3.4 (MIT, `net8.0` only) ships k-means, k-medoids,
-DBSCAN and two Gaussian mixtures; Meta.Numerics 4.2.0 (MS-PL, `netstandard2.0`) ships k-means as
+`Lodestar.Cluster` ships `KMeans` alone. NumFlat (MIT, `net8.0` only) shipped k-means, k-medoids,
+DBSCAN and two Gaussian mixtures when it was read, on 1.3.4 (the bench pins 1.3.5 since). Meta.Numerics
+4.2.0 (MS-PL, `netstandard2.0`) ships k-means as
 `Multivariate.MeansClustering`. Both are referenced by `Lodestar.Text.Benchmarks` alone.
 [Decision 0004](../docs/decisions/0004-what-is-written-here-and-what-is-delegated.md) has the
 reading and what the package does next.
@@ -2958,6 +2959,7 @@ corpus as `the same border point, listed first`:
 | scikit-learn 1.9.0 | `0, 0, 0, 0, 0, 1, 1, 1, 1` |
 | `Lodestar.Cluster` | `0, 0, 0, 0, 0, 1, 1, 1, 1` |
 | NumFlat 1.3.4 | `-1, 0, 0, 0, 0, 1, 1, 1, 1` |
+| NumFlat 1.3.5, re-run 2026-12-04 | `-1, 0, 0, 0, 0, 1, 1, 1, 1` |
 
 The point at `1.3` has three neighbours and needs four, so it is not a core sample. Listed first,
 the scan reaches it before any cluster has been grown and NumFlat marks it noise permanently; the

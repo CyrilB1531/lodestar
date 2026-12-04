@@ -287,9 +287,11 @@ local build is not a green quality gate.
 
 - **The packaging gate.** `samples/Lodestar.Sample` consumes the packages from `./artifacts`
   through `samples/NuGet.config`, and every new public type must be reachable from it by a member
-  reference: new public API means a new use in `Lot*.cs`. Both sample builds need a fresh `pack`
-  **and** an isolated `NUGET_PACKAGES`, or they judge the published packages instead of the working
-  tree (CONTRIBUTING.md's Definition of done).
+  reference: new public API means a new use in `Lot*.cs`. `samples/Lodestar.Net8Consumer`, built for
+  `net8.0` and `net9.0`, is the only consumer of the netstandard dependency groups; when to run it
+  is in CONTRIBUTING.md's [*Definition of done*](CONTRIBUTING.md#definition-of-done). Each sample build needs a fresh `pack` **and** an isolated
+  `NUGET_PACKAGES`, or it judges the published packages instead of the working tree
+  (CONTRIBUTING.md's Definition of done).
 - **The doc-snippets gate.** Every ` ```csharp ` fence in `README.md`, `docs/guides/` and
   `docs/reference/*/*.md` compiles against the packed packages, so a renamed method fails CI. The
   reference fences are **executed** on top of that, and a trailing `// =>` is an assertion on the

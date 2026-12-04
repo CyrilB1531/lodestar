@@ -8,30 +8,44 @@ for traceability.
 
 ## Runtime / shipped dependencies
 
-`Lodestar.Text`, `Lodestar.Fuzzy` and `Lodestar.Metrics` have **no** runtime
-dependencies on `net10.0`, by design (§3).
+The external dependencies the packed `.nuspec` files declare, which
+`tools/check_nuspec_dependencies.py` asserts. The thirteen core packages declare **none** on
+`net10.0`, by design
+([decision 0003](docs/decisions/0003-the-package-layout-tiers-boundaries-and-edges.md)); an
+external dependency on `net10.0` is the reason a satellite or interop package exists.
 
 | Component | License | Shipped by | Target |
 | --- | --- | --- | --- |
-| Microsoft.ML.OnnxRuntime | MIT | `Lodestar.Embeddings` | both |
-| System.Memory | MIT | all four packages | `netstandard2.0` only |
-| System.Numerics.Vectors | MIT | all four packages | `netstandard2.0` only |
+| ILGPU | NCSA | `Lodestar.Gpu` | both (`net10.0`, `netstandard2.1`) |
+| MathNet.Numerics | MIT | `Lodestar.Extensions.MathNet` | both |
+| Microsoft.Bcl.AsyncInterfaces | MIT | `Lodestar.Extensions.VectorData` | `netstandard2.0` only |
+| Microsoft.Extensions.AI.Abstractions | MIT | `Lodestar.Extensions.AI` | both |
+| Microsoft.Extensions.VectorData.Abstractions | MIT | `Lodestar.Extensions.VectorData` | both |
+| Microsoft.ML.OnnxRuntime | MIT | `Lodestar.Onnx` | both |
+| System.Memory | MIT | every package but `Lodestar.Gpu` | `netstandard2.0` only |
+| System.Numerics.Vectors | MIT | every package but `Lodestar.Gpu` | `netstandard2.0` only |
 | System.Text.Json | MIT | `Lodestar.Text`, `Lodestar.Embeddings` | `netstandard2.0` only |
 
 `System.Memory` and `System.Numerics.Vectors` supply `Span`, `Memory`,
 `ArrayPool` and `Vector<T>`, which are in-box on `net10.0`. They appear only in
-the `netstandard2.0` dependency group of each package.
+the `netstandard2.0` dependency group of each package but `Lodestar.Gpu`, whose
+other build is `netstandard2.1`, where both are in-box too.
 
 `System.Text.Json` is likewise in-box from `net8.0` onwards, and appears only in
 the `netstandard2.0` group. It backs the persistence layer — saving a fitted
-vectorizer, reading a `tokenizer.json` — and is the one place the "no external
-dependencies" rule is knowingly bent rather than a polyfill for something the
+vectorizer, reading a `tokenizer.json` — and is the one place a core package bends the
+"no external dependencies" rule knowingly rather than a polyfill for something the
 modern framework already provides. `Lodestar.Fuzzy` ships no I/O and does not
 take it. The reasoning is in
 [`docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md`](docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
-ONNX Runtime is deliberately isolated to `Lodestar.Embeddings`, so consumers of
-the distance, vectorization and fuzzy-matching packages take no native
+`Microsoft.Bcl.AsyncInterfaces` supplies `IAsyncEnumerable` to the `netstandard2.0` build of
+`Lodestar.Extensions.VectorData`, which every app before `net10.0` receives, net8.0 and net9.0
+among them
+([#1881](https://github.com/CyrilB1531/lodestar/issues/1881)).
+
+ONNX Runtime is deliberately isolated to `Lodestar.Onnx`, so consumers of
+the distance, vectorization, embedding and fuzzy-matching packages take no native
 dependency.
 
 ## Redistributed resources (shipped inside the assemblies)

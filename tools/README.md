@@ -88,7 +88,9 @@ given:
   sample it is followed by. Six hard-coded pack lists exist in this repository
   (seven until #1028); every one that something reads stayed current, where this
   one packed nine of fifteen until #597. `samples/Lodestar.Sample.csproj`'s own references are the source of
-  truth, and order is not compared.
+  truth, and order is not compared. It also refuses a `samples/Lodestar.Net8Consumer` that does not
+  reference every package under `src/`, since it alone judges their netstandard dependency groups
+  (#1881), or whose `Program.cs` expects a deployed count other than theirs.
 - `check_claude_md_packages.py` refuses a CLAUDE.md architecture table that has
   drifted from `src/`. It checks three things against what owns them: the row set
   against the directories under `src/`, the count in the prose against that same
@@ -989,21 +991,27 @@ Two checks, because neither covers the other:
    them. The specifier must be a letter followed by digits: the sample embeds
    vocabularies as JSON, where `:10}` is data rather than a format. A *custom*
    format (`{value:0.###}`) is therefore not matched, and is left to check 2.
-2. **`Program.cs` still pins the thread culture.** That covers what no syntactic
+2. **Each console app's `Program.cs` still pins the thread culture.** That covers what no syntactic
    scan can: a bare `{value}` hole whose expression is a `double` reads exactly
    like a bare `{count}` hole whose expression is an `int`. Matched on the
    assignment rather than the comment above it, so rewording the comment does not
    fail the build.
 
-Sources come from `git ls-files`, never a glob: `bin/` and `obj/` hold copies of
-every sample source, and editing those would turn the guard green while the files
-that ship still printed in the contributor's culture.
+Every project directly under `samples/` is checked — `Lodestar.Sample`,
+`Lodestar.Net8Consumer` and `Lodestar.DocSnippets` today — found by a `.csproj` that
+`git ls-files` reports, tracked or untracked but not ignored, rather than listed, so a sample added later is covered without an edit here
+([#1881](https://github.com/CyrilB1531/lodestar/issues/1881)). Sources come from
+`git ls-files`, never a glob: `bin/` and `obj/` hold copies of every sample source,
+and editing those would turn the guard green while the files that ship still printed
+in the contributor's culture; DocSnippets' `Generated/` is ignored the same way.
 
 Exit codes:
 
 - `0` — clean.
-- `1` — findings printed, each naming its file, line and hole.
-- `2` — bad usage, or no tracked sample sources to scan.
+- `1` — findings printed, each naming its file and line: a formatted hole, or an entry
+  point that does not pin the culture.
+- `2` — bad usage; no project under `samples/`; a project with no `.cs` source to scan; or a
+  console app (`<OutputType>Exe</OutputType>`) with no `Program.cs` — a library sample owes none.
 
 ## `check_machine_paths.py`
 

@@ -48,9 +48,22 @@ counterpart, with every deliberate divergence.
 An interop package ([decision 0003](https://github.com/CyrilB1531/lodestar/blob/main/docs/decisions/0003-the-package-layout-tiers-boundaries-and-edges.md)),
 built for `net10.0` and `netstandard2.0`:
 
-- `Lodestar.Embeddings` 0.8.0 or later
-- `Lodestar.Text` 0.7.0 or later
+- `Lodestar.Embeddings` 0.8.1 or later
+- `Lodestar.Text` 0.7.1 or later
 - `Microsoft.Extensions.VectorData.Abstractions` 11.0.1 or later
+- `Microsoft.Bcl.AsyncInterfaces` 11.0.0 or later, on `netstandard2.0` only
+- `System.Memory` 4.6.3 or later, on `netstandard2.0` only
+- `System.Numerics.Vectors` 4.6.1 or later, on `netstandard2.0` only
+
+A netcoreapp2.0 to net9.0 app, or a .NET Framework 4.6.1 one, receives the `netstandard2.0` build,
+and with it `Microsoft.Bcl.AsyncInterfaces` 11.0.0, whose build warns that it does not support that
+target.
+The warning carries no code, so `NoWarn` cannot name it. It fails a build that treats MSBuild
+warnings as errors — `-warnaserror` or `MSBuildTreatWarningsAsErrors`; the `TreatWarningsAsErrors`
+property alone leaves it a warning — unless the app sets
+`<SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>`.
+It is accepted rather than worked around: net8.0 and net9.0 left support in November 2026, and
+the other targets earlier.
 
 ## Documentation
 
