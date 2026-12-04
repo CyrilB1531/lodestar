@@ -21,8 +21,7 @@ public class ClusteringAgreementBenchmarks
     private int[] _predicted = [];
 
     /// <summary>How many samples.</summary>
-    [Params(100_000)]
-    public int Samples { get; set; }
+    private const int Samples = 100_000;
 
     /// <summary>How many clusters on each side, so up to its square in cells.</summary>
     [Params(10, 100)]

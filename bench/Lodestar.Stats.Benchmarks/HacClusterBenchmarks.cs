@@ -34,8 +34,7 @@ public class HacClusterBenchmarks
     public int SampleSize { get; set; }
 
     /// <summary>Lags read by the HAC row; the cluster and baseline rows ignore it.</summary>
-    [Params(4)]
-    public int Lags { get; set; }
+    private const int Lags = 4;
 
     [GlobalSetup]
     public void Setup()

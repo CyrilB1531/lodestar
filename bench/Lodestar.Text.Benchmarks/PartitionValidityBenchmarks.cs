@@ -16,8 +16,7 @@ public class PartitionValidityBenchmarks
     private double[] _features = [];
 
     /// <summary>How many samples.</summary>
-    [Params(1_000_000)]
-    public int Samples { get; set; }
+    private const int Samples = 1_000_000;
 
     [GlobalSetup]
     public void Setup()

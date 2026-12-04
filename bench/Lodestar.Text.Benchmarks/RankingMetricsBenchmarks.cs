@@ -22,8 +22,7 @@ public class RankingMetricsBenchmarks
     private bool[] _relevant = [];
 
     /// <summary>How many rows.</summary>
-    [Params(100_000)]
-    public int Rows { get; set; }
+    private const int Rows = 100_000;
 
     [GlobalSetup]
     public void Setup()
