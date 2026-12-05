@@ -1,5 +1,7 @@
 # Lodestar.Onnx
 
+[![Lodestar.Onnx on NuGet](https://img.shields.io/nuget/v/Lodestar.Onnx?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Onnx)
+
 Runs a transformer encoder exported to ONNX and pools its token outputs into a sentence
 embedding, through ONNX Runtime. It was split out of `Lodestar.Embeddings` so that tokenizing,
 pooling or searching never restores a native runtime; install this package only when you run the

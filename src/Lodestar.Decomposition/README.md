@@ -1,5 +1,7 @@
 # Lodestar.Decomposition
 
+[![Lodestar.Decomposition on NuGet](https://img.shields.io/nuget/v/Lodestar.Decomposition?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Decomposition)
+
 Truncated SVD and non-negative matrix factorization over a sparse matrix, without
 centring it: latent semantic analysis on a term-document matrix, with the explained variance, and
 NMF for a parts-based decomposition. Randomized SVD with all three power-iteration normalizers,

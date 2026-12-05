@@ -308,7 +308,10 @@ def lead_sentence(body: str) -> str:
 
 
 def _first_paragraph(body: str) -> str:
-    """The first run of prose lines after the H1: no heading, quote, table, list or fence."""
+    """The first run of prose lines after the H1: no heading, quote, table, list, fence or badge.
+
+    A package README opens with its nuget.org badge (#1890), a line of images and no prose.
+    """
     paragraph: list[str] = []
     fenced = False
     for line in body.splitlines()[1:]:
@@ -316,7 +319,7 @@ def _first_paragraph(body: str) -> str:
         if stripped.startswith("```"):
             fenced = not fenced
         prose = stripped and not fenced and not stripped.startswith(
-            ("```", "#", ">", "|", "<!--", "- ", "* "))
+            ("```", "#", ">", "|", "<!--", "- ", "* ", "[![", "!["))
         if prose:
             paragraph.append(stripped)
         elif paragraph:

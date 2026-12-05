@@ -1,9 +1,7 @@
 # Lodestar
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=CyrilB1531_data.net&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=CyrilB1531_data.net)
-[![Lodestar.Text on NuGet](https://img.shields.io/nuget/v/Lodestar.Text?label=Lodestar.Text&color=004880)](https://www.nuget.org/packages/Lodestar.Text)
-[![Lodestar.Embeddings on NuGet](https://img.shields.io/nuget/v/Lodestar.Embeddings?label=Lodestar.Embeddings&color=004880)](https://www.nuget.org/packages/Lodestar.Embeddings)
-[![Lodestar.Stats on NuGet](https://img.shields.io/nuget/v/Lodestar.Stats?label=Lodestar.Stats&color=004880)](https://www.nuget.org/packages/Lodestar.Stats)
+[![18 packages on NuGet](https://img.shields.io/badge/NuGet-18%20packages-004880)](https://www.nuget.org/packages?q=owner%3ACyrilB1531+Lodestar)
 [![Targets net10.0 and netstandard2.0](https://img.shields.io/badge/targets-net10.0%20%7C%20netstandard2.0-512bd4)](docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md)
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
@@ -45,32 +43,51 @@ comparisons. **Core** packages carry no external dependency; a **satellite** car
 dependency that is its reason to exist; an **interop** package converts to another library's
 types ([decision 0003](docs/decisions/0003-the-package-layout-tiers-boundaries-and-edges.md)).
 
-| package | tier | what it does |
-| --- | --- | --- |
-| [`Lodestar.Abstractions`](src/Lodestar.Abstractions/README.md) | core | `CsrMatrix`, its products, and the public data types the packages declare that carry no logic |
-| [`Lodestar.Text`](src/Lodestar.Text/README.md) | core | string distances, phonetics, stemmers, tokenizers, sparse vectorizers, BM25, keyword extraction |
-| [`Lodestar.Embeddings`](src/Lodestar.Embeddings/README.md) | core | Hugging Face tokenizers without Python, batch encoding, pooling, SIMD nearest-neighbour search |
-| [`Lodestar.Fuzzy`](src/Lodestar.Fuzzy/README.md) | core | rapidfuzz's `fuzz.*` and `process.extract`, and deduplication |
-| [`Lodestar.Metrics`](src/Lodestar.Metrics/README.md) | core | classification, regression, clustering and ranking metrics at scikit-learn parity |
-| [`Lodestar.Conformal`](src/Lodestar.Conformal/README.md) | core | split and cross-conformal intervals (CV+, Jackknife+) and prediction sets, at MAPIE parity |
-| [`Lodestar.Decomposition`](src/Lodestar.Decomposition/README.md) | core | truncated SVD and NMF over a sparse matrix, the Householder QR, explained variance |
-| [`Lodestar.Cluster`](src/Lodestar.Cluster/README.md) | core | k-means, DBSCAN and agglomerative clustering at scikit-learn parity |
-| [`Lodestar.Preprocessing`](src/Lodestar.Preprocessing/README.md) | core | scalers, encoders, imputers and the cross-validation splitters at scikit-learn parity |
-| [`Lodestar.Stats`](src/Lodestar.Stats/README.md) | core | classical hypothesis tests at scipy.stats parity |
-| [`Lodestar.Stats.Regression`](src/Lodestar.Stats.Regression/README.md) | core | least squares, GLM and multinomial logit with statsmodels' whole inference table; instrumental variables and panel regression at linearmodels parity |
-| [`Lodestar.Stats.TimeSeries`](src/Lodestar.Stats.TimeSeries/README.md) | core | ACF, PACF, Ljung-Box, ADF, KPSS, seasonal decomposition and VAR, at statsmodels parity |
-| [`Lodestar.Survival`](src/Lodestar.Survival/README.md) | core | Kaplan-Meier, Nelson-Aalen, the log-rank family, the concordance index, Cox regression, Aalen's additive model and the parametric and accelerated failure time models, at lifelines parity |
-| [`Lodestar.Onnx`](src/Lodestar.Onnx/README.md) | satellite | an ONNX encoder run in-process, pooled into a sentence embedding |
-| [`Lodestar.Gpu`](src/Lodestar.Gpu/README.md) | satellite | ILGPU kernels over device-resident embeddings, matrices and text |
-| [`Lodestar.Extensions.AI`](src/Lodestar.Extensions.AI/README.md) | interop | the ONNX embedding path behind `IEmbeddingGenerator` |
-| [`Lodestar.Extensions.MathNet`](src/Lodestar.Extensions.MathNet/README.md) | interop | `CsrMatrix` to and from Math.NET's sparse matrix |
-| [`Lodestar.Extensions.VectorData`](src/Lodestar.Extensions.VectorData/README.md) | interop | an in-process `Microsoft.Extensions.VectorData` store with hybrid search |
+| package | tier | NuGet | what it does |
+| --- | --- | --- | --- |
+| [`Lodestar.Abstractions`](src/Lodestar.Abstractions/README.md) | core | [![Lodestar.Abstractions version](https://img.shields.io/nuget/v/Lodestar.Abstractions?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Abstractions) [![Lodestar.Abstractions downloads](https://img.shields.io/nuget/dt/Lodestar.Abstractions?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Abstractions) | `CsrMatrix`, its products, and the public data types the packages declare that carry no logic |
+| [`Lodestar.Text`](src/Lodestar.Text/README.md) | core | [![Lodestar.Text version](https://img.shields.io/nuget/v/Lodestar.Text?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Text) [![Lodestar.Text downloads](https://img.shields.io/nuget/dt/Lodestar.Text?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Text) | string distances, phonetics, stemmers, tokenizers, sparse vectorizers, BM25, keyword extraction |
+| [`Lodestar.Embeddings`](src/Lodestar.Embeddings/README.md) | core | [![Lodestar.Embeddings version](https://img.shields.io/nuget/v/Lodestar.Embeddings?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Embeddings) [![Lodestar.Embeddings downloads](https://img.shields.io/nuget/dt/Lodestar.Embeddings?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Embeddings) | Hugging Face tokenizers without Python, batch encoding, pooling, SIMD nearest-neighbour search |
+| [`Lodestar.Fuzzy`](src/Lodestar.Fuzzy/README.md) | core | [![Lodestar.Fuzzy version](https://img.shields.io/nuget/v/Lodestar.Fuzzy?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Fuzzy) [![Lodestar.Fuzzy downloads](https://img.shields.io/nuget/dt/Lodestar.Fuzzy?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Fuzzy) | rapidfuzz's `fuzz.*` and `process.extract`, and deduplication |
+| [`Lodestar.Metrics`](src/Lodestar.Metrics/README.md) | core | [![Lodestar.Metrics version](https://img.shields.io/nuget/v/Lodestar.Metrics?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Metrics) [![Lodestar.Metrics downloads](https://img.shields.io/nuget/dt/Lodestar.Metrics?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Metrics) | classification, regression, clustering and ranking metrics at scikit-learn parity |
+| [`Lodestar.Conformal`](src/Lodestar.Conformal/README.md) | core | [![Lodestar.Conformal version](https://img.shields.io/nuget/v/Lodestar.Conformal?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Conformal) [![Lodestar.Conformal downloads](https://img.shields.io/nuget/dt/Lodestar.Conformal?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Conformal) | split and cross-conformal intervals (CV+, Jackknife+) and prediction sets, at MAPIE parity |
+| [`Lodestar.Decomposition`](src/Lodestar.Decomposition/README.md) | core | [![Lodestar.Decomposition version](https://img.shields.io/nuget/v/Lodestar.Decomposition?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Decomposition) [![Lodestar.Decomposition downloads](https://img.shields.io/nuget/dt/Lodestar.Decomposition?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Decomposition) | truncated SVD and NMF over a sparse matrix, the Householder QR, explained variance |
+| [`Lodestar.Cluster`](src/Lodestar.Cluster/README.md) | core | [![Lodestar.Cluster version](https://img.shields.io/nuget/v/Lodestar.Cluster?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Cluster) [![Lodestar.Cluster downloads](https://img.shields.io/nuget/dt/Lodestar.Cluster?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Cluster) | k-means, DBSCAN and agglomerative clustering at scikit-learn parity |
+| [`Lodestar.Preprocessing`](src/Lodestar.Preprocessing/README.md) | core | [![Lodestar.Preprocessing version](https://img.shields.io/nuget/v/Lodestar.Preprocessing?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Preprocessing) [![Lodestar.Preprocessing downloads](https://img.shields.io/nuget/dt/Lodestar.Preprocessing?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Preprocessing) | scalers, encoders, imputers and the cross-validation splitters at scikit-learn parity |
+| [`Lodestar.Stats`](src/Lodestar.Stats/README.md) | core | [![Lodestar.Stats version](https://img.shields.io/nuget/v/Lodestar.Stats?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Stats) [![Lodestar.Stats downloads](https://img.shields.io/nuget/dt/Lodestar.Stats?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Stats) | classical hypothesis tests at scipy.stats parity |
+| [`Lodestar.Stats.Regression`](src/Lodestar.Stats.Regression/README.md) | core | [![Lodestar.Stats.Regression version](https://img.shields.io/nuget/v/Lodestar.Stats.Regression?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Stats.Regression) [![Lodestar.Stats.Regression downloads](https://img.shields.io/nuget/dt/Lodestar.Stats.Regression?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Stats.Regression) | least squares, GLM and multinomial logit with statsmodels' whole inference table; instrumental variables and panel regression at linearmodels parity |
+| [`Lodestar.Stats.TimeSeries`](src/Lodestar.Stats.TimeSeries/README.md) | core | [![Lodestar.Stats.TimeSeries version](https://img.shields.io/nuget/v/Lodestar.Stats.TimeSeries?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Stats.TimeSeries) [![Lodestar.Stats.TimeSeries downloads](https://img.shields.io/nuget/dt/Lodestar.Stats.TimeSeries?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Stats.TimeSeries) | ACF, PACF, Ljung-Box, ADF, KPSS, seasonal decomposition and VAR, at statsmodels parity |
+| [`Lodestar.Survival`](src/Lodestar.Survival/README.md) | core | [![Lodestar.Survival version](https://img.shields.io/nuget/v/Lodestar.Survival?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Survival) [![Lodestar.Survival downloads](https://img.shields.io/nuget/dt/Lodestar.Survival?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Survival) | Kaplan-Meier, Nelson-Aalen, the log-rank family, the concordance index, Cox regression, Aalen's additive model and the parametric and accelerated failure time models, at lifelines parity |
+| [`Lodestar.Onnx`](src/Lodestar.Onnx/README.md) | satellite | [![Lodestar.Onnx version](https://img.shields.io/nuget/v/Lodestar.Onnx?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Onnx) [![Lodestar.Onnx downloads](https://img.shields.io/nuget/dt/Lodestar.Onnx?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Onnx) | an ONNX encoder run in-process, pooled into a sentence embedding |
+| [`Lodestar.Gpu`](src/Lodestar.Gpu/README.md) | satellite | [![Lodestar.Gpu version](https://img.shields.io/nuget/v/Lodestar.Gpu?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Gpu) [![Lodestar.Gpu downloads](https://img.shields.io/nuget/dt/Lodestar.Gpu?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Gpu) | ILGPU kernels over device-resident embeddings, matrices and text |
+| [`Lodestar.Extensions.AI`](src/Lodestar.Extensions.AI/README.md) | interop | [![Lodestar.Extensions.AI version](https://img.shields.io/nuget/v/Lodestar.Extensions.AI?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Extensions.AI) [![Lodestar.Extensions.AI downloads](https://img.shields.io/nuget/dt/Lodestar.Extensions.AI?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Extensions.AI) | the ONNX embedding path behind `IEmbeddingGenerator` |
+| [`Lodestar.Extensions.MathNet`](src/Lodestar.Extensions.MathNet/README.md) | interop | [![Lodestar.Extensions.MathNet version](https://img.shields.io/nuget/v/Lodestar.Extensions.MathNet?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Extensions.MathNet) [![Lodestar.Extensions.MathNet downloads](https://img.shields.io/nuget/dt/Lodestar.Extensions.MathNet?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Extensions.MathNet) | `CsrMatrix` to and from Math.NET's sparse matrix |
+| [`Lodestar.Extensions.VectorData`](src/Lodestar.Extensions.VectorData/README.md) | interop | [![Lodestar.Extensions.VectorData version](https://img.shields.io/nuget/v/Lodestar.Extensions.VectorData?label=&color=004880)](https://www.nuget.org/packages/Lodestar.Extensions.VectorData) [![Lodestar.Extensions.VectorData downloads](https://img.shields.io/nuget/dt/Lodestar.Extensions.VectorData?label=downloads&color=004880)](https://www.nuget.org/packages/Lodestar.Extensions.VectorData) | an in-process `Microsoft.Extensions.VectorData` store with hybrid search |
 
 ## Getting started
 
+Install the package for the task; each brings the packages it depends on, so
+`Lodestar.Abstractions` arrives with any of them.
+
 ```bash
-dotnet add package Lodestar.Text
+dotnet add package Lodestar.Text              # distances, phonetics, stemmers, vectorizers, BM25
+dotnet add package Lodestar.Fuzzy             # rapidfuzz's fuzz.* and process.extract
+dotnet add package Lodestar.Embeddings        # Hugging Face tokenizers, pooling, kNN search
+dotnet add package Lodestar.Onnx              # an ONNX sentence encoder, in process
+dotnet add package Lodestar.Metrics           # scikit-learn's metrics
+dotnet add package Lodestar.Preprocessing     # scalers, encoders, imputers, CV splitters
+dotnet add package Lodestar.Cluster           # k-means, DBSCAN, agglomerative clustering
+dotnet add package Lodestar.Decomposition     # truncated SVD and NMF over a sparse matrix
+dotnet add package Lodestar.Conformal         # conformal intervals and prediction sets
+dotnet add package Lodestar.Stats             # scipy.stats hypothesis tests
+dotnet add package Lodestar.Stats.Regression  # statsmodels' regression inference table
+dotnet add package Lodestar.Stats.TimeSeries  # ACF, ADF, KPSS, seasonal decomposition
+dotnet add package Lodestar.Survival          # lifelines: Kaplan-Meier, Cox, AFT
 ```
+
+`Lodestar.Gpu` and the three `Lodestar.Extensions.*` packages install the same way, and
+[the table above](#the-packages) links each on nuget.org. The smallest call, from
+`Lodestar.Text`:
 
 ```csharp
 using Lodestar.Text.Distances;

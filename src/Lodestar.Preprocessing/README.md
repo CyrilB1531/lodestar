@@ -1,5 +1,7 @@
 # Lodestar.Preprocessing
 
+[![Lodestar.Preprocessing on NuGet](https://img.shields.io/nuget/v/Lodestar.Preprocessing?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Preprocessing)
+
 Feature preprocessing with scikit-learn's semantics: the standard, min-max, max-abs and
 robust scalers, the quantile and power transformers, one-hot encoding, binning, imputation
 (simple and k-nearest-neighbour), polynomial features and the cross-validation splitters —

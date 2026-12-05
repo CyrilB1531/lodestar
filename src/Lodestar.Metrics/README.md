@@ -1,5 +1,7 @@
 # Lodestar.Metrics
 
+[![Lodestar.Metrics on NuGet](https://img.shields.io/nuget/v/Lodestar.Metrics?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Metrics)
+
 Evaluation metrics with scikit-learn's exact semantics: classification (precision,
 recall, F1, F-beta, the confusion matrix, the classification report, ROC-AUC, balanced accuracy,
 Matthews correlation, Cohen's kappa), regression, clustering and ranking metrics. Averaging, the

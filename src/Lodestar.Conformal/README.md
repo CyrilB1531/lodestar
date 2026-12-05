@@ -1,5 +1,7 @@
 # Lodestar.Conformal
 
+[![Lodestar.Conformal on NuGet](https://img.shields.io/nuget/v/Lodestar.Conformal?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Conformal)
+
 Conformal prediction: turn a point prediction into an interval, or a predicted class into a
 prediction set, with a finite-sample coverage guarantee. It computes the calibration quantile from
 a model's scores on held-out data and applies it at prediction time; the model itself stays

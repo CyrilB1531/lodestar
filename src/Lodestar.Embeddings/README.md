@@ -1,5 +1,7 @@
 # Lodestar.Embeddings
 
+[![Lodestar.Embeddings on NuGet](https://img.shields.io/nuget/v/Lodestar.Embeddings?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Embeddings)
+
 Everything around an embedding model except running it. Sub-word tokenizers loaded from
 the files a Hugging Face model ships (WordPiece, SentencePiece unigram, BPE and byte-level BPE,
 from `tokenizer.json`, `vocab.txt` or a SentencePiece model); batch encoding with padding,
