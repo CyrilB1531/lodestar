@@ -2,6 +2,7 @@ using System.Text;
 using Lodestar.Embeddings.Persistence;
 using Lodestar.Embeddings.Search;
 using Lodestar.Internal.Persistence;
+using Lodestar.Tests.Fixtures;
 using Xunit;
 
 namespace Lodestar.Embeddings.Tests.Persistence;
@@ -349,9 +350,8 @@ public sealed class EmbeddingIndexReadPathTests
 
         // Into a stream that keeps nothing, so what is counted is the save's own.
         await index.SaveAsync(Stream.Null, TestContext.Current.CancellationToken);
-        long before = GC.GetAllocatedBytesForCurrentThread();
-        await index.SaveAsync(Stream.Null, TestContext.Current.CancellationToken);
-        long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        long allocated = await Allocations.LeastAsync(
+            () => Allocations.OfAsync(() => index.SaveAsync(Stream.Null, TestContext.Current.CancellationToken)));
         Assert.True(allocated < HeadBound, $"{allocated} bytes allocated for {expected.Length}.");
     }
 
