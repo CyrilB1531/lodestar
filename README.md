@@ -246,9 +246,10 @@ with it.
 (license, icon, repository) lives in `Directory.Build.props`, while the version
 is declared per project in `src/<Package>/Version.props` and each package ships its own
 `src/<Package>/README.md`, with a release-notes link to its own `CHANGELOG.md`. `Lodestar.Fuzzy` reaches
-`Lodestar.Text` by project reference until the packages are on nuget.org
-([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)), and `dotnet pack` turns that
-reference into a dependency on the version Text's `Version.props` declares — see
+`Lodestar.Text`, published, by package reference at the floor `src/Directory.Packages.props` pins
+([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)); a sibling not yet on nuget.org is
+reached by project reference ([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)), and
+`dotnet pack` turns that into a dependency on the version its `Version.props` declares — see
 [`docs/decisions/0001`](docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
 **`main` carries the next revision rather than the published one.** A package released at

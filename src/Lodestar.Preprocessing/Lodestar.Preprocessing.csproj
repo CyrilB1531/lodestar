@@ -29,8 +29,8 @@
     any other by project until it is published (#1739). check_nuspec_dependencies.py asserts both.
   -->
   <ItemGroup>
-    <ProjectReference Include="../Lodestar.Stats/Lodestar.Stats.csproj" />
-    <ProjectReference Include="../Lodestar.Cluster/Lodestar.Cluster.csproj" />
+    <PackageReference Include="Lodestar.Stats" />
+    <PackageReference Include="Lodestar.Cluster" />
     <PackageReference Include="Lodestar.Abstractions" />
   </ItemGroup>
 

@@ -32,7 +32,7 @@
   -->
   <ItemGroup>
     <PackageReference Include="Lodestar.Abstractions" />
-    <ProjectReference Include="../Lodestar.Stats/Lodestar.Stats.csproj" />
+    <PackageReference Include="Lodestar.Stats" />
     <ProjectReference Include="../Lodestar.Stats.Regression/Lodestar.Stats.Regression.csproj" />
   </ItemGroup>
 
