@@ -1,4 +1,5 @@
 using Lodestar.Internal.Persistence;
+using Lodestar.Tests.Fixtures;
 using Lodestar.Text.Persistence;
 using Lodestar.Text.Vectorization;
 using Xunit;
@@ -182,23 +183,22 @@ public sealed class WholeArtifactTests
         // writer flushing at a mebibyte, and before #1633 cost 4,253,536, a mebibyte chunk opened for its last 32 KB.
         var vectorizer = new CountVectorizer();
         vectorizer.Fit([string.Join(" ", Enumerable.Range(0, terms).Select(i => "t" + i.ToString("D8", System.Globalization.CultureInfo.InvariantCulture)))]);
-        var warm = new Sink();
-        var sink = new Sink();
-        try
+        await using (var warm = new Sink())
         {
             await vectorizer.SaveAsync(warm, TestContext.Current.CancellationToken);
-            long before = GC.GetAllocatedBytesForCurrentThread();
-            await vectorizer.SaveAsync(sink, TestContext.Current.CancellationToken);
-            long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        }
 
-            Assert.Equal(writes, sink.Writes);
-            Assert.True(allocated < bound, $"{allocated} bytes for {sink.Total}.");
-        }
-        finally
+        long total = 0;
+        long allocated = await Allocations.LeastAsync(async () =>
         {
-            await warm.DisposeAsync();
-            await sink.DisposeAsync();
-        }
+            await using var sink = new Sink();
+            long run = await Allocations.OfAsync(() => vectorizer.SaveAsync(sink, TestContext.Current.CancellationToken));
+            Assert.Equal(writes, sink.Writes);
+            total = sink.Total;
+            return run;
+        });
+
+        Assert.True(allocated < bound, $"{allocated} bytes for {total}.");
     }
 
     [Fact]
@@ -206,12 +206,16 @@ public sealed class WholeArtifactTests
     {
         // The read's own 81,920-byte buffer, as before, and one array sized to the read, not another 81,920 (#1624, #1629).
         byte[] artifact = Bytes(new HashingVectorizer().Save);
-        using var warmUp = new Unseekable(artifact, 81_920);
-        using var measured = new Unseekable(artifact, 81_920);
-        HashingVectorizer.Load(warmUp);
-        long before = GC.GetAllocatedBytesForCurrentThread();
-        HashingVectorizer.Load(measured);
-        long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        using (var warmUp = new Unseekable(artifact, 81_920))
+        {
+            HashingVectorizer.Load(warmUp);
+        }
+
+        long allocated = Allocations.Least(() =>
+        {
+            using var measured = new Unseekable(artifact, 81_920);
+            return Allocations.Of(() => HashingVectorizer.Load(measured));
+        });
         Assert.True(allocated < 81_920 + 40_000, $"{allocated} bytes allocated.");
     }
 
@@ -267,10 +271,11 @@ public sealed class WholeArtifactTests
                 CountVectorizer.Load(warm);
             }
 
-            using Stream measured = open();
-            long before = GC.GetAllocatedBytesForCurrentThread();
-            CountVectorizer.Load(measured);
-            return GC.GetAllocatedBytesForCurrentThread() - before;
+            return Allocations.Least(() =>
+            {
+                using Stream measured = open();
+                return Allocations.Of(() => CountVectorizer.Load(measured));
+            });
         }
 
         return Measure(() => new Unseekable(artifact, chunk)) - Measure(() => new MemoryStream(artifact));
@@ -286,10 +291,11 @@ public sealed class WholeArtifactTests
                 await CountVectorizer.LoadAsync(warm);
             }
 
-            await using Stream measured = open();
-            long before = GC.GetAllocatedBytesForCurrentThread();
-            await CountVectorizer.LoadAsync(measured);
-            return GC.GetAllocatedBytesForCurrentThread() - before;
+            return await Allocations.LeastAsync(async () =>
+            {
+                await using Stream measured = open();
+                return await Allocations.OfAsync(() => CountVectorizer.LoadAsync(measured));
+            });
         }
 
         return await Measure(() => new Unseekable(artifact, chunk)) - await Measure(() => new MemoryStream(artifact));

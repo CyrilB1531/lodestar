@@ -32,6 +32,7 @@
        way the oracle corpora already are. -->
   <ItemGroup>
     <Compile Include="../Shared/ReferenceDocumentation.cs" Link="Documentation/ReferenceDocumentation.cs" />
+    <Compile Include="../Shared/Allocations.cs" Link="Fixtures/Allocations.cs" />
     <None Include="../../docs/reference/text/**/*.md" CopyToOutputDirectory="PreserveNewest"
           LinkBase="reference" />
     <None Include="../../docs/wiki-map.json" CopyToOutputDirectory="PreserveNewest" />
