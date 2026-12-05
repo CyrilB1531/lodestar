@@ -479,25 +479,50 @@ jobs:
           else
             pages="docs/guides/branch/nightly_run.md docs/guides/branch/benchmark_latest.md"
           fi
+          # The pages go on the target ref's tip, not the measured commit: a run lasts hours, and
+          # main moving meanwhile read as a ref changing .github/workflows/ (run 47509540573, #1897).
+          stash=$(mktemp -d)
+          # shellcheck disable=SC2086
+          for page in $pages; do
+            if [ -f "$page" ]; then mkdir -p "$stash/$(dirname "$page")"; cp "$page" "$stash/$page"; fi
+          done
+          git fetch origin "$TARGET_REF" --quiet --depth=1
+          git checkout --quiet --force --detach FETCH_HEAD
+          # The series only grows: a night merged since the measured commit keeps its rows, tonight's follow.
+          series=bench/nightly/ratios.csv
+          if [ -f "$stash/$series" ] && [ -f "$series" ]; then
+            awk 'NR == FNR { seen[$0] = 1; print; next } !seen[$0]' "$series" "$stash/$series" > "$stash/merged"
+            mv "$stash/merged" "$stash/$series"
+          fi
+          cp -R "$stash/." .
           # GITHUB_TOKEN cannot create a ref whose .github/workflows/ differs from the
           # default branch's, and no `permissions:` key can grant it that (decision
           # 0067). Asked anyway, the push is rejected -- after the measurement, which is
           # what run 43 spent a nightly window on (#464). So the run publishes what it
-          # measured to the job summary instead, and says why. Always false on main.
-          git fetch origin main --quiet --depth=1
-          if ! git diff --quiet FETCH_HEAD HEAD -- .github/workflows/; then
+          # measured to the job summary instead, and says why. Never on main, whose tip HEAD now is.
+          differs=false
+          if [ "$TARGET_REF" != "main" ]; then
+            git fetch origin main --quiet --depth=1
+            git diff --quiet FETCH_HEAD HEAD -- .github/workflows/ || differs=true
+          fi
+          if [ "$differs" = true ]; then
             {
               echo "## Nightly measured, not opened as a pull request"
               echo
               echo "This ref changes \`.github/workflows/\`, and \`GITHUB_TOKEN\` cannot create a"
               echo "branch carrying workflow files that differ from \`main\`'s. The pages are"
-              echo "below and in the \`nightly-pages\` artifact; this workflow's publish job says why."
+              echo "in the \`nightly-pages\` artifact; this workflow's publish job says why."
+              # The summary refuses past 1,024 KB and then shows nothing; run 47509540573's was 2,880 (#1897).
               # shellcheck disable=SC2086
-              for page in $pages; do
-                echo; echo "<details><summary>$page</summary>"; echo
-                cat "$page"
-                echo; echo "</details>"
-              done
+              if [ "$(cat $pages | wc -c)" -le 900000 ]; then
+                for page in $pages; do
+                  echo; echo "<details><summary>$page</summary>"; echo
+                  cat "$page"
+                  echo; echo "</details>"
+                done
+              else
+                echo; echo "They are too large for this summary; download the artifact to read them."
+              fi
             } >> "$GITHUB_STEP_SUMMARY"
             echo "::notice::Workflow files differ from main; published to the job summary instead of a pull request."
             exit 0
