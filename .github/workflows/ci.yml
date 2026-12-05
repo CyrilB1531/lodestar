@@ -653,7 +653,13 @@ jobs:
       - name: src/ ships PackageReference only
         run: |
           for proj in src/Lodestar.Abstractions src/Lodestar.Text src/Lodestar.Embeddings src/Lodestar.Fuzzy src/Lodestar.Metrics src/Lodestar.Conformal src/Lodestar.Decomposition src/Lodestar.Onnx src/Lodestar.Extensions.AI src/Lodestar.Extensions.MathNet src/Lodestar.Extensions.VectorData src/Lodestar.Cluster src/Lodestar.Preprocessing src/Lodestar.Stats src/Lodestar.Stats.Regression src/Lodestar.Stats.TimeSeries src/Lodestar.Survival src/Lodestar.Gpu; do
-            for tfm in $(dotnet msbuild "$proj" -getProperty:TargetFrameworks | tr ';' ' '); do
+            tfms=$(dotnet msbuild "$proj" -getProperty:TargetFrameworks | tr ';' ' ')
+            # An empty list would skip the loop below and pass having checked nothing.
+            if [ -z "${tfms// /}" ]; then
+              echo "::error::$proj declares no TargetFrameworks; this step checks each one."
+              exit 1
+            fi
+            for tfm in $tfms; do
               refs=$(dotnet msbuild "$proj" -getItem:ProjectReference -p:TargetFramework="$tfm" \
                 | python3 -c 'import sys, json; print(" ".join(i["Identity"] for i in json.load(sys.stdin)["Items"].get("ProjectReference", [])))')
               if [ -n "$refs" ]; then

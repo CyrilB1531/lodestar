@@ -125,3 +125,32 @@ def test_an_unpinned_edge_leaves_the_nuspec_table_importable(monkeypatch, tmp_pa
 
     nuspec = guard.check_nuspec_dependencies
     assert nuspec.edge_floor(TEXT) == nuspec.UNPINNED
+
+
+def test_a_feed_outage_is_a_finding_beside_the_offline_ones(monkeypatch, tmp_path):
+    # An exit there dropped the offline findings and printed no ::error:: annotation.
+    _tree(monkeypatch, tmp_path, {TEXT: "1.0.0", "Lodestar.Metrics": "1.0.0"})
+
+    def unreachable(package):
+        raise guard.FeedUnreachable(f"nuget.org answered 503 for {package}")
+
+    monkeypatch.setattr(guard, "published_versions", unreachable)
+
+    found = guard.failures(check_feed=True)
+
+    assert any("Lodestar.Metrics, which no package depends on" in f for f in found)
+    assert f"nuget.org answered 503 for {TEXT}" in found
+
+
+def test_both_guards_read_a_pin_whatever_its_attribute_order(monkeypatch, tmp_path):
+    # The nuspec check once matched Include before Version only, so the two guards disagreed.
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "Directory.Packages.props").write_text(
+        '<Project><ItemGroup><PackageVersion Version="1.0.0" Include="Lodestar.Text" />'
+        "</ItemGroup></Project>", encoding="utf-8")
+    monkeypatch.setattr(guard.check_nuspec_dependencies, "SRC", src)
+    monkeypatch.setattr(guard, "PACKAGES_PROPS", src / "Directory.Packages.props")
+
+    assert guard.check_nuspec_dependencies.edge_floor(TEXT) == "1.0.0"
+    assert guard.floors() == {TEXT: "1.0.0"}

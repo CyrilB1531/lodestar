@@ -31,7 +31,6 @@ import sys
 import time
 import urllib.error
 import urllib.request
-import xml.etree.ElementTree as ET
 
 import check_nuspec_dependencies
 
@@ -59,10 +58,9 @@ def edges() -> dict[str, set[str]]:
 
 def floors() -> dict[str, str]:
     """Every Lodestar.* floor src/Directory.Packages.props pins."""
-    root = ET.parse(PACKAGES_PROPS).getroot()
-    return {item.get("Include", ""): item.get("Version", "").strip()
-            for item in root.iterfind(".//PackageVersion")
-            if item.get("Include", "").startswith(SIBLING)}
+    return {package: version for package, version
+            in check_nuspec_dependencies.pinned_versions(PACKAGES_PROPS).items()
+            if package.startswith(SIBLING)}
 
 
 def declared_version(package: str) -> str | None:
@@ -84,6 +82,10 @@ def ordering_key(version: str) -> tuple[tuple[int, ...], int]:
     return numbers, 0 if prerelease else 1
 
 
+class FeedUnreachable(Exception):
+    """nuget.org did not answer for one package; a finding, so the other rules still report."""
+
+
 def published_versions(package: str) -> set[str] | None:
     """Every version of the package on nuget.org, lowercased as the feed lists them, or None if
     it has never shipped. Three attempts, since a required check should not fail on one stall."""
@@ -101,7 +103,7 @@ def published_versions(package: str) -> set[str] | None:
             failure = f"could not read {package} from nuget.org: {error}"
         if attempt < ATTEMPTS:
             time.sleep(RETRY_SECONDS)
-    raise SystemExit(failure)
+    raise FeedUnreachable(failure)
 
 
 def failures(check_feed: bool) -> list[str]:
@@ -125,7 +127,11 @@ def failures(check_feed: bool) -> list[str]:
                          f"its dependents would require a {package} this repository has not "
                          f"written")
         if check_feed:
-            published = published_versions(package)
+            try:
+                published = published_versions(package)
+            except FeedUnreachable as outage:
+                found.append(str(outage))
+                continue
             if published is None:
                 found.append(f"{package} is not on nuget.org at all, so the floor {floor} "
                              f"cannot resolve for a clean clone")
