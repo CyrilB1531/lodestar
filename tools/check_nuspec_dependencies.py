@@ -52,7 +52,6 @@ This file is what fails when one reappears where it should not.
 from __future__ import annotations
 
 import pathlib
-import re
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
@@ -103,13 +102,18 @@ SRC = pathlib.Path(__file__).resolve().parent.parent / "src"
 UNPINNED = "no floor in src/Directory.Packages.props"
 
 
+def pinned_versions(props: pathlib.Path) -> dict[str, str]:
+    """Every PackageVersion the props file pins, read as XML so attribute order cannot hide one;
+    check_version_floor.py reads the same file through this, so the two guards agree."""
+    return {item.get("Include", ""): item.get("Version", "").strip()
+            for item in ET.parse(props).getroot().iterfind(".//PackageVersion")}
+
+
 def edge_floor(package: str) -> str:
     """The floor pack emits for an edge to <package>: the version src/Directory.Packages.props pins
     for the PackageReference src/ reaches every sibling by (#1877)."""
-    pinned = re.search(rf'<PackageVersion Include="{re.escape(package)}" Version="([^"]+)"',
-                       (SRC / "Directory.Packages.props").read_text())
     # Not an exit: check_version_floor.py imports this table and names the missing pin itself.
-    return pinned.group(1) if pinned else UNPINNED
+    return pinned_versions(SRC / "Directory.Packages.props").get(package, UNPINNED)
 
 
 ABSTRACTIONS_FLOOR = edge_floor(ABSTRACTIONS)
