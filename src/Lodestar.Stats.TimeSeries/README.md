@@ -1,5 +1,7 @@
 # Lodestar.Stats.TimeSeries
 
+[![Lodestar.Stats.TimeSeries on NuGet](https://img.shields.io/nuget/v/Lodestar.Stats.TimeSeries?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Stats.TimeSeries)
+
 The diagnostics around a time-series model rather than the forecast: the autocorrelation
 and partial autocorrelation functions with their confidence bands, the Ljung-Box test, the
 augmented Dickey-Fuller and KPSS stationarity tests with MacKinnon p-values, seasonal

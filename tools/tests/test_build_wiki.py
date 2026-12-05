@@ -313,6 +313,12 @@ def test_a_lead_sentence_skips_a_table_and_a_fence_before_the_first_paragraph():
     assert build_wiki.lead_sentence(body) == "The lead."
 
 
+def test_a_lead_sentence_skips_a_badge_line_before_the_first_paragraph():
+    body = "# Title\n\n[![Pkg on NuGet](https://img.shields.io/nuget/v/Pkg)](https://x)\n\nThe lead. Not this.\n"
+
+    assert build_wiki.lead_sentence(body) == "The lead."
+
+
 def test_a_guide_that_is_also_a_covered_page_is_listed_once(tmp_path):
     """`docs/reference/stats.md` is both, and the Stats hub listed it under both headings."""
     repo = make_repo(tmp_path)

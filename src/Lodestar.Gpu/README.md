@@ -1,5 +1,7 @@
 # Lodestar.Gpu
 
+[![Lodestar.Gpu on NuGet](https://img.shields.io/nuget/v/Lodestar.Gpu?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Gpu)
+
 GPU kernels over device-resident data, through ILGPU: an embedding matrix swept by a
 batch of queries with cosine similarity and top-k on the accelerator, sparse and dense products,
 MinHash signatures over tokenized text, and bit-parallel edit distance. Each kernel ships only where it beat this repository's

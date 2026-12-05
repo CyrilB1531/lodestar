@@ -40,6 +40,30 @@ the [wiki](https://github.com/CyrilB1531/lodestar/wiki).
 | Run the heavy kernels on a GPU | [GPU kernels](../guides/gpu-kernels.md) |
 | Hand a sparse matrix to Math.NET and back | [Matrix conversion](../reference/extensions-mathnet/conversion.md) |
 
+## Install
+
+Each package installs on its own and brings the packages it depends on. The entry points:
+
+```bash
+dotnet add package Lodestar.Text              # distances, phonetics, stemmers, vectorizers, BM25
+dotnet add package Lodestar.Fuzzy             # rapidfuzz's fuzz.* and process.extract
+dotnet add package Lodestar.Embeddings        # Hugging Face tokenizers, pooling, kNN search
+dotnet add package Lodestar.Onnx              # an ONNX sentence encoder, in process
+dotnet add package Lodestar.Metrics           # scikit-learn's metrics
+dotnet add package Lodestar.Preprocessing     # scalers, encoders, imputers, CV splitters
+dotnet add package Lodestar.Cluster           # k-means, DBSCAN, agglomerative clustering
+dotnet add package Lodestar.Decomposition     # truncated SVD and NMF over a sparse matrix
+dotnet add package Lodestar.Conformal         # conformal intervals and prediction sets
+dotnet add package Lodestar.Stats             # scipy.stats hypothesis tests
+dotnet add package Lodestar.Stats.Regression  # statsmodels' regression inference table
+dotnet add package Lodestar.Stats.TimeSeries  # ACF, ADF, KPSS, seasonal decomposition
+dotnet add package Lodestar.Survival          # lifelines: Kaplan-Meier, Cox, AFT
+```
+
+`Lodestar.Gpu`, `Lodestar.Extensions.AI`, `Lodestar.Extensions.MathNet` and
+`Lodestar.Extensions.VectorData` install the same way, and `Lodestar.Abstractions` arrives with
+any of them. [nuget.org](https://www.nuget.org/packages?q=owner%3ACyrilB1531+Lodestar) lists them all.
+
 ## Coming from Python
 
 - [From Python to .NET](../migration/README.md) — which .NET library covers each Python package

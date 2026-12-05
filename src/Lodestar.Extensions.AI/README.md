@@ -1,5 +1,7 @@
 # Lodestar.Extensions.AI
 
+[![Lodestar.Extensions.AI on NuGet](https://img.shields.io/nuget/v/Lodestar.Extensions.AI?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Extensions.AI)
+
 Exposes Lodestar's ONNX embedding path as `IEmbeddingGenerator<string, Embedding<float>>`,
 so an application written against Microsoft.Extensions.AI can use a local model without a service
 behind it. It adapts `OnnxTextEmbedder` and `BatchEncoder`; it computes nothing of its own.

@@ -1,5 +1,7 @@
 # Lodestar.Survival
 
+[![Lodestar.Survival on NuGet](https://img.shields.io/nuget/v/Lodestar.Survival?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Survival)
+
 Survival analysis: the Kaplan-Meier survival function with Greenwood variance and log-log confidence
 intervals, right- or left-censored, its restricted mean and fixed-time comparison, the Nelson-Aalen
 cumulative hazard and the Breslow-Fleming-Harrington curve, the log-rank family — weighted,

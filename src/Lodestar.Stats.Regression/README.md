@@ -1,5 +1,7 @@
 # Lodestar.Stats.Regression
 
+[![Lodestar.Stats.Regression on NuGet](https://img.shields.io/nuget/v/Lodestar.Stats.Regression?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Stats.Regression)
+
 Ordinary, weighted and generalized least squares, generalized linear models and the
 multinomial logit, each with the whole inference table statsmodels prints: standard errors, t
 statistics, p-values, confidence intervals, R² and adjusted R², the F test and variance inflation

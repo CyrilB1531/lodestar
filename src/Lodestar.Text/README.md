@@ -1,5 +1,7 @@
 # Lodestar.Text
 
+[![Lodestar.Text on NuGet](https://img.shields.io/nuget/v/Lodestar.Text?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Text)
+
 String distances, phonetic codes, set similarity, stemmers, tokenizers and sparse text
 vectorizers, native and allocation-lean. Levenshtein with a bit-parallel path, Jaro-Winkler,
 Damerau-Levenshtein and the rest of the edit distances; Soundex, Metaphone, Double Metaphone and

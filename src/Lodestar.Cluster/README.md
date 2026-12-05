@@ -1,5 +1,7 @@
 # Lodestar.Cluster
 
+[![Lodestar.Cluster on NuGet](https://img.shields.io/nuget/v/Lodestar.Cluster?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Cluster)
+
 Clustering over a row-major span: k-means by Lloyd's algorithm, with the initial
 centres accepted as an input so a run is reproducible against scikit-learn's own start, plus
 DBSCAN and agglomerative clustering. Labels, centres and inertia are the ones scikit-learn

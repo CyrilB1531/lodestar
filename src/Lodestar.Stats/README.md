@@ -1,5 +1,7 @@
 # Lodestar.Stats
 
+[![Lodestar.Stats on NuGet](https://img.shields.io/nuget/v/Lodestar.Stats?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Stats)
+
 Classical hypothesis tests with scipy.stats' semantics: Student and Welch t, Mann-Whitney
 U, Wilcoxon signed-rank, chi-square and its contingency form, Fisher exact, Kolmogorov-Smirnov,
 Shapiro-Wilk, Anderson-Darling and its k-sample form, one-way ANOVA, Kruskal-Wallis, Levene,

@@ -1,5 +1,7 @@
 # Lodestar.Extensions.MathNet
 
+[![Lodestar.Extensions.MathNet on NuGet](https://img.shields.io/nuget/v/Lodestar.Extensions.MathNet?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Extensions.MathNet)
+
 Converts a `CsrMatrix` to and from Math.NET Numerics' sparse matrix as a copy of the stored
 values, so a caller already on Math.NET can hand a Lodestar vectorizer's output to it, or
 the other way round, without densifying.

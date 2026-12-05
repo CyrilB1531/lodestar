@@ -1,5 +1,7 @@
 # Lodestar.Extensions.VectorData
 
+[![Lodestar.Extensions.VectorData on NuGet](https://img.shields.io/nuget/v/Lodestar.Extensions.VectorData?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Extensions.VectorData)
+
 An in-process `Microsoft.Extensions.VectorData` store: collections of records with
 vector search ranked as Lodestar's `EmbeddingIndex` ranks, keyword search scored as its `Bm25Index`
 scores, and hybrid search fusing the two by reciprocal rank, each kept current one written record at

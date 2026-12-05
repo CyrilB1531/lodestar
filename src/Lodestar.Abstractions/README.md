@@ -1,5 +1,7 @@
 # Lodestar.Abstractions
 
+[![Lodestar.Abstractions on NuGet](https://img.shields.io/nuget/v/Lodestar.Abstractions?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Abstractions)
+
 The types the other Lodestar packages share, and nothing that computes with them beyond
 what a sparse matrix needs. `CsrMatrix` is a compressed sparse row matrix with its row norms and
 the vector and dense-block products a decomposition runs on; `SparseNorm` names the row norm a

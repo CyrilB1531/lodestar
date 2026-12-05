@@ -1,5 +1,7 @@
 # Lodestar.Fuzzy
 
+[![Lodestar.Fuzzy on NuGet](https://img.shields.io/nuget/v/Lodestar.Fuzzy?label=NuGet&color=004880)](https://www.nuget.org/packages/Lodestar.Fuzzy)
+
 Applied fuzzy string matching with rapidfuzz's semantics: `Fuzz.Ratio`,
 `PartialRatio`, `TokenSortRatio`, `TokenSetRatio` and `WRatio`; `Process.Extract` and
 `ExtractOne` over a list of choices; and blocking deduplication for a list too long to compare
