@@ -5,23 +5,15 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
 
-  <!--
-    A Lodestar.* entry is a sibling already on nuget.org: src/ reaches it by PackageReference, at
-    the version written here in full, the floor a consumer is required to take. Every sibling
-    without one is still reached by ProjectReference (#1739). The release adds each wave here as
-    nuget.org takes it (#1877), and this list is the one ci.yml's "src/ references a published
-    sibling by package" step and check_nuspec_dependencies.py read.
-  -->
+  <!-- One published floor per sibling a src/ package depends on, the minimum its consumers take;
+       tools/check_version_floor.py holds the list to the edges and each floor to nuget.org. -->
   <ItemGroup>
     <PackageVersion Include="Lodestar.Abstractions" Version="1.0.0" />
     <PackageVersion Include="Lodestar.Cluster" Version="1.0.0" />
-    <PackageVersion Include="Lodestar.Conformal" Version="1.0.0" />
-    <PackageVersion Include="Lodestar.Decomposition" Version="1.0.0" />
     <PackageVersion Include="Lodestar.Embeddings" Version="1.0.0" />
-    <PackageVersion Include="Lodestar.Extensions.MathNet" Version="1.0.0" />
-    <PackageVersion Include="Lodestar.Gpu" Version="1.0.0" />
-    <PackageVersion Include="Lodestar.Metrics" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Onnx" Version="1.0.0" />
     <PackageVersion Include="Lodestar.Stats" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Stats.Regression" Version="1.0.0" />
     <PackageVersion Include="Lodestar.Text" Version="1.0.0" />
   </ItemGroup>
 
@@ -39,11 +31,8 @@
          dependency is Microsoft.Extensions.AI.Abstractions at this same 11.0.1,
          so the two satellites agree without a range to reconcile. -->
     <PackageVersion Include="Microsoft.Extensions.VectorData.Abstractions" Version="11.0.1" />
-    <!-- netstandard2.0 of Lodestar.Extensions.VectorData alone (#1881). 11.0.0, not 10.0.x:
-         the build compiles against 11.0.0.0, because on that target
-         Microsoft.Extensions.AI.Abstractions 11.0.1 asks for System.Text.Json 11.0.0, which
-         outranks the 10.0.15 pin below there and asks for this package at 11.0.0. A lower
-         assembly version does not satisfy that reference at run time. -->
+    <!-- netstandard2.0 of Lodestar.Extensions.VectorData alone (#1881): its build references the
+         11.0.0.0 System.Text.Json 11.0.0 asks for, which no lower version satisfies at run time. -->
     <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0" />
     <!-- 5.0.0 (2022-04-03) is still the only stable release; carried by
          Lodestar.Extensions.MathNet alone, which converts to its types rather
@@ -57,11 +46,8 @@
          pinning lower makes the restore a downgrade, which is an error here. -->
     <PackageVersion Include="System.Memory" Version="4.6.3" />
     <PackageVersion Include="System.Numerics.Vectors" Version="4.6.1" />
-    <!-- In-box on net10; referenced only for the netstandard2.0 target. The one
-         deliberate runtime dependency of the persistence layer — see
-         docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md.
-         10.0.x, not 11.0.0: 11 ships no net8.0 or net9.0 asset and warns on both, and a net8.0
-         app restoring this netstandard2.0 build would inherit it (#1875). -->
+    <!-- netstandard2.0 only, the persistence layer's one runtime dependency (decision 0001); 10.0.x,
+         because 11 ships no net8.0 or net9.0 asset and a net8.0 consumer would inherit it (#1875). -->
     <PackageVersion Include="System.Text.Json" Version="10.0.15" />
   </ItemGroup>
 

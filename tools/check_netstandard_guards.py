@@ -10,12 +10,12 @@ executed.
 Two things make the pin fail silently, and this checks both.
 
 1. **``SetTargetFramework`` does not travel across a ``PackageReference``**, nor down to a
-   transitive ``ProjectReference``. ``src/`` reaches a published sibling by package and any
-   other by project (#1877), NuGet resolves package assets against the *consuming* project's
-   framework — net10.0 for a mirror — and a transitive project negotiates against it too:
-   measured on 2026-12-04, the ``Lodestar.Fuzzy`` mirror without its ``Lodestar.Text`` pin
-   loaded ``.NETCoreApp,Version=v10.0``. So a mirror that pins only its own library still
-   loads its dependencies' net10.0 build.
+   transitive ``ProjectReference``. ``src/`` reaches its siblings by package (#1877), NuGet
+   resolves package assets against the *consuming* project's framework — net10.0 for a
+   mirror — and a transitive project negotiates against it too: measured on 2026-12-04, the
+   ``Lodestar.Fuzzy`` mirror without its ``Lodestar.Text`` pin loaded
+   ``.NETCoreApp,Version=v10.0``. So a mirror that pins only its own library still loads its
+   dependencies' net10.0 build.
    Every ``Lodestar.*`` package a library depends on, **directly or through another
    one**, therefore needs its own pinned ``ProjectReference`` in the mirror. Measured on
    2026-09-02: ``Lodestar.Text`` and ``Lodestar.Decomposition`` were running against the
@@ -49,8 +49,8 @@ ENCODING = "utf-8"
 # The suffix every mirror's directory carries, spelled once.
 SUFFIX = ".NetStandard.Tests"
 
-# A library's dependencies, as the src project declares them: by package once the sibling is on
-# nuget.org, by project until then (#1739, #1877).
+# A library's dependencies, as the src project declares them: by package (#1877), or by project as
+# #1739 had every edge until the packages were on nuget.org.
 SRC_SIBLING_REFERENCE = re.compile(
     r'<(?:PackageReference\s+Include="|ProjectReference\s+Include="[^"]*/)'
     r'(Lodestar\.[A-Za-z.]+?)(?:\.csproj)?"')

@@ -13,7 +13,10 @@ internal static class References
 
     /// <summary>
     /// Each reference that failed to load, as "referencing assembly -> missing one: why", walking
-    /// from <paramref name="roots"/> into every Lodestar assembly reached.
+    /// from <paramref name="roots"/> into every assembly reached that is deployed beside this app:
+    /// the Lodestar ones and the third-party ones they bring, such as
+    /// Microsoft.Extensions.VectorData.Abstractions, whose own references fail the same way. The
+    /// shared framework's assemblies are not walked: the runtime ships them whole.
     /// </summary>
     public static IEnumerable<string> Unresolved(IEnumerable<Assembly> roots)
     {
@@ -34,7 +37,7 @@ internal static class References
                 {
                     yield return $"{assembly.GetName().Name} -> {reference.FullName}: {failure}";
                 }
-                else if (reference.Name!.StartsWith(Lodestar, StringComparison.Ordinal))
+                else if (IsDeployed(loaded))
                 {
                     pending.Enqueue(loaded);
                 }
@@ -84,4 +87,11 @@ internal static class References
 
         return null;
     }
+
+    // Case-insensitive where the file system usually is, so a path spelled otherwise still counts.
+    private static bool IsDeployed(Assembly assembly) =>
+        string.Equals(
+            Path.GetDirectoryName(Path.GetFullPath(assembly.Location)),
+            Path.TrimEndingDirectorySeparator(Path.GetFullPath(AppContext.BaseDirectory)),
+            OperatingSystem.IsLinux() ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
 }

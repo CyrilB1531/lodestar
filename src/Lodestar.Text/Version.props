@@ -12,7 +12,7 @@
     The property is named, not just <Version>, because this file is imported
     wherever the number is needed: the csproj (its own identity) and the three
     samples under samples/ (the version just packed), while
-    tools/check_nuspec_dependencies.py reads it for the floor its dependents ship.
+    tools/check_version_floor.py holds the floor its dependents ship at or below it.
   -->
   <PropertyGroup>
     <LodestarTextVersion>1.0.0</LodestarTextVersion>

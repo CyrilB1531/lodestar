@@ -178,7 +178,7 @@ def test_a_default_package_still_replays_netstandard2_0(monkeypatch, tmp_path):
 
 
 def _reference(dependency, by_project):
-    """A src/ edge, by package as a published sibling is reached, or by project (#1877)."""
+    """A src/ edge, by package as src/ declares it (#1877), or by project as #1739 had it."""
     if by_project:
         return (f'<ItemGroup><ProjectReference Include="../{dependency}/{dependency}.csproj" />'
                 '</ItemGroup>')

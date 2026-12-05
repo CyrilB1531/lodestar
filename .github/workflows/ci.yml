@@ -123,7 +123,7 @@ jobs:
       # tools/requirements.lock.txt are unused here. Installed anyway, deliberately:
       # a second, narrower lock for these two test files would be a second hashed
       # graph to keep in sync with tools/requirements.txt by hand, which is exactly
-      # the kind of drift the tools/check_*.py guards exist to catch elsewhere in this
+      # the kind of drift check_version_floor.py exists to catch elsewhere in this
       # repository -- and --only-binary :all: means the install is wheels-only with
       # nothing to compile, so the wall-clock cost of the extra packages is a pip
       # resolve, not a build. One lock file, one source of truth.
@@ -648,31 +648,25 @@ jobs:
           echo "::error::End analysis failed three times."
           exit 1
 
-      # A sibling already on nuget.org is the one src/Directory.Packages.props pins, and is reached by
-      # package; any other by project, since a PackageReference would restore a published release
-      # rather than the working tree (#1739). Both halves, so each wave of #1877 is one list.
-      # Evaluated MSBuild rather than a grep, so a conditional ItemGroup cannot hide one.
-      - name: src/ references a published sibling by package, any other by project
+      # src/ reaches its siblings by package, at the published floor, never by project (#1877);
+      # evaluated MSBuild per target framework, so no conditional ItemGroup can hide one.
+      - name: src/ ships PackageReference only
         run: |
           for proj in src/Lodestar.Abstractions src/Lodestar.Text src/Lodestar.Embeddings src/Lodestar.Fuzzy src/Lodestar.Metrics src/Lodestar.Conformal src/Lodestar.Decomposition src/Lodestar.Onnx src/Lodestar.Extensions.AI src/Lodestar.Extensions.MathNet src/Lodestar.Extensions.VectorData src/Lodestar.Cluster src/Lodestar.Preprocessing src/Lodestar.Stats src/Lodestar.Stats.Regression src/Lodestar.Stats.TimeSeries src/Lodestar.Survival src/Lodestar.Gpu; do
-            dotnet msbuild "$proj" -getItem:PackageReference,ProjectReference,PackageVersion -p:TargetFramework=net10.0 \
-              | PROJ="$proj" python3 -c '
-          import json, os, pathlib, sys
-          items, proj = json.load(sys.stdin)["Items"], os.environ["PROJ"]
-          def siblings(kind):
-              return {i["Identity"] for i in items.get(kind, []) if i["Identity"].startswith("Lodestar.")}
-          published = siblings("PackageVersion")
-          by_project = {pathlib.PurePosixPath(i["Identity"].replace("\\", "/")).stem for i in items.get("ProjectReference", [])}
-          wrong = [f"{name} by package; it is not on nuget.org yet, so src/ reaches it by project (#1739)"
-                   for name in sorted(siblings("PackageReference") - published)]
-          wrong += [f"{name} by project; it is on nuget.org, so src/ reaches it by package at the version src/Directory.Packages.props pins (#1877)"
-                    for name in sorted(by_project & published)]
-          for line in wrong:
-              print(f"::error::{proj} references {line}.")
-          sys.exit(1 if wrong else 0)
-          ' || exit 1
+            for tfm in $(dotnet msbuild "$proj" -getProperty:TargetFrameworks | tr ';' ' '); do
+              refs=$(dotnet msbuild "$proj" -getItem:ProjectReference -p:TargetFramework="$tfm" \
+                | python3 -c 'import sys, json; print(" ".join(i["Identity"] for i in json.load(sys.stdin)["Items"].get("ProjectReference", [])))')
+              if [ -n "$refs" ]; then
+                echo "::error::$proj references $refs by project on $tfm; src/ must reference published packages."
+                exit 1
+              fi
+            done
           done
 
+      # MSBuild accepts a floor above the declared version, or one nuget.org does not hold, and the
+      # second surfaces only on a machine whose NuGet cache is cold, never on the one that raised it.
+      - name: The Lodestar floors are coherent and published
+        run: python3 tools/check_version_floor.py --check-feed
 
       # The sample is the only thing a contributor reads to see a package work, and
       # it printed 0,807 on a French console against CI's 0.807 for two releases
@@ -774,8 +768,8 @@ jobs:
       # packages folder is consulted ahead of every source: a Lodestar package
       # already extracted there at the version just packed -- a published one, or
       # one an earlier restore took -- wins over ./artifacts, and the gate silently
-      # validates the wrong assembly. Packing restores from nuget.org only the siblings
-      # already published there (#1877), into its own folder; an empty folder per
+      # validates the wrong assembly. Packing restores each sibling's published floor from
+      # nuget.org (#1877), into its own folder; an empty folder per
       # consumer means every Lodestar.* it resolves comes from this pack, since
       # samples/NuGet.config maps Lodestar.* to the local feed so it cannot come
       # from anywhere else.
@@ -812,14 +806,8 @@ jobs:
           NUGET_PACKAGES: ${{ runner.temp }}/sample-packages
         run: dotnet run --project samples/Lodestar.Sample --configuration Release
 
-      # The sample above is net10.0, so it never reads a netstandard dependency group. A net8.0 or
-      # net9.0 app does, and resolves it against that framework's assets: that is where
-      # Extensions.VectorData's build referenced Microsoft.Bcl.AsyncInterfaces with nothing
-      # bringing it (#1881). Each build runs on its own runtime, installed above, and with no
-      # roll-forward: on 10 a reference newer than net8.0's in-box version would resolve and pass.
-      # A missing runtime fails the step instead. A wrong answer exits 1. Here rather than in a job
-      # of its own, because these are the packages it must judge and packing them again would cost
-      # another 81 s (#1077).
+      # The netstandard dependency groups, resolved as a net8.0 and a net9.0 app does, each on its own
+      # runtime (#1881); .github/workflows/README.md has why here and with no roll-forward.
       - name: A net8.0 and a net9.0 app consume the netstandard builds
         env:
           NUGET_PACKAGES: ${{ runner.temp }}/net8-consumer-packages
@@ -1052,7 +1040,7 @@ jobs:
       # request. This job carries what does depend on the platform: the build,
       # the eight test assemblies across both target frameworks, and the three
       # checks whose failure mode is platform-specific -- a machine path
-      # slipping into a tracked file, the Lodestar.Text version floor, and the
+      # slipping into a tracked file, the Lodestar.* version floors, and the
       # tool tests that exercise the guard and generator scripts themselves.
       # Measured on windows-latest at 39.7 s (build) and 24.3 s (test) -- issue
       # #138's probe, run 31728500235 -- against several minutes for
@@ -1086,4 +1074,7 @@ jobs:
 
       - name: The sample prints no number in the contributor's culture
         run: python tools/check_sample_culture.py
+
+      - name: The Lodestar floors are coherent
+        run: python tools/check_version_floor.py
 

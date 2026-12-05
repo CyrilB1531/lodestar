@@ -31,11 +31,14 @@ proves less: the newer runtime's in-box assemblies carry higher versions, so a r
 than the older framework provides resolves there and fails only on the real one.
 
 ```bash
-for framework in net8.0 net9.0; do
+(for framework in net8.0 net9.0; do
   NUGET_PACKAGES=$(mktemp -d) DOTNET_ROLL_FORWARD=Major \
-    dotnet run -c Release --project samples/Lodestar.Net8Consumer --framework "$framework"
-done
+    dotnet run -c Release --project samples/Lodestar.Net8Consumer --framework "$framework" || exit 1
+done)
 ```
+
+The subshell fails as soon as one build does: a bare loop would report `net9.0`'s status alone,
+and an `exit` outside a subshell would close the shell it was typed into.
 
 It is outside `Lodestar.slnx`, so `dotnet build Lodestar.slnx` does not reach it; CI's
 `Sample consumes the packages` job runs it after `Lodestar.Sample`.
