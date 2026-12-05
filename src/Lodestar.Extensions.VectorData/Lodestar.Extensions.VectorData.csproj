@@ -37,12 +37,12 @@
     Neither is a transitive convenience — decision 0003 parked this package until
     the second was published.
 
-    Siblings by project until the packages are on nuget.org (#1739): pack turns each into a
-    dependency on that project's declared version, which check_nuspec_dependencies.py asserts.
+    A sibling on nuget.org by package, at the floor src/Directory.Packages.props pins (#1877);
+    any other by project until it is published (#1739). check_nuspec_dependencies.py asserts both.
   -->
   <ItemGroup>
-    <ProjectReference Include="../Lodestar.Embeddings/Lodestar.Embeddings.csproj" />
-    <ProjectReference Include="../Lodestar.Text/Lodestar.Text.csproj" />
+    <PackageReference Include="Lodestar.Embeddings" />
+    <PackageReference Include="Lodestar.Text" />
   </ItemGroup>
 
   <ItemGroup>

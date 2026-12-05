@@ -31,7 +31,7 @@
   -->
   <ItemGroup>
     <PackageReference Include="Lodestar.Abstractions" />
-    <ProjectReference Include="../Lodestar.Stats/Lodestar.Stats.csproj" />
+    <PackageReference Include="Lodestar.Stats" />
   </ItemGroup>
 
   <ItemGroup>

@@ -14,6 +14,15 @@
   -->
   <ItemGroup>
     <PackageVersion Include="Lodestar.Abstractions" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Cluster" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Conformal" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Decomposition" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Embeddings" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Extensions.MathNet" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Gpu" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Metrics" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Stats" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Text" Version="1.0.0" />
   </ItemGroup>
 
   <ItemGroup>
