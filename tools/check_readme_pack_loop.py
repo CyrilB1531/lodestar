@@ -46,6 +46,8 @@ CONSUMER = ROOT / "samples" / "Lodestar.Net8Consumer" / "Lodestar.Net8Consumer.c
 CONSUMER_PROGRAM = CONSUMER.parent / "Program.cs"
 SRC = ROOT / "src"
 ENCODING = "utf-8"
+# The finding for a file this guard reads and cannot find.
+MISSING = ": missing"
 
 # One flat run, not a repeated group: a nested quantifier over optional whitespace splits
 # the same run many ways, which is exponential backtracking (python:S5852, measured at 10s).
@@ -77,7 +79,7 @@ def src_packages() -> set[str]:
 def consumer_findings() -> list[str]:
     """What the netstandard consumer misses of src/, or references that src/ no longer holds."""
     if not CONSUMER.exists():
-        return [f"{label(CONSUMER)}: missing"]
+        return [f"{label(CONSUMER)}{MISSING}"]
     referenced = set(PACKAGE_REFERENCE.findall(CONSUMER.read_text(encoding=ENCODING)))
     published = src_packages()
     result = []
@@ -88,6 +90,9 @@ def consumer_findings() -> list[str]:
     if extra := sorted(referenced - published):
         result.append(
             f"{label(CONSUMER)}: references {', '.join(extra)}, which src/ does not publish.")
+    if not CONSUMER_PROGRAM.exists():
+        result.append(f"{label(CONSUMER_PROGRAM)}{MISSING}")
+        return result
     count = DEPLOYED_COUNT.search(CONSUMER_PROGRAM.read_text(encoding=ENCODING))
     if count is None or int(count.group(1)) != len(published):
         result.append(
@@ -112,23 +117,22 @@ def loop_packages(text: str) -> set[str] | None:
 
 
 def findings() -> list[str]:
+    # The consumer's findings first, so a missing README, sample or loop does not hide them.
+    result = consumer_findings()
     for path in (README, SAMPLE):
         if not path.exists():
-            return [f"{label(path)}: missing"]
+            return [*result, f"{label(path)}{MISSING}"]
 
     packed = loop_packages(README.read_text(encoding=ENCODING))
     if packed is None:
-        return [
-            f"{label(README)}: no `for p in src/Lodestar...; do` loop to check. It is what "
-            "makes the sample runnable, and a README that lost it cannot be vouched for."
-        ]
+        return [*result,
+                f"{label(README)}: no `for p in src/Lodestar...; do` loop to check. It is what "
+                "makes the sample runnable, and a README that lost it cannot be vouched for."]
 
     needed = sample_packages()
-    consumer = consumer_findings()
     missing = sorted(needed - packed)
     extra = sorted(packed - needed)
 
-    result = list(consumer)
     if missing:
         result.append(
             f"{label(README)}: the pack loop does not pack {', '.join(missing)}, which "

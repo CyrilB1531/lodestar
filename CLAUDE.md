@@ -185,19 +185,21 @@ a transitive `ProjectReference` negotiates against that framework too.
 The one deliberate behavioural split is `VectorMath.Dot` — `Vector<T>` SIMD on
 net10, scalar loop on netstandard2.0.
 
-### 2. Versions are per package, and `src/` references a sibling by project until it ships
+### 2. Versions are per package, and `src/` references packages, not projects
 
 Each publishable project declares its version in a sibling `src/<Package>/Version.props` and
-nowhere else. **A `src/` project reaches a `Lodestar.*` sibling already on nuget.org by
-`PackageReference`, at the version `src/Directory.Packages.props` pins, and any other by
-`ProjectReference`** ([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)), so a change to an
-unpublished package is seen by its dependents in the same branch. The 1.0.0 release publishes by
-dependency waves and adds each to that file as nuget.org takes it
-([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)), so the file is the list of what is
-published. `dotnet pack` turns a package reference into a dependency on the pinned floor and a
-project reference into one on the sibling's declared version. A CI job asserts both halves through
-evaluated MSBuild against that one list, and `tools/check_nuspec_dependencies.py` asserts the
-packed ranges. Release tags are `<PackageId>/v<Version>`.
+nowhere else. **Every `src/` project reaches its `Lodestar.*` siblings through a
+`PackageReference` on a published floor** pinned in `src/Directory.Packages.props`
+([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)), which is what makes `git clone &&
+dotnet build` work with no pack step. `tools/check_version_floor.py` holds that list to the edges
+and each floor to its declared version, and, with `--check-feed` in CI, to nuget.org. A CI job
+asserts through evaluated MSBuild that no `src/` project carries a `ProjectReference`, and
+`tools/check_nuspec_dependencies.py` asserts the packed ranges.
+
+A branch whose dependent needs new API from a sibling compiles against the published floor, so it
+cannot go green until that sibling is released and the floor raised: CONTRIBUTING.md's
+[*Working across two packages*](CONTRIBUTING.md#working-across-two-packages) has the order. Release
+tags are `<PackageId>/v<Version>`.
 
 ### 3. Conformance is proven by frozen oracles, not by hand-written expectations
 

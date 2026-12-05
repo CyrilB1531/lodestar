@@ -1,16 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!--
-    A net8.0 and net9.0 app consuming the packed packages, so NuGet hands it their netstandard
-    builds and resolves those builds' dependency groups against net8.0 and net9.0 assets, which a
-    package's dependencies can carry apart, and which no other project here does: every other
-    consumer is net10.0, and the netstandard mirrors load the netstandard assemblies with a net10.0
-    restore. That is how Lodestar.Extensions.VectorData shipped a
-    netstandard2.0 build referencing Microsoft.Bcl.AsyncInterfaces with nothing bringing it (#1881).
-    Outside Lodestar.slnx for the reason Lodestar.Sample is. CI installs the 8.0 and 9.0 SDKs, and
-    so their runtimes, and runs each build on its own; a local DOTNET_ROLL_FORWARD=Major run on
-    net10.0 keeps the asset resolution but proves less, as the README says.
-  -->
+  <!-- The one consumer of the packed netstandard builds' net8.0 and net9.0 dependency groups (#1881);
+       README.md has why, and how a run without those runtimes proves less. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFrameworks>net8.0;net9.0</TargetFrameworks>

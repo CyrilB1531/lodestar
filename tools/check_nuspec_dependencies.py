@@ -36,9 +36,9 @@ embedder it adapts, and on ``Lodestar.Embeddings`` because its constructor names
 tails. The prose above walks the first of the twenty-six edges;
 ``EXPECTED`` below is the authority for all of them. The ranges are asserted too, not
 only the ids: a bare ``"0.2.0"`` is NuGet's shorthand for ``[0.2.0, )``, and an
-edge with the wrong floor is a different edge. A Lodestar edge to a sibling already on nuget.org is
-a PackageReference on the floor ``src/Directory.Packages.props`` pins (#1877); every other is a
-ProjectReference until it is published (#1739), so its floor is the sibling's declared version.
+edge with the wrong floor is a different edge. Every Lodestar edge is a PackageReference on the
+published floor ``src/Directory.Packages.props`` pins (#1877), which ``check_version_floor.py``
+holds to nuget.org.
 
 Each external dependency on ``net10.0`` belongs to one satellite or interop package, and
 ``EXPECTED`` below is the authority for which -- this prose names none, so it cannot fall
@@ -99,25 +99,26 @@ PERSISTENCE = {STJ: "10.0.15"}
 SRC = pathlib.Path(__file__).resolve().parent.parent / "src"
 
 
-def edge_floor(package: str, prop: str) -> str:
+# What an edge expects when its sibling has no pin, which no packed range can equal.
+UNPINNED = "no floor in src/Directory.Packages.props"
+
+
+def edge_floor(package: str) -> str:
     """The floor pack emits for an edge to <package>: the version src/Directory.Packages.props pins
-    once the sibling is on nuget.org and reached by PackageReference (#1877), else the one its
-    Version.props declares, which pack emits for a ProjectReference (#1739)."""
+    for the PackageReference src/ reaches every sibling by (#1877)."""
     pinned = re.search(rf'<PackageVersion Include="{re.escape(package)}" Version="([^"]+)"',
                        (SRC / "Directory.Packages.props").read_text())
-    if pinned:
-        return pinned.group(1)
-    text = (SRC / package / "Version.props").read_text()
-    return re.search(rf"<{prop}>([^<]+)</{prop}>", text).group(1)
+    # Not an exit: check_version_floor.py imports this table and names the missing pin itself.
+    return pinned.group(1) if pinned else UNPINNED
 
 
-ABSTRACTIONS_FLOOR = edge_floor(ABSTRACTIONS, "LodestarAbstractionsVersion")
-TEXT_FLOOR = edge_floor(TEXT, "LodestarTextVersion")
-STATS_FLOOR = edge_floor(STATS, "LodestarStatsVersion")
-CLUSTER_FLOOR = edge_floor(CLUSTER, "LodestarClusterVersion")
-EMBEDDINGS_FLOOR = edge_floor(EMBEDDINGS, "LodestarEmbeddingsVersion")
-ONNX_FLOOR = edge_floor(ONNX, "LodestarOnnxVersion")
-STATS_REGRESSION_FLOOR = edge_floor(STATS_REGRESSION, "LodestarStatsRegressionVersion")
+ABSTRACTIONS_FLOOR = edge_floor(ABSTRACTIONS)
+TEXT_FLOOR = edge_floor(TEXT)
+STATS_FLOOR = edge_floor(STATS)
+CLUSTER_FLOOR = edge_floor(CLUSTER)
+EMBEDDINGS_FLOOR = edge_floor(EMBEDDINGS)
+ONNX_FLOOR = edge_floor(ONNX)
+STATS_REGRESSION_FLOOR = edge_floor(STATS_REGRESSION)
 
 # Directory.Packages.props' PackageVersion for both Microsoft.Extensions.*.Abstractions
 # pins: Extensions.AI and Extensions.VectorData agree on it without a range to reconcile.

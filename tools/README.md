@@ -44,6 +44,8 @@ given:
   with — two ONNX graphs, a trained BPE, and a hand-constructed BPE — and
   commits them directly.
 - `check_nuspec_dependencies.py` verifies what the packages *declare*.
+- `check_version_floor.py` verifies the published floors `src/Directory.Packages.props` pins for
+  the `Lodestar.*` edges.
 - `compare_oracles.py` compares two directories of corpora the way the suites
   do — floats at `1e-9`, relative where the suite compares relatively, everything else exactly — which is what the
   `Oracles are reproducible` gate asks instead of byte-identity
@@ -147,7 +149,9 @@ given:
   for one package release, which is what `release.yml` hands to `gh release create` as the Release body. A missing section is an
   error rather than an empty body: CONTRIBUTING.md makes the entry item 7 of the definition of
   done and says nothing gates it, so this is that gate. `--list` prints every release the
-  package changelogs carry, which is what the #626 backfill read.
+  package changelogs carry, which since #1109 starts each at 1.0.0: the #626 backfill read the
+  earlier ones, which are in those files as they stood at `cf480848` and in the GitHub Releases
+  already cut.
 - `check_release_workflow_packages.py` refuses a release workflow whose hard-coded
   package list has drifted from `src/`. `release-nuget-org.yml`'s `options:` and
   `release.yml`'s `case` allow-list must each name every `src/Lodestar.*` holding a
@@ -163,8 +167,8 @@ given:
   has what it does and does not cover. About a second is the whole budget, and it
   is already spent: measured over the whole tree on one machine, 0.97 s for
   `check_machine_paths.py`, 0.12 s for `check_comment_length.py`, 0.06 s for
-  the since-removed `check_version_floor.py` and 0.03 s for `check_sample_culture.py` — 1.18 s for
-  those four in sequence. A guard that reached `dotnet build` would be
+  `check_version_floor.py` and 0.03 s for `check_sample_culture.py` — 1.18 s for those four in
+  sequence; the floor guard #1877 rewrote measured 0.05 s on its own. A guard that reached `dotnet build` would be
   uninstalled within a week.
 - `check_adr_immutable.py` refuses a pull request that touches a
   `docs/decisions/` ADR that already existed at its base commit, addition
@@ -517,17 +521,17 @@ python tools/check_nuspec_dependencies.py artifacts
 
 A package's dependency graph is a *build output*, derived from whatever restore
 resolved, so nobody writes it down and nothing notices when it drifts. This
-script is where it is written down. It matters more since the four packages
-version independently. A `Lodestar.*` edge to a sibling already on nuget.org is a
-`PackageReference` on the floor `src/Directory.Packages.props` pins
-([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)); every other is a `ProjectReference`
-until it is published ([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)).
+script is where it is written down. It matters more since the packages version
+independently: every `Lodestar.*` edge is a `PackageReference` on the published floor
+`src/Directory.Packages.props` pins ([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)),
+and that edge is the one thing holding two packages together.
 See [`../docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md`](../docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
 
 Dependency **ids and version ranges** are both asserted. The range matters as
-much as the id here: a `PackageReference` emits the floor `src/Directory.Packages.props` pins and
-a `ProjectReference` the sibling's declared version from its `Version.props`, and `EXPECTED` reads
-the same file pack did, so an edge packed against anything else fails.
+much as the id here: a `PackageReference` emits the floor `src/Directory.Packages.props` pins, and
+`EXPECTED` reads the same file pack did, so an edge packed against anything else fails — a
+`ProjectReference` emits its sibling's declared version instead, which differs from the floor as
+soon as `main` moves ahead of the feed.
 
 ## `check_netstandard_guards.py`
 
@@ -560,6 +564,29 @@ file, which is how the first rule's breakage survived unnoticed.
 
 A mirror therefore reports more tests than its sibling suite, by exactly the number of
 guard facts it carries — one per assembly it must prove it loaded.
+
+## `check_version_floor.py`
+
+Checks the `Lodestar.*` floors in `src/Directory.Packages.props`, which no MSBuild rule relates to
+anything else:
+
+```bash
+python tools/check_version_floor.py               # offline: the first two rules
+python tools/check_version_floor.py --check-feed  # also: each floor is published
+```
+
+- The floors are exactly the siblings `check_nuspec_dependencies.py`'s `EXPECTED` names as a
+  dependency. A missing one fails restore anyway; an orphan one reads as an edge nobody has.
+- No floor exceeds the version its package declares in `src/<Package>/Version.props`.
+- Each floor is already on nuget.org — that is what makes `git clone && dotnet build` work with no
+  pack step. A floor naming an unpublished version still builds for whoever raised it, whose cache
+  is warm, and fails for everyone else. `--check-feed` is what turns that into a CI failure rather
+  than a contributor's bug report.
+
+[#1739](https://github.com/CyrilB1531/lodestar/issues/1739) removed it while `src/` reached its
+siblings by project, and [#1877](https://github.com/CyrilB1531/lodestar/issues/1877) restored it
+once all eighteen were on nuget.org. It used to compare three hand-kept copies of each floor; the
+`.nuspec` check now reads the pin itself, so the first rule took that one's place.
 
 ## `check_pr_closes.py`
 

@@ -41,9 +41,6 @@
   <!--
     MinHashScheme, forwarded to Lodestar.Abstractions (decision 0003, #1142), and SearchResult,
     which TiledCosineTopK.Search returns (#1214).
-
-    A sibling on nuget.org by package, at the floor src/Directory.Packages.props pins (#1877);
-    any other by project until it is published (#1739). check_nuspec_dependencies.py asserts both.
   -->
   <ItemGroup>
     <PackageReference Include="Lodestar.Abstractions" />

@@ -261,3 +261,14 @@ def test_a_library_sample_owes_no_program_cs(tmp_path, monkeypatch, capsys):
     assert "Helper.cs:1" in captured.out
     assert "Program.cs" not in captured.out + captured.err
 
+
+
+def test_a_program_cs_owes_the_pin_whatever_the_csproj_says(tmp_path, monkeypatch, capsys):
+    # OutputType set in an imported file, or spelled otherwise, left the text match blind.
+    lay_out(tmp_path, monkeypatch, {}, entry_point="Console.WriteLine(1.5);\n")
+    (tmp_path / SAMPLE / "App.csproj").write_text("<Project />", encoding="utf-8")
+
+    exit_code = guard.main([PROG])
+
+    assert exit_code == 1
+    assert f"{ENTRY_POINT}: does not pin" in capsys.readouterr().out

@@ -72,9 +72,14 @@ def sample_projects() -> list[str]:
 
 
 def is_executable(project: str) -> bool:
-    """Whether a sample's .csproj builds a console app, the one kind with a Program.cs to pin."""
-    return any(EXECUTABLE.search(csproj.read_text(encoding=ENCODING))
-               for csproj in (ROOT / project).glob("*.csproj"))
+    """Whether a sample owes a pinned Program.cs: it has one, or its .csproj says it is a console app.
+
+    The Program.cs alone suffices, because OutputType can come from an imported file or a
+    differently spelled element the text match would not see.
+    """
+    return (ROOT / project / ENTRY_POINT).exists() or any(
+        EXECUTABLE.search(csproj.read_text(encoding=ENCODING))
+        for csproj in (ROOT / project).glob("*.csproj"))
 
 
 def tracked_sample_sources(project: str) -> list[str]:

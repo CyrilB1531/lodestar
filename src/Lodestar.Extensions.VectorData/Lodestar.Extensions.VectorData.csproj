@@ -20,26 +20,14 @@
     <PackageReference Include="Microsoft.Extensions.VectorData.Abstractions" />
   </ItemGroup>
 
-  <!--
-    The netstandard2.0 build's IAsyncEnumerable overrides reference
-    Microsoft.Bcl.AsyncInterfaces 11.0.0.0, and nothing else brings that assembly to a
-    net8.0 or net9.0 app, which receives this build: the abstractions' own net8.0 groups stop
-    at System.Text.Json 10.0.15, so the collection failed to load there (#1881).
-  -->
+  <!-- The netstandard2.0 build's IAsyncEnumerable overrides reference Microsoft.Bcl.AsyncInterfaces
+       11.0.0.0, which nothing else brings a net8.0 or net9.0 app receiving this build (#1881). -->
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
   </ItemGroup>
 
-  <!--
-    Two Lodestar edges, both load-bearing: Lodestar.Embeddings' VectorMath scores
-    the vector half as its EmbeddingIndex does, and Lodestar.Text's CountVectorizer
-    tokenizes the keyword half, which ranks as its Bm25Index and RankFusion do.
-    Neither is a transitive convenience — decision 0003 parked this package until
-    the second was published.
-
-    A sibling on nuget.org by package, at the floor src/Directory.Packages.props pins (#1877);
-    any other by project until it is published (#1739). check_nuspec_dependencies.py asserts both.
-  -->
+  <!-- Two load-bearing edges (decision 0003): Lodestar.Embeddings' VectorMath scores the vector half,
+       and Lodestar.Text's CountVectorizer tokenizes the keyword half for its Bm25Index. -->
   <ItemGroup>
     <PackageReference Include="Lodestar.Embeddings" />
     <PackageReference Include="Lodestar.Text" />

@@ -58,9 +58,12 @@ netstandard builds of all eighteen and resolves their dependency groups against 
 assets. The job installs the `8.0.x` and `9.0.x` SDKs beside `10.0.x`, for the runtimes they bring;
 the build itself stays on SDK 10, the newest installed, because `global.json` pins no SDK.
 Each build runs on its own runtime, with no roll-forward onto `net10.0`, where a reference newer
-than the older framework's in-box version would resolve and pass. The second consumer is what fails when a netstandard build references an assembly no `net8.0` or
-`net9.0` dependency brings ([#1881](https://github.com/CyrilB1531/lodestar/issues/1881)); it
-shares the job because those are the packages it must judge.
+than the older framework's in-box version would resolve and pass; a missing runtime fails the step
+instead, and a wrong answer exits 1. The second consumer is what fails when a netstandard build
+references an assembly no `net8.0` or `net9.0` dependency brings
+([#1881](https://github.com/CyrilB1531/lodestar/issues/1881)); it shares the job because those are
+the packages it must judge, and packing them again in a job of its own would cost another 81 s
+([#1077](https://github.com/CyrilB1531/lodestar/issues/1077)).
 
 The ruleset has **no bypass list, and it binds the administrator**. That is deliberate: a guard
 rail the sole maintainer can step over on a tired evening is a suggestion. Getting past it means

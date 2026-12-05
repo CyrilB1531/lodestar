@@ -26,12 +26,9 @@
     conveniences: OnnxEmbeddingGenerator adapts Lodestar.Onnx's OnnxTextEmbedder,
     and its constructor names Lodestar.Embeddings' BatchEncoder, which is the
     overload of EmbedBatch that owns the padding.
-
-    A sibling on nuget.org by package, at the floor src/Directory.Packages.props pins (#1877);
-    any other by project until it is published (#1739). check_nuspec_dependencies.py asserts both.
   -->
   <ItemGroup>
-    <ProjectReference Include="../Lodestar.Onnx/Lodestar.Onnx.csproj" />
+    <PackageReference Include="Lodestar.Onnx" />
     <PackageReference Include="Lodestar.Embeddings" />
   </ItemGroup>
 

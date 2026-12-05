@@ -214,21 +214,27 @@ opens the Store instead of running anything.
 
 ```bash
 # POSIX (bash/zsh)
+python3 tools/check_version_floor.py
 python3 tools/extract_doc_snippets.py && dotnet build samples/Lodestar.DocSnippets -c Release
 python3 tools/check_machine_paths.py
 ```
 
 ```powershell
 # PowerShell — split, not chained with `&&`, which needs PowerShell 7+
+python tools/check_version_floor.py
 python tools/extract_doc_snippets.py
 dotnet build samples/Lodestar.DocSnippets -c Release
 python tools/check_machine_paths.py
 ```
 
-If you touched packaging, packing and
-running `python3 tools/check_nuspec_dependencies.py ./artifacts --require-all` (`python …` on
-Windows, per the split above) closes the loop. A change that can move a netstandard dependency
-group — a dependency added, dropped or raised, on any target — also runs
+`check_version_floor.py` is offline and instant. It catches a `Lodestar.*` floor in
+`src/Directory.Packages.props` drifting from the edges or from the version its package declares,
+which MSBuild is perfectly happy to let happen. CI runs it with `--check-feed`, which additionally
+proves each floor is published — see [`tools/README.md`](tools/README.md). If you touched
+packaging, packing and running
+`python3 tools/check_nuspec_dependencies.py ./artifacts --require-all` (`python …` on Windows, per
+the split above) closes the loop. A change that can move a netstandard dependency group — a
+dependency added, dropped or raised, on any target — also runs
 `samples/Lodestar.Net8Consumer` on both its frameworks, each from a fresh package folder: it is the
 only consumer of those groups, and loads every assembly each Lodestar build references
 ([#1881](https://github.com/CyrilB1531/lodestar/issues/1881)). Its
@@ -258,9 +264,9 @@ git config core.hooksPath .githooks
 git config core.hooksPath .githooks
 ```
 
-`.githooks/pre-commit` then runs the twenty-one offline guards —
+`.githooks/pre-commit` then runs the twenty-two offline guards —
 `check_machine_paths.py`, `check_sdd_citations.py`, `check_comment_length.py`,
-`check_sample_culture.py`, `check_bench_map.py`, `check_sample_coverage.py`,
+`check_version_floor.py`, `check_sample_culture.py`, `check_bench_map.py`, `check_sample_coverage.py`,
 `check_netstandard_guards.py`, `check_no_console_writeline.py`,
 `check_readme_pack_loop.py`, `check_claude_md_packages.py`,
 `check_readme_packages.py`, `check_release_workflow_packages.py`, `check_unreleased.py`,
@@ -299,8 +305,10 @@ commit, which a commit made before a pull request exists has none to name,
 `check_pr_closes.py` reads a pull request's description, which a commit does not
 have.
 
-[`tools/README.md`](tools/README.md) carries each exclusion beside the guard it excludes, with
-the reason.
+`check_version_floor.py` needs no exclusion. CI passes it `--check-feed`, which reaches
+nuget.org, and the hook does not — but that is a flag rather than a guard, and its two offline
+rules run in both places. [`tools/README.md`](tools/README.md) carries each exclusion beside the
+guard it excludes, with the reason.
 
 ## Before pushing: the half the build cannot see
 
@@ -316,20 +324,25 @@ a clean run promises nothing**.
 
 ## Working across two packages
 
-Until a package is on nuget.org, every `src/` project reaches it by `ProjectReference`
-([#1739](https://github.com/CyrilB1531/lodestar/issues/1739)), so a branch that edits two unpublished
-packages together builds and tests against both working trees with no extra step, and the two land
-in one pull request. A sibling already published is reached by `PackageReference` instead, at the
-version `src/Directory.Packages.props` pins: the 1.0.0 release adds each dependency wave there as
-nuget.org takes it ([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)), and a CI step
-refuses a published sibling by project as it refuses an unpublished one by package. `dotnet pack`
-turns a project reference into a dependency on the sibling's declared version and a package
-reference into one on the pinned floor, which `tools/check_nuspec_dependencies.py` asserts.
-[`docs/decisions/0001`](docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md)
-and [`0003`](docs/decisions/0003-the-package-layout-tiers-boundaries-and-edges.md) hold the
-published-floor model that returns after the first nuget.org publication, when the change
-[#1739](https://github.com/CyrilB1531/lodestar/issues/1739) made is reverted and each floor raised
-to the version just published.
+The packages version and release independently, and every `src/` project reaches its `Lodestar.*`
+siblings through a `PackageReference` on the published package rather than a project reference —
+the reasoning is in
+[`docs/decisions/0001`](docs/decisions/0001-the-foundations-target-frameworks-comparison-unit-persistence-and-versioning.md).
+A plain clone builds with no extra step: the version each dependent requires is a floor pinned in
+`src/Directory.Packages.props`, and it always names a release already on nuget.org, which
+`tools/check_version_floor.py --check-feed` proves in CI
+([#1877](https://github.com/CyrilB1531/lodestar/issues/1877)). A CI step refuses a `src/`
+`ProjectReference`, and `dotnet pack` turns each package reference into a dependency on its floor,
+which `tools/check_nuspec_dependencies.py` asserts.
+
+**When a branch needs new API from a sibling**, the dependent compiles against the published floor
+and does not see the change. Release the sibling first, raise its floor in
+`src/Directory.Packages.props`, then land the dependent's side: two packages that release
+independently cannot also be merged as one. Before that order, a behaviour change reaches its
+dependents' tests in the `*.NetStandard.Tests` mirrors alone: each pins every sibling by project,
+so it loads their working trees, where the `net10.0` suites load the published floor. The `LodestarUseProjectRefs` switch that compiled such a branch locally before
+[#1739](https://github.com/CyrilB1531/lodestar/issues/1739) is not restored: it built a graph
+neither CI nor a consumer ever builds, and the order above is what merges anyway.
 
 **A feature pull request never touches `Version.props`.** `main` carries the next revision rather
 than the published one, so the number your branch packs is already ahead of the feed. Moving it is

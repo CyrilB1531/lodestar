@@ -141,3 +141,37 @@ def test_a_deployed_count_src_does_not_match_is_a_finding(monkeypatch, tmp_path)
 
     assert len(found) == 1
     assert "expects 18" in found[0] and "publishes 2" in found[0]
+
+
+def test_a_missing_consumer_program_is_a_finding_not_a_crash(monkeypatch, tmp_path):
+    _consumer(monkeypatch, tmp_path, ["Lodestar.Text"], ["Lodestar.Text"])
+    (tmp_path / "Program.cs").unlink()
+
+    found = check_readme_pack_loop.consumer_findings()
+
+    assert found == [f"{(tmp_path / 'Program.cs').as_posix()}: missing"]
+
+
+def test_a_readme_without_its_loop_still_reports_the_consumer(monkeypatch, tmp_path):
+    # The early return for a lost loop once dropped every consumer finding beside it.
+    _readme(monkeypatch, tmp_path, "dotnet pack src/Lodestar.Text -c Release\n")
+    _sample(monkeypatch, tmp_path, ["Lodestar.Text"])
+    _consumer(monkeypatch, tmp_path, ["Lodestar.Text"], ["Lodestar.Text", "Lodestar.Survival"])
+
+    found = check_readme_pack_loop.findings()
+
+    assert len(found) == 2
+    assert "Lodestar.Survival" in found[0]
+    assert "no `for p in src/Lodestar...; do` loop" in found[1]
+
+
+def test_a_missing_readme_still_reports_the_consumer(monkeypatch, tmp_path):
+    monkeypatch.setattr(check_readme_pack_loop, "README", tmp_path / "README.md")
+    _sample(monkeypatch, tmp_path, ["Lodestar.Text"])
+    _consumer(monkeypatch, tmp_path, ["Lodestar.Text"], ["Lodestar.Text", "Lodestar.Survival"])
+
+    found = check_readme_pack_loop.findings()
+
+    assert len(found) == 2
+    assert "Lodestar.Survival" in found[0]
+    assert found[1].endswith("README.md: missing")
