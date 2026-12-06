@@ -150,3 +150,29 @@ def test_the_series_travels_to_the_pull_request(workflow):
     scripts = "\n".join(step.get("run", "") for step in workflow["jobs"]["publish"]["steps"])
     assert "bench/nightly/ratios.csv" in scripts
     assert workflow["jobs"]["measure"]["outputs"]["moved"] == "${{ steps.moved.outputs.moved }}"
+
+
+def _publish_script(workflow) -> str:
+    return "\n".join(step.get("run", "") for step in workflow["jobs"]["publish"]["steps"])
+
+
+def test_the_pages_go_on_the_target_tip_before_the_workflows_are_judged(workflow):
+    # Run 47509540573 measured main, main moved during it, and the measured commit's workflows
+    # then differed from main's: the guard stood down on main and no pull request opened (#1897).
+    script = _publish_script(workflow)
+    tip = script.index('git checkout --quiet --force --detach FETCH_HEAD')
+    assert script.index('git fetch origin "$TARGET_REF"') < tip
+    assert tip < script.index("git diff --quiet FETCH_HEAD HEAD -- .github/workflows/")
+    assert '[ "$TARGET_REF" != "main" ]' in script
+
+
+def test_the_fallback_summary_stays_under_its_limit(workflow):
+    # GitHub drops a step summary past 1,024 KB whole; that night's pages came to 2,880 KB (#1897).
+    script = _publish_script(workflow)
+    assert "wc -c)\" -le 900000 ]" in script
+
+
+def test_a_night_merged_during_the_run_keeps_its_rows(workflow):
+    # On the tip, tonight's copy of the series would replace one a night merged meanwhile had grown.
+    script = _publish_script(workflow)
+    assert "!seen[$0]' \"$series\" \"$stash/$series\"" in script
