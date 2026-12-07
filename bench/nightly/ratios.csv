@@ -17813,3 +17813,445 @@ date,commit,cpu,class,parameters,method,ratio
 2026-12-05,c95212c39232c1a9664512b73ef59e4f1c3b8d3e,AMD EPYC 9V45 4.51GHz,VectorizerIncumbentBenchmarks,Documents=200,MlNet,12.3
 2026-12-05,c95212c39232c1a9664512b73ef59e4f1c3b8d3e,AMD EPYC 9V45 4.51GHz,VectorizerIncumbentBenchmarks,Documents=1000,Lodestar,1.0
 2026-12-05,c95212c39232c1a9664512b73ef59e4f1c3b8d3e,AMD EPYC 9V45 4.51GHz,VectorizerIncumbentBenchmarks,Documents=1000,MlNet,18.19
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=10000, TextLength=32, Device=CPUAc(...) GPU) [26]",CpuBaseline,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=10000, TextLength=32, Device=CPUAc(...) GPU) [26]",GpuResident,1.77
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=10000, TextLength=32, Device=CPUAc(...) GPU) [26]",GpuFromHost,2.41
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=10000, TextLength=256, Device=CPUAc(...) GPU) [26]",CpuBaseline,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=10000, TextLength=256, Device=CPUAc(...) GPU) [26]",GpuResident,0.76
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=10000, TextLength=256, Device=CPUAc(...) GPU) [26]",GpuFromHost,0.98
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=200000, TextLength=32, Device=CPUAc(...) GPU) [26]",CpuBaseline,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=200000, TextLength=32, Device=CPUAc(...) GPU) [26]",GpuResident,0.91
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=200000, TextLength=32, Device=CPUAc(...) GPU) [26]",GpuFromHost,1.03
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=200000, TextLength=256, Device=CPUAc(...) GPU) [26]",CpuBaseline,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=200000, TextLength=256, Device=CPUAc(...) GPU) [26]",GpuResident,0.61
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,BitParallelEditDistanceBenchmarks,"Texts=200000, TextLength=256, Device=CPUAc(...) GPU) [26]",GpuFromHost,1.35
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=2000, Width=32, Device=CPUAc(...) GPU) [26]",RoundTripped,1.021
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=2000, Width=32, Device=CPUAc(...) GPU) [26]",Chained,0.892
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=2000, Width=32, Device=CPUAc(...) GPU) [26]",CpuBaseline,0.001
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=2000, Width=128, Device=CPUAc(...) GPU) [26]",RoundTripped,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=2000, Width=128, Device=CPUAc(...) GPU) [26]",Chained,0.997
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=2000, Width=128, Device=CPUAc(...) GPU) [26]",CpuBaseline,0.001
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=20000, Width=32, Device=CPUAc(...) GPU) [26]",RoundTripped,1.001
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=20000, Width=32, Device=CPUAc(...) GPU) [26]",Chained,1.018
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=20000, Width=32, Device=CPUAc(...) GPU) [26]",CpuBaseline,0.001
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=20000, Width=128, Device=CPUAc(...) GPU) [26]",RoundTripped,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=20000, Width=128, Device=CPUAc(...) GPU) [26]",Chained,1.028
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.70GHz,ChainedProductBenchmarks,"Rows=20000, Width=128, Device=CPUAc(...) GPU) [26]",CpuBaseline,0.001
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=100,Lodestar_Pearson,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=100,MetaNumerics_Pearson,0.81
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=100,Lodestar_Spearman,2.7
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=100,MetaNumerics_Spearman,3.8
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=100,Lodestar_KendallTau,5.58
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=100,MetaNumerics_KendallTau,10.94
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=100,Lodestar_KendallTau_Asymptotic,5.57
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=10000,Lodestar_Pearson,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=10000,MetaNumerics_Pearson,0.67
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=10000,Lodestar_Spearman,13.38
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=10000,MetaNumerics_Spearman,23.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=10000,Lodestar_KendallTau,25.05
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=10000,MetaNumerics_KendallTau,3403.61
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,CorrelationBenchmarks,PairCount=10000,Lodestar_KendallTau_Asymptotic,25.09
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,Lodestar_StudentCdf,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MathNet_StudentCdf,0.123
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MetaNumerics_StudentCdf,0.139
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,Lodestar_StudentQuantile,3.013
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MathNet_StudentQuantile,2.306
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MetaNumerics_StudentQuantile,0.486
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,Lodestar_FisherCdf,0.316
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MathNet_FisherCdf,0.054
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MetaNumerics_FisherCdf,0.055
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,Lodestar_FisherQuantile,1.149
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MathNet_FisherQuantile,1.092
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MetaNumerics_FisherQuantile,0.13
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,Lodestar_ChiSquaredCdf,0.017
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MathNet_ChiSquaredCdf,0.025
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MetaNumerics_ChiSquaredCdf,0.029
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,Lodestar_ChiSquaredQuantile,0.147
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MathNet_ChiSquaredQuantile,0.193
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MetaNumerics_ChiSquaredQuantile,0.159
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,Lodestar_NormalCdf,0.01
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MathNet_NormalCdf,0.009
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MetaNumerics_NormalCdf,0.027
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,Lodestar_NormalQuantile,0.012
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MathNet_NormalQuantile,0.012
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,DistributionIncumbentBenchmarks,,MetaNumerics_NormalQuantile,0.073
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,DistributionTailBenchmarks,,ChiSquaredSfOneDf,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,DistributionTailBenchmarks,,ChiSquaredSfFourDf,0.43
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,DistributionTailBenchmarks,,ChiSquaredSfThreeDfFarTail,1.4
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,DistributionTailBenchmarks,,ChiSquaredSfHundredDf,2.43
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,DistributionTailBenchmarks,,ChiSquaredSfFractionalDf,8.65
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,DistributionTailBenchmarks,,NormalQuantile,0.93
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,GlmBenchmarks,"SampleSize=200, Regressors=1",Lodestar_Glm,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,GlmBenchmarks,"SampleSize=200, Regressors=1",Accord_Glm,1.58
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,GlmBenchmarks,"SampleSize=200, Regressors=3",Lodestar_Glm,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,GlmBenchmarks,"SampleSize=200, Regressors=3",Accord_Glm,2.4
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,GlmBenchmarks,"SampleSize=2000, Regressors=1",Lodestar_Glm,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,GlmBenchmarks,"SampleSize=2000, Regressors=1",Accord_Glm,1.09
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,GlmBenchmarks,"SampleSize=2000, Regressors=3",Lodestar_Glm,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,GlmBenchmarks,"SampleSize=2000, Regressors=3",Accord_Glm,1.78
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,GlmOffsetBenchmarks,SampleSize=200,Poisson,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,GlmOffsetBenchmarks,SampleSize=200,PoissonWithExposure,2.02
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,GlmOffsetBenchmarks,SampleSize=20000,Poisson,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,GlmOffsetBenchmarks,SampleSize=20000,PoissonWithExposure,1.89
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,GlsBenchmarks,SampleSize=50,Lodestar_Gls,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,GlsBenchmarks,SampleSize=50,MathNet_Gls,1.96
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,GlsBenchmarks,SampleSize=200,Lodestar_Gls,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,GlsBenchmarks,SampleSize=200,MathNet_Gls,2.89
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,GlsBenchmarks,SampleSize=500,Lodestar_Gls,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,GlsBenchmarks,SampleSize=500,MathNet_Gls,3.16
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,GlsBenchmarks,SampleSize=1000,Lodestar_Gls,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,GlsBenchmarks,SampleSize=1000,MathNet_Gls,2.74
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,HacClusterBenchmarks,SampleSize=100,Nonrobust,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,HacClusterBenchmarks,SampleSize=100,Hc0,0.25
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,HacClusterBenchmarks,SampleSize=100,Hac,0.48
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,HacClusterBenchmarks,SampleSize=100,Cluster,0.23
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,HacClusterBenchmarks,SampleSize=10000,Nonrobust,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,HacClusterBenchmarks,SampleSize=10000,Hc0,1.93
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,HacClusterBenchmarks,SampleSize=10000,Hac,4.25
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,HacClusterBenchmarks,SampleSize=10000,Cluster,1.67
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.68GHz,KsAutoBenchmarks,SampleSize=1000,Before_Asymptotic,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.68GHz,KsAutoBenchmarks,SampleSize=1000,After_Auto,1.02
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.68GHz,KsAutoBenchmarks,SampleSize=10000,Before_Asymptotic,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.68GHz,KsAutoBenchmarks,SampleSize=10000,After_Auto,0.73
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,Lodestar_StudentT,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,MetaNumerics_StudentT,0.41
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,Lodestar_MannWhitney,0.45
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,MetaNumerics_MannWhitney,0.73
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,Lodestar_KruskalWallis,1.46
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,MetaNumerics_KruskalWallis,1.78
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,Lodestar_KolmogorovSmirnov,0.47
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,MetaNumerics_KolmogorovSmirnov,0.73
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,Lodestar_OneWayAnova,0.31
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,MetaNumerics_OneWayAnova,0.6
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,Lodestar_Wilcoxon,0.21
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,MetaNumerics_Wilcoxon,0.2
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,Lodestar_FisherExact,0.09
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,MetaNumerics_FisherExact,0.29
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,Lodestar_ChiSquare,0.02
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=100,MetaNumerics_ChiSquare,0.13
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,Lodestar_StudentT,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,MetaNumerics_StudentT,3.207
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,Lodestar_MannWhitney,12.419
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,MetaNumerics_MannWhitney,37.211
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,Lodestar_KruskalWallis,26.401
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,MetaNumerics_KruskalWallis,64.4
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,Lodestar_KolmogorovSmirnov,26.135
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,MetaNumerics_KolmogorovSmirnov,38.721
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,Lodestar_OneWayAnova,1.54
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,MetaNumerics_OneWayAnova,4.8
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,Lodestar_Wilcoxon,3.833
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,MetaNumerics_Wilcoxon,6.891
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,Lodestar_FisherExact,0.008
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,MetaNumerics_FisherExact,0.028
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,Lodestar_ChiSquare,0.002
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,MetaNumericsStatsBenchmarks,SampleSize=10000,MetaNumerics_ChiSquare,0.012
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.68GHz,MultinomialLogitBenchmarks,SampleSize=200,Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.68GHz,MultinomialLogitBenchmarks,SampleSize=200,Accord,6.7
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.68GHz,MultinomialLogitBenchmarks,SampleSize=2000,Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.68GHz,MultinomialLogitBenchmarks,SampleSize=2000,Accord,5.43
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,OlsBenchmarks,SampleSize=100,Lodestar_Ols,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,OlsBenchmarks,SampleSize=100,Accord_Ols,6.5
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,OlsBenchmarks,SampleSize=100,MathNet_Ols,0.74
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,OlsBenchmarks,SampleSize=10000,Lodestar_Ols,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,OlsBenchmarks,SampleSize=10000,Accord_Ols,10.14
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,OlsBenchmarks,SampleSize=10000,MathNet_Ols,3.61
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,QuantileBenchmarks,,NormalQuantile,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,QuantileBenchmarks,,NormalQuantileFarTail,0.96
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,QuantileBenchmarks,,StudentQuantile,41600.56
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.61GHz,QuantileBenchmarks,,StudentQuantileCauchyFarTail,6742.35
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=200,LodestarAutocorrelation,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=200,CortexAutocorrelation,2.59
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=200,LodestarPartialAutocorrelation,1.11
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=200,CortexPartialAutocorrelation,2.74
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=200,LodestarLjungBox,1.13
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=200,CortexLjungBox,2.62
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=2000,LodestarAutocorrelation,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=2000,CortexAutocorrelation,2.46
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=2000,LodestarPartialAutocorrelation,1.01
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=2000,CortexPartialAutocorrelation,2.48
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=2000,LodestarLjungBox,1.02
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,SerialCorrelationBenchmarks,SampleSize=2000,CortexLjungBox,2.47
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=200,LodestarAugmentedDickeyFuller,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=200,LodestarAdfAutolag,3.82
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=200,CortexAugmentedDickeyFuller,3.37
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=200,LodestarKpss,0.53
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=200,CortexKpss,0.53
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=200,LodestarDecompose,0.2
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=200,CortexDecompose,0.38
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=2000,LodestarAugmentedDickeyFuller,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=2000,LodestarAdfAutolag,8.45
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=2000,CortexAugmentedDickeyFuller,2.56
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=2000,LodestarKpss,0.84
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=2000,CortexKpss,0.86
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=2000,LodestarDecompose,0.12
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.66GHz,StationarityBenchmarks,SampleSize=2000,CortexDecompose,0.24
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=100,LodestarWelchT,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=100,AccordWelchT,5.82
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=100,LodestarMannWhitney,0.34
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=100,AccordMannWhitney,3.55
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=100,LodestarChiSquare,0.02
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=100,AccordChiSquare,0.03
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=10000,LodestarWelchT,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=10000,AccordWelchT,2.58
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=10000,LodestarMannWhitney,12.539
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=10000,AccordMannWhitney,225.377
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=10000,LodestarChiSquare,0.002
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,StatsBenchmarks,SampleSize=10000,AccordChiSquare,0.004
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=100,Lodestar_Levene,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=100,Accord_Levene,1.49
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=100,Lodestar_Bartlett,0.22
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=100,Accord_Bartlett,0.43
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=100,Lodestar_Binomial,0.3
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=100,Accord_Binomial,1.66
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=100,Lodestar_AndersonDarling,3.28
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=100,Accord_AndersonDarling,2.3
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=100,Lodestar_ClopperPearson,1.59
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=10000,Lodestar_Levene,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=10000,Accord_Levene,3.6
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=10000,Lodestar_Bartlett,0.153
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=10000,Accord_Bartlett,0.306
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=10000,Lodestar_Binomial,0.003
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=10000,Accord_Binomial,2.37
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=10000,Lodestar_AndersonDarling,3.881
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,VarianceAndFitBenchmarks,GroupSize=10000,Lodestar_ClopperPearson,0.03
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,WeightedLeastSquaresBenchmarks,SampleSize=200,Lodestar_Wls,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,WeightedLeastSquaresBenchmarks,SampleSize=200,MathNet_Wls,0.39
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,WeightedLeastSquaresBenchmarks,SampleSize=2000,Lodestar_Wls,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,WeightedLeastSquaresBenchmarks,SampleSize=2000,MathNet_Wls,0.81
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,WeightedLeastSquaresBenchmarks,SampleSize=20000,Lodestar_Wls,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,WeightedLeastSquaresBenchmarks,SampleSize=20000,MathNet_Wls,1.59
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,WeightedLeastSquaresBenchmarks,SampleSize=200000,Lodestar_Wls,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,WeightedLeastSquaresBenchmarks,SampleSize=200000,MathNet_Wls,1.96
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=4",KaplanMeierEstimate,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=4",NelsonAalenEstimate,0.9
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=4",LogRankTest,1.35
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=100",KaplanMeierEstimate,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=100",NelsonAalenEstimate,0.4
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=1000, DistinctPercent=100",LogRankTest,0.86
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=4",KaplanMeierEstimate,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=4",NelsonAalenEstimate,0.98
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=4",LogRankTest,1.16
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=100",KaplanMeierEstimate,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=100",NelsonAalenEstimate,0.82
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.62GHz,SurvivalBenchmarks,"SampleSize=100000, DistinctPercent=100",LogRankTest,1.06
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=500, Method=average",Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=500, Method=average",Aglomera_GetClustering,51.68
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=500, Method=complete",Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=500, Method=complete",Aglomera_GetClustering,52.6
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=500, Method=single",Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=500, Method=single",Aglomera_GetClustering,182.64
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=500, Method=ward",Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=500, Method=ward",Aglomera_GetClustering,34.26
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=1500, Method=average",Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=1500, Method=average",Aglomera_GetClustering,111.56
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=1500, Method=complete",Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=1500, Method=complete",Aglomera_GetClustering,112.99
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=1500, Method=single",Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=1500, Method=single",Aglomera_GetClustering,460.8
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=1500, Method=ward",Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.18GHz,AgglomerativeIncumbentBenchmarks,"Rows=1500, Method=ward",Aglomera_GetClustering,96.93
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,DamerauLevenshteinBenchmarks,Length=12,Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,DamerauLevenshteinBenchmarks,Length=12,F23StringSimilarity,2.09
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,DamerauLevenshteinBenchmarks,Length=120,Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,DamerauLevenshteinBenchmarks,Length=120,F23StringSimilarity,2.16
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,DamerauLevenshteinBenchmarks,Length=1000,Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.60GHz,DamerauLevenshteinBenchmarks,Length=1000,F23StringSimilarity,2.71
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.99GHz,DbscanDimensionBenchmarks,Shape=10000x8x8,Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.99GHz,DbscanDimensionBenchmarks,Shape=10000x8x8,NumFlat_Fit,14.63
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.99GHz,DbscanDimensionBenchmarks,Shape=5000x16x8,Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.99GHz,DbscanDimensionBenchmarks,Shape=5000x16x8,NumFlat_Fit,14.66
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.19GHz,DbscanIncumbentBenchmarks,Shape=20000x2x10,Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.19GHz,DbscanIncumbentBenchmarks,Shape=20000x2x10,NumFlat_Fit,39.78
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.19GHz,DbscanIncumbentBenchmarks,Shape=20000x2x10,Dbscan_CalculateClusters,22.35
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.19GHz,DbscanIncumbentBenchmarks,Shape=5000x2x5,Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.19GHz,DbscanIncumbentBenchmarks,Shape=5000x2x5,NumFlat_Fit,22.86
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.19GHz,DbscanIncumbentBenchmarks,Shape=5000x2x5,Dbscan_CalculateClusters,12.73
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,DecompositionBenchmarks,,TruncatedSvd_Rank20,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,DecompositionBenchmarks,,Nmf_Rank20,7.39
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,DecompositionBenchmarks,,Nmf_Transform,0.23
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,DecompositionBenchmarks,,MlNet_ProjectToPrincipalComponents_Rank20,1.89
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_OneHot,1.02
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Ordinal,0.85
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Impute,0.26
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",MlNet_OneHotEncoding_Fit,1.88
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",MlNet_OneHotEncoding_Read,5.06
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",MlNet_ReplaceMissingValues_Read,3.97
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_OneHot,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Ordinal,0.4
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Impute,0.1
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",MlNet_OneHotEncoding_Fit,5.28
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",MlNet_OneHotEncoding_Read,5.24
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",MlNet_ReplaceMissingValues_Read,1.4
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_OneHot,1.02
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Ordinal,0.88
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Impute,0.13
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",MlNet_OneHotEncoding_Fit,0.84
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",MlNet_OneHotEncoding_Read,2.94
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",MlNet_ReplaceMissingValues_Read,2.07
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_OneHot,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Ordinal,0.87
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Impute,0.12
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_OneHotEncoding_Fit,0.43
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_OneHotEncoding_Read,1.17
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.69GHz,EncoderIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_ReplaceMissingValues_Read,0.7
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,FuzzBenchmarks,,Ratio,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,FuzzBenchmarks,,PartialRatio,7.47
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,FuzzBenchmarks,,TokenSortRatio,8.58
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,FuzzBenchmarks,,TokenSetRatio,10.12
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,FuzzBenchmarks,,WRatio,12.23
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,FuzzCodePointBenchmarks,,Ratio_RepeatedEmoji,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,FuzzCodePointBenchmarks,,TokenSortRatio_EmojiWords,0.332
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,FuzzCodePointBenchmarks,,WRatio_ProseAndOneEmoji,0.557
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,FuzzCodePointBenchmarks,,Ratio_DistinctAstral,37.719
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.22GHz,FuzzCodePointBenchmarks,,WRatio_EmptyOperand,0.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.81GHz,FuzzIncumbentBenchmarks,Operation=Ratio,Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.81GHz,FuzzIncumbentBenchmarks,Operation=Ratio,FuzzySharp,0.97
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.81GHz,FuzzIncumbentBenchmarks,Operation=PartialRatio,Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.81GHz,FuzzIncumbentBenchmarks,Operation=PartialRatio,FuzzySharp,0.79
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.81GHz,FuzzIncumbentBenchmarks,Operation=TokenSetRatio,Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.81GHz,FuzzIncumbentBenchmarks,Operation=TokenSetRatio,FuzzySharp,0.43
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.81GHz,FuzzIncumbentBenchmarks,Operation=WRatio,Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.81GHz,FuzzIncumbentBenchmarks,Operation=WRatio,FuzzySharp,0.84
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,KMeansFitIncumbentBenchmarks,Shape=10000x16x16,Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,KMeansFitIncumbentBenchmarks,Shape=10000x16x16,NumFlat_Fit,7.11
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,KMeansFitIncumbentBenchmarks,Shape=10000x16x16,MetaNumerics_Fit,15.32
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,KMeansFitIncumbentBenchmarks,Shape=10000x2x8,Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,KMeansFitIncumbentBenchmarks,Shape=10000x2x8,NumFlat_Fit,6.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,KMeansFitIncumbentBenchmarks,Shape=10000x2x8,MetaNumerics_Fit,3.89
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,KMeansFitIncumbentBenchmarks,Shape=50000x8x32,Lodestar_Fit,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,KMeansFitIncumbentBenchmarks,Shape=50000x8x32,NumFlat_Fit,16.7
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.09GHz,KMeansFitIncumbentBenchmarks,Shape=50000x8x32,MetaNumerics_Fit,27.97
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,KMeansLloydIncumbentBenchmarks,Shape=10000x16x16,Lodestar_Lloyd,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,KMeansLloydIncumbentBenchmarks,Shape=10000x16x16,NumFlat_Lloyd,3.4
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,KMeansLloydIncumbentBenchmarks,Shape=10000x2x8,Lodestar_Lloyd,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,KMeansLloydIncumbentBenchmarks,Shape=10000x2x8,NumFlat_Lloyd,4.28
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,KMeansLloydIncumbentBenchmarks,Shape=50000x8x32,Lodestar_Lloyd,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.64GHz,KMeansLloydIncumbentBenchmarks,Shape=50000x8x32,NumFlat_Lloyd,4.56
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.21GHz,MetricsIncumbentBenchmarks,"Samples=100000, Request=Bundle",Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.21GHz,MetricsIncumbentBenchmarks,"Samples=100000, Request=Bundle",MlNet,3.43
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.21GHz,MetricsIncumbentBenchmarks,"Samples=100000, Request=AccuracyAlone",Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.21GHz,MetricsIncumbentBenchmarks,"Samples=100000, Request=AccuracyAlone",MlNet,2833.11
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.21GHz,MetricsIncumbentBenchmarks,"Samples=1000000, Request=Bundle",Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.21GHz,MetricsIncumbentBenchmarks,"Samples=1000000, Request=Bundle",MlNet,1.61
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.21GHz,MetricsIncumbentBenchmarks,"Samples=1000000, Request=AccuracyAlone",Lodestar,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.21GHz,MetricsIncumbentBenchmarks,"Samples=1000000, Request=AccuracyAlone",MlNet,1655.48
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,PrincipalComponentVarianceBenchmarks,Shape=100x200,Lodestar_ExplainedVariance,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,PrincipalComponentVarianceBenchmarks,Shape=100x200,NumFlat_Pca,1.7
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,PrincipalComponentVarianceBenchmarks,Shape=2000x10,Lodestar_ExplainedVariance,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,PrincipalComponentVarianceBenchmarks,Shape=2000x10,NumFlat_Pca,1.49
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,PrincipalComponentVarianceBenchmarks,Shape=2000x50,Lodestar_ExplainedVariance,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,PrincipalComponentVarianceBenchmarks,Shape=2000x50,NumFlat_Pca,0.93
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,PrincipalComponentVarianceBenchmarks,Shape=200x10,Lodestar_ExplainedVariance,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,PrincipalComponentVarianceBenchmarks,Shape=200x10,NumFlat_Pca,1.13
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ProcessExtractBenchmarks,Limit=1,Extract,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ProcessExtractBenchmarks,Limit=1,ExtractOne,0.97
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ProcessExtractBenchmarks,Limit=5,Extract,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ProcessExtractBenchmarks,Limit=5,ExtractOne,0.98
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_MinMax,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_MaxAbs,0.91
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Robust,17.94
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Standard,0.95
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Standard_SparseFit,0.55
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_MaxAbs_SparseFit,0.59
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_MaxAbs_SparseClip,0.72
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",MlNet_NormalizeMinMax_Fit,3.35
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",MlNet_NormalizeMinMax_Read,17.75
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",MlNet_NormalizeRobustScaling_Read,51.59
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_MinMax,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_MaxAbs,0.9
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Robust,10.46
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Standard,1.02
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Standard_SparseFit,0.24
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_MaxAbs_SparseFit,0.17
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_MaxAbs_SparseClip,0.26
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",MlNet_NormalizeMinMax_Fit,36.29
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",MlNet_NormalizeMinMax_Read,22.59
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",MlNet_NormalizeRobustScaling_Read,33.94
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_MinMax,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_MaxAbs,0.91
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Robust,9.88
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Standard,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Standard_SparseFit,0.27
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_MaxAbs_SparseFit,0.21
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_MaxAbs_SparseClip,0.26
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",MlNet_NormalizeMinMax_Fit,4.02
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",MlNet_NormalizeMinMax_Read,12.14
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",MlNet_NormalizeRobustScaling_Read,12.46
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_MinMax,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_MaxAbs,1.04
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Robust,9.91
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Standard,0.94
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Standard_SparseFit,0.21
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_MaxAbs_SparseFit,0.18
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_MaxAbs_SparseClip,0.27
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_NormalizeMinMax_Fit,0.85
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_NormalizeMinMax_Read,3.54
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.24GHz,ScalerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_NormalizeRobustScaling_Read,13.16
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=10000,Lodestar_KFold,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=10000,Lodestar_StratifiedKFold,2.41
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=10000,Lodestar_TrainTest,0.06
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=10000,MlNet_CrossValidationSplit,4.4
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=10000,MlNet_CrossValidationSplit_Read,77.9
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=10000,MlNet_TrainTestSplit,0.82
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=10000,MlNet_TrainTestSplit_Read,14.71
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=100000,Lodestar_KFold,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=100000,Lodestar_StratifiedKFold,2.11
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=100000,Lodestar_TrainTest,0.09
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=100000,MlNet_CrossValidationSplit,0.26
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=100000,MlNet_CrossValidationSplit_Read,41.29
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=100000,MlNet_TrainTestSplit,0.06
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.23GHz,SplitterIncumbentBenchmarks,SampleCount=100000,MlNet_TrainTestSplit_Read,7.03
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Normalize,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Polynomial,1.49
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Discretize,3.04
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Discretize_64Bins,4.62
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Discretize_Fit,16.19
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Quantile,26.34
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Quantile_Fit,18.02
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Power,3.55
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_Power_Fit,31.93
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",Lodestar_KnnImpute,239.99
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",MlNet_NormalizeLpNorm_Read,21.56
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=1000",MlNet_NormalizeBinning_Read,51.89
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Normalize,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Polynomial,5.96
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Discretize,9.67
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Discretize_64Bins,5.39
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Discretize_Fit,5.46
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Quantile,34.59
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Quantile_Fit,13.58
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Power,10.09
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_Power_Fit,49.07
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",Lodestar_KnnImpute,618.88
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",MlNet_NormalizeLpNorm_Read,18.16
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=1000",MlNet_NormalizeBinning_Read,72.57
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Normalize,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Polynomial,3.22
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Discretize,6.7
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Discretize_64Bins,8.94
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Discretize_Fit,18.93
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Quantile,21.61
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Quantile_Fit,12.12
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Power,6.06
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_Power_Fit,29.26
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",Lodestar_KnnImpute,29.95
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",MlNet_NormalizeLpNorm_Read,21.46
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=Job-RFKBKU, InvocationCount=1, IterationCount=20, RunStrategy=Throughput, UnrollFactor=1, WarmupCount=5, RowCount=20000",MlNet_NormalizeBinning_Read,49.82
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Normalize,1.0
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Polynomial,1.11
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Discretize,4.6
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Discretize_64Bins,2.79
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Discretize_Fit,8.42
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Quantile,15.63
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Quantile_Fit,8.65
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Power,4.74
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_Power_Fit,19.12
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_KnnImpute,13.26
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_NormalizeLpNorm_Read,3.42
+2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_NormalizeBinning_Read,16.05
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=4,Lodestar_Estimate,1.0
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=4,Lodestar_Fit,1.4
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=4,MathNet_Qr,4.47
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=250,Lodestar_Estimate,1.0
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=250,Lodestar_Fit,4.82
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=250,MathNet_Qr,7.71
