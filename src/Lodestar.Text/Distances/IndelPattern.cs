@@ -85,12 +85,11 @@ public sealed class IndelPattern : IDisposable
         ReadOnlySpan<char> held = this.pattern.AsSpan();
         ulong[]? peq = this.table;
 #if NET
-        bool probed = true;
+        if (peq is null || Shares(held, text))
 #else
         // The trim the one-word probe pays for is vectorised only on .NET 10.
-        bool probed = this.words == 2;
+        if (peq is null || (this.words == 2 && Shares(held, text)))
 #endif
-        if (peq is null || (probed && Shares(held, text)))
         {
             return Pairwise(held, text);
         }
