@@ -15,7 +15,7 @@ the scorer, a caller's included, where rapidfuzz hands `None` to a Python one
 ([#1233](https://github.com/CyrilB1531/lodestar/issues/1233)). `scorer` returns a similarity in
 `[0, 100]`; `null` takes [`Fuzz.Ratio`](fuzz-ratio.md). `scoreCutoff` is the minimum score reported
 — a cell below it reads `0` rather than being dropped, and on the default scorer it is also what
-lets a pair be rejected on its lengths alone.
+lets a pair of a query not packed into a SIMD lane be rejected on its lengths alone.
 
 **Returns** — a [`ScoreMatrix`](scorematrix.md) of `queries.Count` rows by `choices.Count` columns.
 
@@ -37,8 +37,8 @@ int rows = scores.Rows;                              // => 3
 int columns = scores.Columns;                        // => 4
 double bostonAgainstItsOwn = Math.Round(scores[1, 1], 4);   // => 60
 
-// A cutoff zeroes the cell, and on the default scorer it also skips the scan: "boston" cannot
-// reach 90 against a choice more than twice its length, whatever the letters are.
+// A cutoff zeroes the cell: "boston" cannot reach 90 against a choice more than twice its
+// length, whatever the letters are.
 ScoreMatrix strict = Process.Cdist(queries, choices, scoreCutoff: 90);
 double bostonUnderCutoff = strict[1, 1];             // => 0
 ```
@@ -56,37 +56,37 @@ of [`Extract`](process-extract.md)'s. A matrix has a cell for every pair whateve
 there is nothing to drop; what a cutoff can do is refuse to report a score, and `0` is how both
 sides say that.
 
-**A cutoff buys time on the default scorer.** An Indel edit moves one character, so the distance
-between two strings is at least the difference in their lengths, and a pair's ratio cannot exceed
-`100 × (1 − |la − lb| / (la + lb))`. Where that ceiling misses the cutoff the cell reads `0`
-without being scanned — and the ceiling is exact rather than merely an upper bound, so a pair
-scoring the cutoff to the last bit survives it. `"cat"` against `"the cat sat on the mat"` has a
-ceiling of 24 and a ratio of 24.
+**The default scorer builds a query's table once, not once per pair, up to 128 Latin-1 units.**
+On .NET 10 with a vector unit, a query of 1 to 64 Latin-1 units takes one lane of a SIMD register
+beside others of its width, so one pass over a choice scores the whole batch — the shape `cdist`
+takes — where enough queries share that width to pay for the register tables: never one alone,
+two from about 50 choices, more from fewer. Every other query, and every query on netstandard2.0
+or where no vector unit is, holds an [`IndelPattern`](../../text/distances/indelpattern.md) across
+a row of three choices or more, which keeps the table up to 128 Latin-1 units and scores a longer
+or wider query pair by pair; a row of fewer choices calls [`Ratio`](fuzz-ratio.md) on each. Each cell is the same
+integer as [`Ratio`](fuzz-ratio.md)'s, through the same expression, so the matrix is bit for bit
+the pairwise one.
 
-**Pass a scorer of your own and every pair is scored**, because that bound holds for no other
-member of [`Fuzz`](fuzz.md): the same pair is 100 under [`PartialRatio`](fuzz-partialratio.md)
-and under [`TokenSetRatio`](fuzz-tokensetratio.md), and 90 under [`WRatio`](fuzz-wratio.md), all
-of which ignore length by construction. Only the delegate this member defaults to is recognised,
-and a lambda that merely calls [`Ratio`](fuzz-ratio.md) is not it — the gate errs towards scoring
-the pair, since a missed rejection is slower and a wrong one is wrong.
+**A cutoff skips a pair only where a bound proves it cannot reach it.** An Indel edit moves one
+character, so a pair's ratio cannot exceed `100 × (1 − |la − lb| / (la + lb))`, and the ceiling is
+exact where it binds: a pair scoring the cutoff to the last bit survives. `"cat"` against
+`"the cat sat on the mat"` has a ceiling of 24 and a ratio of 24. A query not packed into a lane skips
+such a pair unscanned; a packed batch scans every choice anyway, since one bound cannot stop the
+other lanes. [`WRatio`](fuzz-wratio.md) holds the query's sorted tokens across its row and skips
+a pair whose lengths bound every one of its terms under the cutoff, or stops one once the terms it
+has computed, the plain ratio and then the partial ratio, and the bound on the rest are all under it.
 
-Measured on a 500 × 500 matrix of phrases one to six words long, Ryzen 7 8700G: a cutoff of 90
-takes this call from 8.335 ms to **3.416 ms**, where `rapidfuzz` reads 1.096 ms and 1.098 ms —
-the same number with the cutoff and without. The deficit below halves, from 0.13× to 0.32×.
+**Any other scorer has every pair scored**, because the bound holds for no other member of
+[`Fuzz`](fuzz.md): the same pair is 100 under [`PartialRatio`](fuzz-partialratio.md) and under
+[`TokenSetRatio`](fuzz-tokensetratio.md). Only the two delegates of this package are recognised,
+and a lambda that merely calls [`Ratio`](fuzz-ratio.md) is not one of them — the gate errs
+towards scoring the pair, since a missed rejection is slower and a wrong one is wrong.
 
-**It is not the reference's speed on the cheap scorers, and the shape of the gap is worth
-knowing.** `cdist` builds each query's bit-parallel equality table once and scans every choice
-against it; [`Fuzz.Ratio`](fuzz-ratio.md) takes two strings and rebuilds that table per pair.
-Measured over a 200 × 200 matrix on a Ryzen 7 8700G with no cutoff: with `Ratio` this is
-**0.15×** the reference (1.575 ms against 0.229), and with [`WRatio`](fuzz-wratio.md) it is
-**1.02×** — level. The deficit
-is the per-pair fixed cost, which an expensive scorer amortises away and a cheap one does not.
-[Issue #1130](https://github.com/CyrilB1531/lodestar/issues/1130) carries the reusable pattern
-that would close it, and the release order it needs.
-
-**Against .NET, there is nothing to lose to**: the maintained incumbent publishes no matrix call,
-and calling its `ExtractAll` once per query is 2.3× slower than this at 200 × 200, allocating 15×
-as much.
+**Ahead of the reference on both kinds of scorer, with one exception, and ahead of the
+maintained .NET incumbent's own `Process.Cdist`.** The exception is a matrix of a few hundred
+kilobytes, 200 a side over phrases of one to six words, which is fresh large-object memory each
+call: faulting its pages in costs as much as the scan. The numbers, with their machine and window, are on the package's
+[performance page](https://github.com/CyrilB1531/lodestar/blob/main/src/Lodestar.Fuzzy/performance.md).
 
 **Applies to** — net10.0, netstandard2.0.
 

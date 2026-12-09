@@ -14,6 +14,9 @@ public static int SubsequenceLength<T>(ReadOnlySpan<T> a, ReadOnlySpan<T> b) whe
 character: `TextElement.Utf16Unit` by default, or `TextElement.CodePoint` to count an emoji once.
 The second overload compares any two spans of an `IEquatable<T>`, which is how you get the longest
 common run of **words** rather than of characters.
+Two `ReadOnlySpan<char>` with no `element` bind to the second, C# preferring a candidate with no
+default argument, and take its generic program; pass `TextElement.Utf16Unit` to reach the
+character kernels.
 
 **Returns** — `int`, at most the length of the shorter input, and `0` when either is empty.
 

@@ -39,7 +39,7 @@ public static class JaroWinkler
 
         if (element != TextElement.CodePoint)
         {
-            return WinklerCore<char>(a, b, prefixWeight);
+            return WinklerCore<char>(a, b, Jaro.SimilarityChars(a, b), prefixWeight);
         }
 
         int[] bufA = ArrayPool<int>.Shared.Rent(Math.Max(1, a.Length));
@@ -48,7 +48,9 @@ public static class JaroWinkler
         {
             int lenA = CodePoints.Decode(a, bufA);
             int lenB = CodePoints.Decode(b, bufB);
-            return WinklerCore<int>(bufA.AsSpan(0, lenA), bufB.AsSpan(0, lenB), prefixWeight);
+            ReadOnlySpan<int> pointsA = bufA.AsSpan(0, lenA);
+            ReadOnlySpan<int> pointsB = bufB.AsSpan(0, lenB);
+            return WinklerCore(pointsA, pointsB, Jaro.SimilarityCore(pointsA, pointsB), prefixWeight);
         }
         finally
         {
@@ -68,10 +70,10 @@ public static class JaroWinkler
         return 1.0 - Similarity(a, b, prefixWeight, element);
     }
 
-    private static double WinklerCore<T>(ReadOnlySpan<T> s1, ReadOnlySpan<T> s2, double prefixWeight)
+    /// <summary>The prefix boost over a Jaro the caller computed by the core its unit allows.</summary>
+    private static double WinklerCore<T>(ReadOnlySpan<T> s1, ReadOnlySpan<T> s2, double jaro, double prefixWeight)
         where T : IEquatable<T>
     {
-        double jaro = Jaro.SimilarityCore(s1, s2);
         if (jaro <= BoostThreshold)
         {
             return jaro;

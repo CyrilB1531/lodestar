@@ -16,12 +16,15 @@ nothing is allocated for them. `element` says what counts as one character:
 by default, the native and fastest choice, or `TextElement.CodePoint` to match Python outside the
 Basic Multilingual Plane. The second overload takes any two spans of an `IEquatable<T>` — words,
 tokens, decoded code points — and compares elements rather than characters.
+Two `ReadOnlySpan<char>` with no `element` bind to the second, C# preferring a candidate with no
+default argument, and take its generic program; pass `TextElement.Utf16Unit` to reach the
+character kernels.
 
 **Returns** — `int`, the number of edits. Zero when the two are equal, and never negative.
 
 **Exceptions** — none: the two inputs may be any length. Their shared prefix and suffix go first,
-as rapidfuzz strips them, and the rest keeps three rows of the table rather than all of it, so the
-memory grows with the length of `b` alone.
+as rapidfuzz strips them, and the rest keeps three rows of the table rather than all of it: the rows
+grow with the shorter of the two, and two arrays of symbol ids, one `int` a unit of each string.
 
 **Example** — a swap and an insertion, where `Osa` charges three edits for the same pair.
 

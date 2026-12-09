@@ -13,6 +13,9 @@ public static int Distance<T>(ReadOnlySpan<T> a, ReadOnlySpan<T> b) where T : IE
 `element` says what counts as one position: `TextElement.Utf16Unit` by default, or
 `TextElement.CodePoint` to count an emoji once instead of twice. The second overload compares any
 two spans of an `IEquatable<T>`.
+Two `ReadOnlySpan<char>` with no `element` bind to the second, C# preferring a candidate with no
+default argument, and take its generic program; pass `TextElement.Utf16Unit` to reach the
+character kernels.
 
 **Returns** — `int`, never negative, and `0` only when the two are equal.
 

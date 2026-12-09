@@ -126,7 +126,7 @@ STATS_REGRESSION_FLOOR = edge_floor(STATS_REGRESSION)
 
 # Directory.Packages.props' PackageVersion for both Microsoft.Extensions.*.Abstractions
 # pins: Extensions.AI and Extensions.VectorData agree on it without a range to reconcile.
-MS_ABSTRACTIONS_FLOOR = "11.0.1"
+MS_ABSTRACTIONS_FLOOR = "11.1.0"
 
 # package id -> target framework -> {dependency id: declared version range}.
 # See this module's docstring for what EXPECTED's shape and ranges prove.
@@ -184,7 +184,7 @@ EXPECTED: dict[str, dict[str, dict[str, str]]] = {
             MS_VECTORDATA: MS_ABSTRACTIONS_FLOOR,
             # IAsyncEnumerable for the net8.0 and net9.0 apps that receive this build, whose
             # graph brings no Microsoft.Bcl.AsyncInterfaces otherwise (#1881).
-            BCL_ASYNC: "11.0.0",
+            BCL_ASYNC: "11.0.1",
             **POLYFILLS,
         },
     },

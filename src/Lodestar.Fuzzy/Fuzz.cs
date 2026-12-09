@@ -76,7 +76,10 @@ public static class Fuzz
         {
             return SlideMax(b, a);
         }
-        return Math.Max(SlideMax(a, b), SlideMax(b, a));
+
+        // Nothing beats a whole window matched, so the second orientation is not scanned after one.
+        double first = SlideMax(a, b);
+        return first >= 100.0 ? first : Math.Max(first, SlideMax(b, a));
     }
 
     /// <summary><see cref="PartialRatio(string, string)"/>, over the unit <paramref name="element"/> names.</summary>
@@ -129,7 +132,9 @@ public static class Fuzz
             return 0.0;
         }
 
-        return Ratio(string.Join(" ", SortedTokens(a)), string.Join(" ", SortedTokens(b)));
+        Span<TokenList.Token> bufferA = stackalloc TokenList.Token[TokenList.StackTokens];
+        Span<TokenList.Token> bufferB = stackalloc TokenList.Token[TokenList.StackTokens];
+        return JoinedRatio(TokenList.Of(a, bufferA), TokenList.Of(b, bufferB));
     }
 
     /// <summary><see cref="TokenSortRatio(string, string)"/>, over the unit <paramref name="element"/> names.</summary>
@@ -151,7 +156,7 @@ public static class Fuzz
         }
 
         CodePointPair pair = Required(CodePointPair.Of(a, b, element, tokens: true));
-        return Ratio(string.Join(" ", pair.TokensA), string.Join(" ", pair.TokensB));
+        return JoinedRatio(TokenList.From(pair.TokensA), TokenList.From(pair.TokensB));
     }
 
     /// <summary>Token-set ratio: compares the shared tokens against each string's full sorted token set.</summary>
@@ -184,7 +189,7 @@ public static class Fuzz
         }
 
         CodePointPair pair = Required(CodePointPair.Of(a, b, element, tokens: true));
-        return TokenSet(pair.TokensA, Distinct(pair.TokensA), pair.TokensB, Distinct(pair.TokensB), partial: false);
+        return TokenSet(TokenList.From(pair.TokensA), TokenList.From(pair.TokensB), partial: false);
     }
 
     /// <summary><see cref="PartialRatio(string, string)"/> on sorted-token strings.</summary>
@@ -195,7 +200,9 @@ public static class Fuzz
             return 0.0;
         }
 
-        return PartialRatio(string.Join(" ", SortedTokens(a)), string.Join(" ", SortedTokens(b)));
+        Span<TokenList.Token> bufferA = stackalloc TokenList.Token[TokenList.StackTokens];
+        Span<TokenList.Token> bufferB = stackalloc TokenList.Token[TokenList.StackTokens];
+        return PartialRatio(TokenList.Of(a, bufferA).Joined(), TokenList.Of(b, bufferB).Joined());
     }
 
     /// <summary><see cref="PartialTokenSortRatio(string, string)"/>, over the unit <paramref name="element"/> names.</summary>
@@ -250,7 +257,7 @@ public static class Fuzz
         }
 
         CodePointPair pair = Required(CodePointPair.Of(a, b, element, tokens: true));
-        return TokenSet(pair.TokensA, Distinct(pair.TokensA), pair.TokensB, Distinct(pair.TokensB), partial: true);
+        return TokenSet(TokenList.From(pair.TokensA), TokenList.From(pair.TokensB), partial: true);
     }
 
     /// <summary>
@@ -271,7 +278,9 @@ public static class Fuzz
             return 0.0;
         }
 
-        return WRatio(a, b, SortedTokens(a), SortedTokens(b));
+        Span<TokenList.Token> bufferA = stackalloc TokenList.Token[TokenList.StackTokens];
+        Span<TokenList.Token> bufferB = stackalloc TokenList.Token[TokenList.StackTokens];
+        return WRatio(a, b, Ratio(a, b), TokenList.Of(a, bufferA), TokenList.Of(b, bufferB), ScoreBar.None);
     }
 
     /// <summary><see cref="WRatio(string, string)"/>, over the unit <paramref name="element"/> names.</summary>
@@ -300,11 +309,84 @@ public static class Fuzz
         }
 
         CodePointPair pair = Required(CodePointPair.Of(a, b, element, tokens: true));
-        return WRatio(pair.A, pair.B, pair.TokensA, pair.TokensB);
+        return WRatio(pair.A, pair.B, Ratio(pair.A, pair.B), TokenList.From(pair.TokensA), TokenList.From(pair.TokensB), ScoreBar.None);
+    }
+
+    /// <summary>
+    /// <see cref="WRatio(string, string)"/> against one query, its tokens split and sorted once for
+    /// every choice rather than once per pair, and a choice stopped where its ceiling is under the
+    /// bar — what Raffinert.FuzzySharp 7's cached scorer and rapidfuzz's cutoff do (#1904). One
+    /// call at a time: past 32 query tokens every call reuses one buffer.
+    /// </summary>
+    /// <remarks>
+    /// The list is copied per choice, since <see cref="TokenList.Distinct"/> compacts it in place: onto
+    /// the stack up to 32 tokens, past that into one array the scorer holds, used one call at a time.
+    /// </remarks>
+    internal static Func<string, ScoreBar, double> WRatioAgainst(string query)
+    {
+        if (query.Length == 0)
+        {
+            return static (_, _) => 0.0;
+        }
+
+        Span<TokenList.Token> buffer = stackalloc TokenList.Token[TokenList.StackTokens];
+        TokenList.Token[] held = TokenList.Of(query, buffer).ToArray();
+        TokenList.Token[]? wide = held.Length > TokenList.StackTokens ? new TokenList.Token[held.Length] : null;
+        return (choice, bar) =>
+        {
+            if (choice.Length == 0)
+            {
+                return 0.0;
+            }
+
+            // The lengths alone bound every term; checked before the choice is even split.
+            if (bar.Excludes(Math.Max(LengthCeiling(query.Length, choice.Length), Rest(query.Length, choice.Length))))
+            {
+                return double.NegativeInfinity;
+            }
+
+            // The plain ratio first: where it settles the pair, neither side is split.
+            double ratio = Ratio(query, choice);
+            if (bar.Excludes(Math.Max(ratio, Rest(query.Length, choice.Length))))
+            {
+                return double.NegativeInfinity;
+            }
+
+            Span<TokenList.Token> bufferA = wide is null ? stackalloc TokenList.Token[TokenList.StackTokens] : wide;
+            Span<TokenList.Token> bufferB = stackalloc TokenList.Token[TokenList.StackTokens];
+            return WRatio(query, choice, ratio, TokenList.Over(query, held, bufferA), TokenList.Of(choice, bufferB), bar);
+        };
+    }
+
+    /// <summary>The most <see cref="Ratio(string, string)"/> can score over two lengths, by its own expression.</summary>
+    /// <remarks>An Indel edit moves one unit, so the distance is at least the difference in lengths (#1134).</remarks>
+    internal static double LengthCeiling(int a, int b)
+    {
+        int total = a + b;
+        return total == 0 ? 100.0 : 100.0 * (1.0 - ((double)Math.Abs(a - b) / total));
+    }
+
+    /// <summary>The most any of <see cref="WRatio(string, string)"/>'s terms but the plain ratio can score.</summary>
+    /// <remarks>Each is a ratio of at most 100 times its scales, and rounding keeps a product monotone.</remarks>
+    private static double Rest(int a, int b)
+    {
+        double lenRatio = (double)Math.Max(a, b) / Math.Min(a, b);
+        if (lenRatio < 1.5)
+        {
+            return 100.0 * 0.95;
+        }
+
+        return 100.0 * (lenRatio > 8.0 ? 0.6 : 0.9);
     }
 
     /// <summary>The weighted ratio over two strings and their sorted tokens, which each mode supplies its own way.</summary>
-    private static double WRatio(string a, string b, string[] tokensA, string[] tokensB)
+    /// <param name="a">The first string.</param>
+    /// <param name="b">The second string.</param>
+    /// <param name="ratio">The plain <see cref="Ratio(string, string)"/> of the two, which a held query's caller has already taken.</param>
+    /// <param name="tokensA">The first string's tokens, ordinally sorted; compacted in place.</param>
+    /// <param name="tokensB">The second string's tokens, ordinally sorted; compacted in place.</param>
+    /// <param name="bar">What the score must clear to matter; a term that cannot lift it past is not computed.</param>
+    private static double WRatio(string a, string b, double ratio, TokenList tokensA, TokenList tokensB, ScoreBar bar)
     {
         if (a.Length == 0 || b.Length == 0)
         {
@@ -314,24 +396,51 @@ public static class Fuzz
         const double unbaseScale = 0.95;
         double lenRatio = (double)Math.Max(a.Length, b.Length) / Math.Min(a.Length, b.Length);
 
-        double best = Ratio(a, b);
-
+        // A held caller has already stopped a pair whose ratio and Rest are both under the bar.
+        double best = ratio;
         // The sort and set ratios share one tokenization and one sort per side: the set ratio
         // only deduplicates what the sort ratio already ordered.
-        string sortedA = string.Join(" ", tokensA);
-        string sortedB = string.Join(" ", tokensB);
         if (lenRatio < 1.5)
         {
-            best = Math.Max(best, Ratio(sortedA, sortedB) * unbaseScale);
-            best = Math.Max(best, TokenSet(tokensA, Distinct(tokensA), tokensB, Distinct(tokensB), partial: false) * unbaseScale);
-            return best;
+            // Distinct compacts in place, so a list with a repeated token is joined before it runs.
+            double sorted = tokensA.HasRepeat() || tokensB.HasRepeat() ? JoinedRatio(tokensA, tokensB) : double.NaN;
+            double set = TokenSet(tokensA, tokensB, partial: false);
+
+            // A sort ratio cannot raise the maximum past a set ratio of 100, so with no repeated token
+            // it is not computed (#1904); otherwise the joined tokens go on the stack up to 512 units.
+            if (set >= 100.0)
+            {
+                return Math.Max(best, set * unbaseScale);
+            }
+
+            sorted = double.IsNaN(sorted) ? JoinedRatio(tokensA, tokensB) : sorted;
+            return Math.Max(best, Math.Max(sorted, set) * unbaseScale);
         }
 
         double partialScale = lenRatio > 8.0 ? 0.6 : 0.9;
         best = Math.Max(best, PartialRatio(a, b) * partialScale);
-        best = Math.Max(best, PartialRatio(sortedA, sortedB) * unbaseScale * partialScale);
-        best = Math.Max(best, TokenSet(tokensA, Distinct(tokensA), tokensB, Distinct(tokensB), partial: true) * unbaseScale * partialScale);
+
+        // The two token terms carry the 0.95 the plain partial ratio does not.
+        if (bar.Excludes(Math.Max(best, 100.0 * unbaseScale * partialScale)))
+        {
+            return double.NegativeInfinity;
+        }
+
+        best = Math.Max(best, PartialRatio(tokensA.Joined(), tokensB.Joined()) * unbaseScale * partialScale);
+        best = Math.Max(best, TokenSet(tokensA, tokensB, partial: true) * unbaseScale * partialScale);
         return best;
+    }
+
+    /// <summary><see cref="Ratio(string, string)"/> of the two token lists, each joined by one space.</summary>
+    /// <remarks>Reads every token, so it runs before <see cref="TokenList.Distinct"/> wherever that would drop one.</remarks>
+    private static double JoinedRatio(TokenList tokensA, TokenList tokensB)
+    {
+        int lengthA = tokensA.JoinedLength();
+        int total = lengthA + tokensB.JoinedLength();
+        Span<char> buffer = total <= 512 ? stackalloc char[total] : new char[total];
+        tokensA.Join(buffer.Slice(0, lengthA));
+        tokensB.Join(buffer.Slice(lengthA));
+        return 100.0 * Indel.NormalizedSimilarity(buffer.Slice(0, lengthA), buffer.Slice(lengthA), TextElement.Utf16Unit);
     }
 
     /// <summary>A null string's score, 0 as rapidfuzz scores <c>None</c>, once the unit is declared (#1611).</summary>
@@ -417,35 +526,38 @@ public static class Fuzz
             "The two strings hold more distinct code points than the 63,455 non-surrogate UTF-16 units this "
             + "scorer ranks them on. Ratio answers such a pair; the others need a wider kernel (#982).");
 
-    private static string[] Tokenize(string s) =>
-        s.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-
-    private static string[] SortedTokens(string s)
-    {
-        string[] tokens = Tokenize(s);
-        Array.Sort(tokens, StringComparer.Ordinal);
-        return tokens;
-    }
-
     private static double TokenSet(string a, string b, bool partial)
     {
-        // Sorted, deduplicated arrays rather than five SortedSet<string>: the sets hold a
-        // handful of tokens each, and a red-black node apiece was most of what #494 measured.
-        string[] setA = SortedTokens(a);
-        string[] setB = SortedTokens(b);
-        return TokenSet(setA, Distinct(setA), setB, Distinct(setB), partial);
+        Span<TokenList.Token> bufferA = stackalloc TokenList.Token[TokenList.StackTokens];
+        Span<TokenList.Token> bufferB = stackalloc TokenList.Token[TokenList.StackTokens];
+        return TokenSet(TokenList.Of(a, bufferA), TokenList.Of(b, bufferB), partial);
     }
 
-    private static double TokenSet(string[] setA, int countA, string[] setB, int countB, bool partial)
+    /// <remarks>
+    /// Sorted, deduplicated token ranges rather than five <c>SortedSet&lt;string&gt;</c>: the sets hold
+    /// a handful of tokens each, and a red-black node apiece was most of what #494 measured.
+    /// </remarks>
+    private static double TokenSet(TokenList tokensA, TokenList tokensB, bool partial)
     {
+        TokenList setA = tokensA.Distinct();
+        TokenList setB = tokensB.Distinct();
+
         // rapidfuzz scores 0 when either side has no words; the prefix reading below would give 100.
-        if (countA == 0 || countB == 0)
+        if (setA.Count == 0 || setB.Count == 0)
         {
             return 0.0;
         }
 
         var shape = default(SetShape);
-        Measure(setA, countA, setB, countB, ref shape);
+        Measure(setA, setB, ref shape);
+
+        // 100 needs no strings (#1904): partially, the intersection opens each combined string;
+        // in full, a set holding the other has the intersection for its combined string.
+        if (shape.SharedCount > 0 && (partial || shape.OnlyACount == 0 || shape.OnlyBCount == 0))
+        {
+            return 100.0;
+        }
+
         int lengthA = shape.CombinedLength(shape.OnlyAChars, shape.OnlyACount);
         int lengthB = shape.CombinedLength(shape.OnlyBChars, shape.OnlyBCount);
 
@@ -454,7 +566,7 @@ public static class Fuzz
         int total = lengthA + lengthB;
         Span<char> buffer = total <= 512 ? stackalloc char[total] : new char[total];
         buffer.Fill(' ');
-        Write(setA, countA, setB, countB, shape, buffer.Slice(0, lengthA), buffer.Slice(lengthA));
+        Write(setA, setB, shape, buffer.Slice(0, lengthA), buffer.Slice(lengthA));
         ReadOnlySpan<char> combinedA = buffer.Slice(0, lengthA);
         ReadOnlySpan<char> combinedB = buffer.Slice(lengthA);
 
@@ -486,28 +598,6 @@ public static class Fuzz
         return 100.0 * (1.0 - distance);
     }
 
-    /// <summary>
-    /// Moves the distinct tokens of an ordinally sorted array to its front, returning how many
-    /// there are — the order a <c>SortedSet</c> enumerated, without a second array to hold it.
-    /// </summary>
-    private static int Distinct(string[] tokens)
-    {
-        if (tokens.Length <= 1)
-        {
-            return tokens.Length;
-        }
-
-        int kept = 1;
-        for (int i = 1; i < tokens.Length; i++)
-        {
-            if (!string.Equals(tokens[i], tokens[kept - 1], StringComparison.Ordinal))
-            {
-                tokens[kept++] = tokens[i];
-            }
-        }
-        return kept;
-    }
-
     /// <summary>Token and character counts of the shared and either-side-only parts of two token sets.</summary>
     private struct SetShape
     {
@@ -527,40 +617,40 @@ public static class Fuzz
     }
 
     /// <summary>Counts what a merge of two sorted, distinct token lists would put in each part.</summary>
-    private static void Measure(string[] first, int firstCount, string[] second, int secondCount, ref SetShape shape)
+    private static void Measure(TokenList first, TokenList second, ref SetShape shape)
     {
         int i = 0;
         int j = 0;
-        while (i < firstCount && j < secondCount)
+        while (i < first.Count && j < second.Count)
         {
-            int order = string.CompareOrdinal(first[i], second[j]);
+            int order = first.CompareTo(i, second, j);
             if (order == 0)
             {
                 shape.SharedCount++;
-                shape.SharedChars += first[i++].Length;
+                shape.SharedChars += first.LengthOf(i++);
                 j++;
             }
             else if (order < 0)
             {
                 shape.OnlyACount++;
-                shape.OnlyAChars += first[i++].Length;
+                shape.OnlyAChars += first.LengthOf(i++);
             }
             else
             {
                 shape.OnlyBCount++;
-                shape.OnlyBChars += second[j++].Length;
+                shape.OnlyBChars += second.LengthOf(j++);
             }
         }
 
-        for (; i < firstCount; i++)
+        for (; i < first.Count; i++)
         {
             shape.OnlyACount++;
-            shape.OnlyAChars += first[i].Length;
+            shape.OnlyAChars += first.LengthOf(i);
         }
-        for (; j < secondCount; j++)
+        for (; j < second.Count; j++)
         {
             shape.OnlyBCount++;
-            shape.OnlyBChars += second[j].Length;
+            shape.OnlyBChars += second.LengthOf(j);
         }
     }
 
@@ -568,14 +658,7 @@ public static class Fuzz
     /// Writes the intersection followed by each side's remainder, in sorted order, into buffers
     /// already filled with spaces — the strings joining the three lists with one space gave.
     /// </summary>
-    private static void Write(
-        string[] first,
-        int firstCount,
-        string[] second,
-        int secondCount,
-        SetShape shape,
-        Span<char> combinedA,
-        Span<char> combinedB)
+    private static void Write(TokenList first, TokenList second, SetShape shape, Span<char> combinedA, Span<char> combinedB)
     {
         int shared = 0;
         int restStart = shape.SharedCount == 0 ? 0 : shape.SharedLength + 1;
@@ -583,37 +666,37 @@ public static class Fuzz
         int onlyB = restStart;
         int i = 0;
         int j = 0;
-        while (i < firstCount && j < secondCount)
+        while (i < first.Count && j < second.Count)
         {
-            int order = string.CompareOrdinal(first[i], second[j]);
+            int order = first.CompareTo(i, second, j);
             if (order == 0)
             {
-                first[i].AsSpan().CopyTo(combinedA.Slice(shared));
-                first[i].AsSpan().CopyTo(combinedB.Slice(shared));
-                shared += first[i++].Length + 1;
+                first[i].CopyTo(combinedA.Slice(shared));
+                first[i].CopyTo(combinedB.Slice(shared));
+                shared += first.LengthOf(i++) + 1;
                 j++;
             }
             else if (order < 0)
             {
-                first[i].AsSpan().CopyTo(combinedA.Slice(onlyA));
-                onlyA += first[i++].Length + 1;
+                first[i].CopyTo(combinedA.Slice(onlyA));
+                onlyA += first.LengthOf(i++) + 1;
             }
             else
             {
-                second[j].AsSpan().CopyTo(combinedB.Slice(onlyB));
-                onlyB += second[j++].Length + 1;
+                second[j].CopyTo(combinedB.Slice(onlyB));
+                onlyB += second.LengthOf(j++) + 1;
             }
         }
 
-        for (; i < firstCount; i++)
+        for (; i < first.Count; i++)
         {
-            first[i].AsSpan().CopyTo(combinedA.Slice(onlyA));
-            onlyA += first[i].Length + 1;
+            first[i].CopyTo(combinedA.Slice(onlyA));
+            onlyA += first.LengthOf(i) + 1;
         }
-        for (; j < secondCount; j++)
+        for (; j < second.Count; j++)
         {
-            second[j].AsSpan().CopyTo(combinedB.Slice(onlyB));
-            onlyB += second[j].Length + 1;
+            second[j].CopyTo(combinedB.Slice(onlyB));
+            onlyB += second.LengthOf(j) + 1;
         }
     }
 }

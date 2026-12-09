@@ -20,6 +20,8 @@ public sealed class OsaKernelTests
         { Latin1, 66 },
         { Wide, 70 },
         { Latin1, 140 },
+        { Narrow, 300 },
+        { Latin1, 300 },
     };
 
     [Theory]
@@ -44,6 +46,10 @@ public sealed class OsaKernelTests
     [InlineData(63)]
     [InlineData(64)]
     [InlineData(65)]
+    [InlineData(127)]
+    [InlineData(128)]
+    [InlineData(129)]
+    [InlineData(193)]
     public void A_pattern_at_the_word_boundary_agrees(int length)
     {
         string shorter = new string('a', length - 2) + "bc";

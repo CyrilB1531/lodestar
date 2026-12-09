@@ -81,9 +81,9 @@ public sealed class CdistOracleTests
     /// <summary>The corpus's scorer name, as a delegate — or <see langword="null"/> where that is the call.</summary>
     /// <remarks>
     /// <c>ratio</c> over UTF-16 units is what <c>Cdist</c> defaults to, so it is passed as the
-    /// default rather than as a lambda that would do the same thing. That is the only path the
-    /// length bound is taken on, which makes this corpus's cutoff cases what proves it changes
-    /// no answer (#1134).
+    /// default rather than as a lambda that would do the same thing. Its matrices are too small for
+    /// <c>RatioMatrix.Pays</c> to pack, so every row takes the length bound on either framework,
+    /// which makes this corpus's cutoff cases what proves it changes no answer (#1134, #1904).
     /// </remarks>
     private static Func<string, string, double>? Scorer(string name, string element)
     {

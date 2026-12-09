@@ -134,15 +134,109 @@ public static class Osa
         }
     }
 
-    /// <summary>The UTF-16 distance, bit-parallel when the shorter operand fits one machine word.</summary>
+    /// <summary>The longest pattern <see cref="HyyroBlocked"/> can rent its 260 words a block for.</summary>
+    private const int BlockedReach = int.MaxValue / 260 * 64;
+
+    /// <summary>The UTF-16 distance, bit-parallel over a Latin-1 pattern up to <see cref="BlockedReach"/> units.</summary>
+    /// <remarks>
+    /// Past one word the recurrence runs over blocks of 64 rows: a pattern of 65 units took the
+    /// dynamic program, 31× behind Raffinert.FuzzySharp 7 at 512 (#1904); the blocks read 551 ns
+    /// against the program's 5,996 at 65 units and 1,045 against 23,451 at 128.
+    /// </remarks>
     private static int DistanceUtf16(ReadOnlySpan<char> a, ReadOnlySpan<char> b)
     {
         Affixes.Trim(ref a, ref b);
         ReadOnlySpan<char> pattern = a.Length <= b.Length ? a : b;
         ReadOnlySpan<char> text = a.Length <= b.Length ? b : a;
-        return pattern.Length is > 0 and <= 64 && BitParallelLcs.IsLatin1(pattern)
-            ? Hyyro(pattern, text)
-            : Distance<char>(a, b);
+        // Past BlockedReach the 260 words a block rents would overflow an int count.
+        if (pattern.Length == 0 || pattern.Length > BlockedReach || !BitParallelLcs.IsLatin1(pattern))
+        {
+            return Distance<char>(a, b);
+        }
+
+        return pattern.Length <= 64 ? Hyyro(pattern, text) : HyyroBlocked(pattern, text);
+    }
+
+    /// <summary>Hyyrö's (2003) OSA recurrence over blocks of 64 pattern rows.</summary>
+    /// <remarks>
+    /// <see cref="Hyyro"/> with each word's carries handed up to the next: the addition's carry,
+    /// the top bit of each horizontal delta, and the top bit of <c>~D0 &amp; Eq</c> the
+    /// transposition term shifts. Row 0 grows by one per column, so the first block takes a
+    /// horizontal increase in, as the single-word kernel's <c>| 1</c> does.
+    /// </remarks>
+    private static int HyyroBlocked(ReadOnlySpan<char> pattern, ReadOnlySpan<char> text)
+    {
+        int words = (pattern.Length + 63) >> 6;
+        ulong[] rented = ArrayPool<ulong>.Shared.Rent((256 + 4) * words);
+        try
+        {
+            Span<ulong> all = rented.AsSpan(0, (256 + 4) * words);
+            all.Clear();
+            Span<ulong> peq = all.Slice(0, 256 * words);
+            Span<ulong> vp = all.Slice(256 * words, words);
+            Span<ulong> vn = all.Slice((257 * words), words);
+            Span<ulong> d0 = all.Slice(258 * words, words);
+            Span<ulong> previousEq = all.Slice(259 * words, words);
+            for (int i = 0; i < pattern.Length; i++)
+            {
+                peq[(pattern[i] * words) + (i >> 6)] |= 1UL << (i & 63);
+            }
+
+            vp.Fill(ulong.MaxValue);
+            ulong last = 1UL << ((pattern.Length - 1) & 63);
+            int distance = pattern.Length;
+            foreach (char c in text)
+            {
+                ReadOnlySpan<ulong> eq = c < 256 ? peq.Slice(c * words, words) : ReadOnlySpan<ulong>.Empty;
+                ulong addCarry = 0UL;
+                ulong hpCarry = 1UL;
+                ulong hnCarry = 0UL;
+                ulong trCarry = 0UL;
+                ulong topHp = 0UL;
+                ulong topHn = 0UL;
+                for (int w = 0; w < words; w++)
+                {
+                    ulong e = eq.IsEmpty ? 0UL : eq[w];
+                    ulong reach = ~d0[w] & e;
+                    ulong transposition = ((reach << 1) | trCarry) & previousEq[w];
+                    trCarry = reach >> 63;
+
+                    ulong x = e & vp[w];
+                    ulong sum = x + vp[w] + addCarry;
+                    addCarry = sum < x || (addCarry != 0UL && sum == x) ? 1UL : 0UL;
+
+                    ulong d = (sum ^ vp[w]) | e | vn[w] | transposition;
+                    ulong hp = vn[w] | ~(d | vp[w]);
+                    ulong hn = d & vp[w];
+                    topHp = hp;
+                    topHn = hn;
+                    ulong shiftedHp = (hp << 1) | hpCarry;
+                    ulong shiftedHn = (hn << 1) | hnCarry;
+                    hpCarry = hp >> 63;
+                    hnCarry = hn >> 63;
+                    vp[w] = shiftedHn | ~(d | shiftedHp);
+                    vn[w] = shiftedHp & d;
+                    d0[w] = d;
+                    previousEq[w] = e;
+                }
+
+                // The loop ends on the top block, so its deltas are what the last row moved by.
+                if ((topHp & last) != 0UL)
+                {
+                    distance++;
+                }
+                else if ((topHn & last) != 0UL)
+                {
+                    distance--;
+                }
+            }
+
+            return distance;
+        }
+        finally
+        {
+            ArrayPool<ulong>.Shared.Return(rented);
+        }
     }
 
     /// <summary>Hyyrö's (2003) bit-parallel OSA over a Latin-1 pattern of at most 64 units.</summary>

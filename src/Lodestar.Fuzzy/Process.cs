@@ -1,3 +1,6 @@
+using System.Reflection;
+using Lodestar.Text.Distances;
+
 namespace Lodestar.Fuzzy;
 
 /// <summary>
@@ -11,8 +14,70 @@ namespace Lodestar.Fuzzy;
 /// </remarks>
 public static class Process
 {
-    /// <summary>Held once, so a scorer a caller passed can be told from the one <see cref="Cdist"/> defaults to.</summary>
+    /// <summary>Held once, so <see cref="Fuzz.Ratio(string, string)"/> can be told from a scorer a caller passed: <see cref="Cdist"/>'s default, and a query an extraction holds from three choices.</summary>
     private static readonly Func<string, string, double> IndelRatio = Fuzz.Ratio;
+
+    /// <summary>Held once, so the extraction default can be told from a scorer a caller passed.</summary>
+    private static readonly Func<string, string, double> WeightedRatio = Fuzz.WRatio;
+
+    private static readonly MethodInfo IndelRatioMethod = IndelRatio.Method;
+
+    private static readonly MethodInfo WeightedRatioMethod = WeightedRatio.Method;
+
+    /// <summary>Whether <paramref name="scorer"/> calls <paramref name="known"/>'s one static method, as <see cref="Delegate.Equals(object)"/> would say.</summary>
+    /// <remarks>
+    /// <see cref="Delegate.Equals(object)"/> between two static method groups compares their methods
+    /// by reflection, about 40 ns a call on .NET 10, more than scoring one short pair (#1904).
+    /// </remarks>
+    private static bool Is(Func<string, string, double> scorer, Func<string, string, double> known, MethodInfo method)
+    {
+        if (ReferenceEquals(scorer, known))
+        {
+            return true;
+        }
+
+#if NET
+        return scorer.Target is null && scorer.HasSingleTarget && scorer.Method == method;
+#else
+        _ = method;
+        return known.Equals(scorer);
+#endif
+    }
+
+    /// <summary>The fewest choices a held <see cref="IndelPattern"/> pays for itself over, as measured.</summary>
+    internal const int HoldFrom = 3;
+
+    /// <summary>
+    /// The scorer against one query. The two this package can hold a query for take it once: the
+    /// equality table of a query up to 128 Latin-1 units for <see cref="Fuzz.Ratio(string, string)"/>,
+    /// the sorted tokens for <see cref="Fuzz.WRatio(string, string)"/> — what Raffinert.FuzzySharp
+    /// 7's cached scorers hold; with it ExtractOne over 10,000 choices runs 2.1× to 3.0× ahead of
+    /// theirs, per the package's performance page (#1904). For any other delegate, and for
+    /// <c>Ratio</c> over a collection of fewer than <see cref="HoldFrom"/>, it returns no scorer.
+    /// </summary>
+    /// <returns>
+    /// The held scorer, which returns <see cref="double.NegativeInfinity"/> for a pair its bar shows
+    /// cannot matter, or null where none is held; and the pattern to dispose once the choices are scored, if one was built.
+    /// </returns>
+    private static (Func<string, ScoreBar, double>? Score, IDisposable? Held) Against(
+        string query, Func<string, string, double> scorer, IEnumerable<string?> choices)
+    {
+        // Under three choices the table costs more than it saves: 72 ns against 49 for one (#1904).
+        if (Is(scorer, IndelRatio, IndelRatioMethod) && !(choices is IReadOnlyCollection<string?> { Count: < HoldFrom }))
+        {
+            IndelPattern pattern = IndelPattern.For(query);
+            return ((choice, bar) => bar.Excludes(Fuzz.LengthCeiling(query.Length, choice.Length))
+                ? double.NegativeInfinity
+                : 100.0 * pattern.NormalizedSimilarity(choice.AsSpan()), pattern);
+        }
+
+        if (Is(scorer, WeightedRatio, WeightedRatioMethod))
+        {
+            return (Fuzz.WRatioAgainst(query), null);
+        }
+
+        return (null, null);
+    }
 
     /// <summary>
     /// Returns the best matches for <paramref name="query"/> among <paramref name="choices"/>.
@@ -44,7 +109,7 @@ public static class Process
             // rapidfuzz's compiled extract fails on a negative limit too, with no parameter named.
             throw new ArgumentOutOfRangeException(nameof(limit), limit, "The limit cannot be negative.");
         }
-        scorer ??= Fuzz.WRatio;
+        scorer ??= WeightedRatio;
 
         // A bounded limit keeps only a heap of that many hits: the final order is total, so the
         // kept set and its sorted order are the ones a full sort and truncation gave.
@@ -54,19 +119,24 @@ public static class Process
         }
 
         var hits = new List<ExtractResult>();
-        int index = 0;
-        foreach (string? choice in choices)
+        (Func<string, ScoreBar, double>? score, IDisposable? held) = Against(query, scorer, choices);
+        var bar = new ScoreBar(scoreCutoff, double.NaN);
+        using (held)
         {
-            int at = index++;
-            if (choice is null)
+            int index = 0;
+            foreach (string? choice in choices)
             {
-                continue;
-            }
+                int at = index++;
+                if (choice is null)
+                {
+                    continue;
+                }
 
-            double score = scorer(query, choice);
-            if (score >= scoreCutoff)
-            {
-                hits.Add(new ExtractResult(choice, score, at));
+                double value = score is null ? scorer(query, choice) : score(choice, bar);
+                if (value >= scoreCutoff)
+                {
+                    hits.Add(new ExtractResult(choice, value, at));
+                }
             }
         }
 
@@ -90,6 +160,8 @@ public static class Process
     {
         // A heap ordered by Compare with the worst kept hit at its root, the one a better hit evicts.
         var heap = new List<ExtractResult>(Math.Min(limit, 64));
+        (Func<string, ScoreBar, double>? scoreOf, IDisposable? held) = Against(query, scorer, choices);
+        using var release = held;
         int index = 0;
         foreach (string? choice in choices)
         {
@@ -99,7 +171,9 @@ public static class Process
                 continue;
             }
 
-            double score = scorer(query, choice);
+            // Once the heap is full a hit must beat its root, and a pair that cannot is not finished.
+            var bar = new ScoreBar(scoreCutoff, heap.Count == limit && limit > 0 ? heap[0].Score : double.NaN);
+            double score = scoreOf is null ? scorer(query, choice) : scoreOf(choice, bar);
             if (score >= scoreCutoff && limit > 0)
             {
                 var hit = new ExtractResult(choice, score, at);
@@ -176,9 +250,9 @@ public static class Process
     /// <exception cref="ArgumentNullException"><paramref name="queries"/> or <paramref name="choices"/> is null.</exception>
     /// <exception cref="ArgumentOutOfRangeException">The matrix would hold more scores than one array holds.</exception>
     /// <remarks>
-    /// The cutoff zeroes where <see cref="Extract"/>'s filters, the reference's meaning and all a
-    /// matrix can do; empty inputs give an empty matrix, not a refusal. On the default scorer it
-    /// also skips pairs a length bound already put under it — <c>BelowLengthCeiling</c> has why.
+    /// The cutoff zeroes where <see cref="Extract"/>'s filters; empty inputs give an empty matrix. The
+    /// default scorer skips a pair its lengths put under it unless the query is packed into a SIMD
+    /// lane, WRatio one its lengths, plain or partial ratio do; every cell reads the pairwise score.
     /// </remarks>
     public static ScoreMatrix Cdist(
         IReadOnlyList<string?> queries,
@@ -189,10 +263,6 @@ public static class Process
         Guard.NotNull(queries);
         Guard.NotNull(choices);
         scorer ??= IndelRatio;
-
-        // A cell under the cutoff reads 0 whatever it scores, so a pair the lengths alone put
-        // there needs no scan. Only Ratio may take it: see BelowLengthCeiling (#1134).
-        bool bounded = scoreCutoff > 0.0 && IndelRatio.Equals(scorer);
 
         int rows = queries.Count;
         int columns = choices.Count;
@@ -205,29 +275,48 @@ public static class Process
         }
 
         var scores = new double[cells];
+
+        // The default scorer holds each query's table across the choices, where a delegate
+        // cannot: the same scores, bit for bit, at a fraction of the pairwise cost (#1904).
+        if (Is(scorer, IndelRatio, IndelRatioMethod))
+        {
+            RatioMatrix.Fill(queries, choices, scoreCutoff, scores);
+            return new ScoreMatrix(rows, columns, scores);
+        }
+
+        // WRatio holds each query's tokens and stops a pair its ceiling keeps under the cutoff, which
+        // reads negative infinity and so the 0.0 a score under it is written as.
+        var bar = new ScoreBar(scoreCutoff, double.NaN);
         for (int row = 0; row < rows; row++)
         {
             string? query = queries[row];
-            if (query is null)
+            if (query is not null)
             {
-                continue;
-            }
-
-            int start = row * columns;
-            for (int column = 0; column < columns; column++)
-            {
-                string? choice = choices[column];
-                if (choice is null || (bounded && BelowLengthCeiling(query, choice, scoreCutoff)))
-                {
-                    continue;
-                }
-
-                double score = scorer(query, choice);
-                scores[start + column] = score >= scoreCutoff ? score : 0.0;
+                FillRow(query, choices, scorer, bar, scores.AsSpan(row * columns, columns));
             }
         }
 
         return new ScoreMatrix(rows, columns, scores);
+    }
+
+    /// <summary>One row of <see cref="Cdist"/> under a scorer <see cref="RatioMatrix"/> does not take.</summary>
+    private static void FillRow(string query, IReadOnlyList<string?> choices, Func<string, string, double> scorer, ScoreBar bar, Span<double> row)
+    {
+        (Func<string, ScoreBar, double>? score, IDisposable? held) = Against(query, scorer, choices);
+        using (held)
+        {
+            for (int column = 0; column < row.Length; column++)
+            {
+                string? choice = choices[column];
+                if (choice is null)
+                {
+                    continue;
+                }
+
+                double value = score is null ? scorer(query, choice) : score(choice, bar);
+                row[column] = value >= bar.Cutoff ? value : 0.0;
+            }
+        }
     }
 
     private static ArgumentOutOfRangeException TooManyScores(int rows, int columns, long cells, string paramName)
@@ -235,21 +324,6 @@ public static class Process
         string reach = cells > int.MaxValue ? "past int.MaxValue" : "more than one array holds";
         return new ArgumentOutOfRangeException(
             paramName, cells, $"Scoring {rows} queries against {columns} choices needs {cells} scores, {reach}.");
-    }
-
-    /// <summary>Whether the two lengths alone put a pair under the cutoff, with no scan able to lift it.</summary>
-    /// <remarks>
-    /// An Indel edit moves one character, so the distance is at least the difference in lengths.
-    /// Evaluating what <see cref="Fuzz.Ratio(string, string)"/> evaluates with that floor in the
-    /// distance's place makes the ceiling exact where it binds, so a pair scoring the cutoff to
-    /// the last bit survives it. It is <em>false</em> for a length-blind scorer:
-    /// <c>partial_ratio("cat", "the cat sat on the mat")</c> is 100 against a ceiling of 24.
-    /// </remarks>
-    private static bool BelowLengthCeiling(string a, string b, double scoreCutoff)
-    {
-        int total = a.Length + b.Length;
-        return total != 0 &&
-            100.0 * (1.0 - ((double)Math.Abs(a.Length - b.Length) / total)) < scoreCutoff;
     }
 
     /// <summary>Returns the single best match, or <c>null</c> if none clears the cutoff or the query is null.</summary>
@@ -273,7 +347,9 @@ public static class Process
 
         Guard.NotNull(choices);
 
-        scorer ??= Fuzz.WRatio;
+        scorer ??= WeightedRatio;
+        (Func<string, ScoreBar, double>? scoreOf, IDisposable? held) = Against(query, scorer, choices);
+        using var release = held;
 
         // Strictly higher only, so the first of equal scores stays: the head of the sorted list.
         ExtractResult? best = null;
@@ -286,7 +362,7 @@ public static class Process
                 continue;
             }
 
-            double score = scorer(query, choice);
+            double score = scoreOf is null ? scorer(query, choice) : scoreOf(choice, new ScoreBar(scoreCutoff, best?.Score ?? double.NaN));
             if (score >= scoreCutoff && (best is not { } kept || score.CompareTo(kept.Score) > 0))
             {
                 best = new ExtractResult(choice, score, at);

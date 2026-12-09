@@ -38,4 +38,14 @@ internal static class CdistCorpus
 
         return phrases;
     }
+
+    /// <summary>
+    /// Each phrase cut to a length drawn from <paramref name="shortest"/> to 128. Thirty words of
+    /// three letters or more, each with its space, are 120 units at the least, past any shortest asked.
+    /// </summary>
+    internal static string[] Cut(string[] phrases, int shortest, int seed)
+    {
+        var random = new Random(seed);
+        return Array.ConvertAll(phrases, phrase => phrase[..Math.Min(phrase.Length, random.Next(shortest, 129))]);
+    }
 }
