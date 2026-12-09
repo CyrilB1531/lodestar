@@ -18255,3 +18255,15 @@ date,commit,cpu,class,parameters,method,ratio
 2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=250,Lodestar_Estimate,1.0
 2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=250,Lodestar_Fit,4.82
 2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=250,MathNet_Qr,7.71
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=10000, K=10, Device=CPUAc(...) GPU) [26]",SimdBaseline,1.0
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=10000, K=10, Device=CPUAc(...) GPU) [26]",GpuResident,4330.72
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=10000, K=100, Device=CPUAc(...) GPU) [26]",SimdBaseline,1.0
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=10000, K=100, Device=CPUAc(...) GPU) [26]",GpuResident,5359.11
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=10000, K=1000, Device=CPUAc(...) GPU) [26]",SimdBaseline,1.0
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=10000, K=1000, Device=CPUAc(...) GPU) [26]",GpuResident,3579.39
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=100000, K=10, Device=CPUAc(...) GPU) [26]",SimdBaseline,1.0
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=100000, K=10, Device=CPUAc(...) GPU) [26]",GpuResident,4066.91
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=100000, K=100, Device=CPUAc(...) GPU) [26]",SimdBaseline,1.0
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=100000, K=100, Device=CPUAc(...) GPU) [26]",GpuResident,3974.91
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=100000, K=1000, Device=CPUAc(...) GPU) [26]",SimdBaseline,1.0
+2026-12-08,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 9V45 4.55GHz,CosineTopKSelectionBenchmarks,"Documents=100000, K=1000, Device=CPUAc(...) GPU) [26]",GpuResident,3787.32
