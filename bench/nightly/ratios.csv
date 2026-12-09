@@ -18249,3 +18249,9 @@ date,commit,cpu,class,parameters,method,ratio
 2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",Lodestar_KnnImpute,13.26
 2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_NormalizeLpNorm_Read,3.42
 2026-12-06,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 3.06GHz,TransformerIncumbentBenchmarks,"Job=ShortRun, InvocationCount=Default, IterationCount=3, RunStrategy=Default, UnrollFactor=16, WarmupCount=3, RowCount=20000",MlNet_NormalizeBinning_Read,16.05
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=4,Lodestar_Estimate,1.0
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=4,Lodestar_Fit,1.4
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=4,MathNet_Qr,4.47
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=250,Lodestar_Estimate,1.0
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=250,Lodestar_Fit,4.82
+2026-12-07,abe1229cdef482e03997ddd0d364e6a51afe2dd4,AMD EPYC 7763 2.89GHz,LeastSquaresRoutingBenchmarks,Regressors=250,MathNet_Qr,7.71
