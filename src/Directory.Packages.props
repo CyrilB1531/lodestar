@@ -48,7 +48,7 @@
     <PackageVersion Include="System.Numerics.Vectors" Version="4.6.1" />
     <!-- netstandard2.0 only, the persistence layer's one runtime dependency (decision 0001); 10.0.x,
          because 11 ships no net8.0 or net9.0 asset and a net8.0 consumer would inherit it (#1875). -->
-    <PackageVersion Include="System.Text.Json" Version="10.0.15" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
 </Project>

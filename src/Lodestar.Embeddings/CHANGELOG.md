@@ -7,6 +7,10 @@ Everything before 1.0.0 is in [this file as it stood before the release](https:/
 
 ## [Unreleased]
 
+### Changed
+
+- `System.Text.Json` moves from 10.0.15 to 10.0.16 on `netstandard2.0`, the first release past [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg). ([#1908](https://github.com/CyrilB1531/lodestar/issues/1908))
+
 ## [1.0.0] — 2026-12-04
 
 ### Added
