@@ -9,6 +9,7 @@ Everything before 1.0.0 is in [this file as it stood before the release](https:/
 
 ### Changed
 
+- `System.Text.Json` moves from 10.0.15 to 10.0.16 on `netstandard2.0`, the first release past [GHSA-jhxf-6qff-p2jg](https://github.com/advisories/GHSA-jhxf-6qff-p2jg). ([#1908](https://github.com/CyrilB1531/lodestar/issues/1908))
 - `Osa.Distance` past 64 Latin-1 units runs Hyyrö's blocked bit-parallel recurrence, `Jaro` and `JaroWinkler` find matches in linear time past sixteen units when the second string is Latin-1, `Hamming` compares vectors at a time on .NET 10, `DamerauLevenshtein.Distance` numbers Latin-1 units by a table rather than a dictionary, and the distances' UTF-16 overloads that drop a shared prefix and suffix find them a vector at a time on .NET 10, with the same results. ([#1904](https://github.com/CyrilB1531/lodestar/issues/1904))
 - `IndelPattern` sends a pair sharing sixteen units at either end back to the pairwise call on a one-word pattern too on .NET 10, where the vector trim made that call faster than the held scan: at worst 1.21× the pairwise call, against 2.08× unprobed. ([#1904](https://github.com/CyrilB1531/lodestar/issues/1904))
 
