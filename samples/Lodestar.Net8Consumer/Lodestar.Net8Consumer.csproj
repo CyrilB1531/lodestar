@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
-    <!-- Microsoft.Bcl.AsyncInterfaces 11.0.0 warns below net10.0, a cost the VectorData README
+    <!-- Microsoft.Bcl.AsyncInterfaces 11.0.1 warns below net10.0, a cost the VectorData README
          documents and accepts (#1881); this is the opt-out that README names. -->
     <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
     <!-- net8.0 and net9.0 are the point; NETSDK1138 would fail them under warnings-as-errors

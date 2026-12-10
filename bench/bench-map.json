@@ -104,12 +104,19 @@
       "src/Lodestar.Text/Text/**"
     ],
     "CdistIncumbentBenchmarks": [
-      "src/Lodestar.Fuzzy/Process.cs",
-      "src/Lodestar.Fuzzy/ScoreMatrix.cs"
+      "src/Lodestar.Fuzzy/**",
+      "src/Lodestar.Text/Distances/**",
+      "src/Lodestar.Text/Text/**"
     ],
     "CdistCutoffBenchmarks": [
-      "src/Lodestar.Fuzzy/Process.cs",
-      "src/Lodestar.Fuzzy/ScoreMatrix.cs"
+      "src/Lodestar.Fuzzy/**",
+      "src/Lodestar.Text/Distances/**",
+      "src/Lodestar.Text/Text/**"
+    ],
+    "ExtractOneIncumbentBenchmarks": [
+      "src/Lodestar.Fuzzy/**",
+      "src/Lodestar.Text/Distances/**",
+      "src/Lodestar.Text/Text/**"
     ],
     "FuzzCodePointBenchmarks": [
       "src/Lodestar.Fuzzy/**",
@@ -142,6 +149,10 @@
       "src/Lodestar.Text/Vectorization/**"
     ],
     "IndelBenchmarks": [
+      "src/Lodestar.Text/Distances/**",
+      "src/Lodestar.Text/Text/**"
+    ],
+    "DistanceIncumbentBenchmarks": [
       "src/Lodestar.Text/Distances/**",
       "src/Lodestar.Text/Text/**"
     ],

@@ -20,7 +20,8 @@ public sealed class CdistLengthBoundTests
     /// <remarks>
     /// The second call passes a lambda over the same scorer, which is not the delegate the bound
     /// is gated on — so one side of the comparison rejects on length and the other scans, and the
-    /// corpus is drawn with lengths from 1 to 40 to give the bound something to reject.
+    /// corpus is drawn with lengths from 1 to 100 to give the bound something to reject. The bound
+    /// applies to every query not packed into a SIMD lane, which past 64 units is every one (#1904).
     /// </remarks>
     [Fact]
     public void The_bound_agrees_with_scoring_every_pair()
@@ -108,7 +109,7 @@ public sealed class CdistLengthBoundTests
         var drawn = new string[count];
         for (int i = 0; i < count; i++)
         {
-            var text = new char[random.Next(1, 41)];
+            var text = new char[random.Next(1, 101)];
             for (int c = 0; c < text.Length; c++)
             {
                 text[c] = (char)('a' + random.Next(6));

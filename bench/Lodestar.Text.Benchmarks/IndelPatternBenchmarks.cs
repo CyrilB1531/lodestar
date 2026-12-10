@@ -9,7 +9,7 @@ namespace Lodestar.Text.Benchmarks;
 
 /// <summary>
 /// One query against many texts: <see cref="IndelPattern"/> against the pairwise loop it
-/// replaces, and against the .NET incumbent's scorer called once per text (#1130).
+/// replaces, and against the .NET incumbent's held form and its scorer called once per text (#1130, #1904).
 /// </summary>
 /// <remarks>
 /// Shared affixes are the whole reason this has six corpora rather than one. The handle's table
@@ -29,7 +29,7 @@ public class IndelPatternBenchmarks
     /// <summary>How much the texts share with the query, which is what decides the guard.</summary>
     /// <remarks>
     /// <c>longAffix</c> is the two-word shape the guard exists for, <c>oneWordAffix</c> the shape
-    /// that would refute leaving one word unguarded, and <c>suffixOnly</c> the one #1138 asked
+    /// that made one word guarded too (#1904), and <c>suffixOnly</c> the one #1138 asked
     /// about. All but <c>beyondTable</c> keep the query inside <c>MaxInterleavedPattern</c>, or
     /// the row measures the fallback instead of the kernel — which is what #1137 caught.
     /// </remarks>
@@ -82,6 +82,11 @@ public class IndelPatternBenchmarks
         {
             throw new InvalidOperationException("the incumbent is not scoring the same measure");
         }
+
+        if (Math.Abs(FuzzySharp_HeldPattern() - Lodestar_Pairwise()) > 1e-9)
+        {
+            throw new InvalidOperationException("the incumbent's held form is not scoring the same measure");
+        }
     }
 
     /// <summary>Shared affixes around a middle that differs, from the row index alone.</summary>
@@ -123,7 +128,21 @@ public class IndelPatternBenchmarks
         return total;
     }
 
-    /// <summary>The maintained .NET incumbent, which publishes no held form: one call per text.</summary>
+    /// <summary>The incumbent's held form since 7.0.0, built inside the measurement as this package's is.</summary>
+    [Benchmark]
+    public double FuzzySharp_HeldPattern()
+    {
+        using var query = new Raffinert.FuzzySharp.Indel(_query);
+        double total = 0.0;
+        foreach (string text in _texts)
+        {
+            total += query.NormalizedSimilarityWith(text);
+        }
+
+        return total;
+    }
+
+    /// <summary>The incumbent's ratio scorer, one call per text: the only form before 7.0.0.</summary>
     [Benchmark]
     public double FuzzySharp_PerText()
     {

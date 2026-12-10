@@ -11,12 +11,12 @@
     <!-- Analyzer only, pinned in the root Directory.Build.props so src/, tests/
          and bench/ cannot drift apart. -->
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="$(LodestarSonarAnalyzerVersion)" />
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
-    <!-- 11.0.0 is what System.Text.Json 11.0.0 needs, which Microsoft.Extensions.AI.Abstractions
-         11.0.1 asks for on netstandard2.0; see the
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <!-- 11.0.1 is what System.Text.Json 11.0.1 needs, which Microsoft.Extensions.AI.Abstractions
+         11.1.0 asks for on netstandard2.0; see the
          Lodestar.Extensions.VectorData.NetStandard.Tests reference for why a mirror
          project pins this directly. -->
-    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.1" />
   </ItemGroup>
 
 </Project>

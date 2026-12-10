@@ -25,15 +25,15 @@
     <!-- Abstractions only: the interfaces a consumer already has, and no
          implementation. Carried by Lodestar.Extensions.AI alone, which is the
          satellite it earns under decision 0003. -->
-    <PackageVersion Include="Microsoft.Extensions.AI.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.AI.Abstractions" Version="11.1.0" />
     <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
     <!-- The dependency Lodestar.Extensions.VectorData exists for. Its own single
-         dependency is Microsoft.Extensions.AI.Abstractions at this same 11.0.1,
+         dependency is Microsoft.Extensions.AI.Abstractions at this same 11.1.0,
          so the two satellites agree without a range to reconcile. -->
-    <PackageVersion Include="Microsoft.Extensions.VectorData.Abstractions" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.VectorData.Abstractions" Version="11.1.0" />
     <!-- netstandard2.0 of Lodestar.Extensions.VectorData alone (#1881): its build references the
-         11.0.0.0 System.Text.Json 11.0.0 asks for, which no lower version satisfies at run time. -->
-    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.0" />
+         11.0.0.0 System.Text.Json 11.0.1 asks for, which no lower version satisfies at run time. -->
+    <PackageVersion Include="Microsoft.Bcl.AsyncInterfaces" Version="11.0.1" />
     <!-- 5.0.0 (2022-04-03) is still the only stable release; carried by
          Lodestar.Extensions.MathNet alone, which converts to its types rather
          than computing with them (decision 0003). -->

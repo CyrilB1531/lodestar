@@ -128,7 +128,7 @@ public static class Levenshtein
     /// </summary>
     private static int DistanceChars(ReadOnlySpan<char> a, ReadOnlySpan<char> b)
     {
-        Trim(ref a, ref b);
+        Affixes.Trim(ref a, ref b);
         if (a.Length == 0)
         {
             return b.Length;

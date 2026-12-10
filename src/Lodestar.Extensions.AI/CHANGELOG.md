@@ -7,6 +7,10 @@ Everything before 1.0.0 is in [this file as it stood before the release](https:/
 
 ## [Unreleased]
 
+### Changed
+
+- `Microsoft.Extensions.AI.Abstractions` moves from 11.0.1 to 11.1.0. ([#1904](https://github.com/CyrilB1531/lodestar/issues/1904))
+
 ## [1.0.0] — 2026-12-04
 
 ### Changed

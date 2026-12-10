@@ -1,4 +1,9 @@
 using System.Buffers;
+#if NET
+using System.Numerics;
+using System.Runtime.InteropServices;
+using System.Runtime.Intrinsics;
+#endif
 using Lodestar.Text.Internal;
 
 namespace Lodestar.Text.Distances;
@@ -26,7 +31,7 @@ public static class Hamming
     {
         return element == TextElement.CodePoint
             ? DistanceCodePoints(a, b, out _, out _)
-            : Distance<char>(a, b);
+            : DistanceChars(a, b);
     }
 
     /// <summary>
@@ -45,7 +50,7 @@ public static class Hamming
         }
         else
         {
-            distance = Distance<char>(a, b);
+            distance = DistanceChars(a, b);
             maxLen = Math.Max(a.Length, b.Length);
         }
 
@@ -67,6 +72,103 @@ public static class Hamming
         }
         return distance;
     }
+
+    /// <summary>The UTF-16 distance, a register of units compared at a time where the hardware has one.</summary>
+    /// <remarks>
+    /// The generic loop compares one unit and branches per position; a register's equality mask
+    /// counts its mismatches with one population count, the shape Raffinert.FuzzySharp 7 measured
+    /// 4× to 6× ahead of that loop (#1904).
+    /// </remarks>
+    private static int DistanceChars(ReadOnlySpan<char> a, ReadOnlySpan<char> b)
+    {
+        int min = Math.Min(a.Length, b.Length);
+        int distance = Math.Abs(a.Length - b.Length);
+        int i = 0;
+#if NET
+        if (Vector128.IsHardwareAccelerated && min >= Vector128<ushort>.Count)
+        {
+            int equal = CountEqual(MemoryMarshal.Cast<char, ushort>(a.Slice(0, min)), MemoryMarshal.Cast<char, ushort>(b.Slice(0, min)), out i);
+            distance += i - equal;
+        }
+#endif
+        for (; i < min; i++)
+        {
+            if (a[i] != b[i])
+            {
+                distance++;
+            }
+        }
+
+        return distance;
+    }
+
+#if NET
+    /// <summary>How many units agree over the leading whole registers, and where those end.</summary>
+    /// <remarks>
+    /// An equal lane reads all ones, -1, so subtracting the comparison counts it; the counts stay
+    /// in the register until the end, where reading a mask per register cost 10 ns at 64 units
+    /// against Raffinert.FuzzySharp 7's 5 (#1904). A lane holds at most 65,535, so they are
+    /// summed out before that many registers have passed.
+    /// </remarks>
+    private static int CountEqual(ReadOnlySpan<ushort> x, ReadOnlySpan<ushort> y, out int reached)
+    {
+        int equal = 0;
+        int i = 0;
+        if (Vector512.IsHardwareAccelerated)
+        {
+            equal = CountEqualWide(x, y, ref i);
+        }
+
+        int width = Vector256<ushort>.Count;
+        while (Vector256.IsHardwareAccelerated && i + width <= x.Length)
+        {
+            Vector256<ushort> counts = Vector256<ushort>.Zero;
+            for (int step = 0; step < ushort.MaxValue && i + width <= x.Length; step++, i += width)
+            {
+                counts -= Vector256.Equals(Vector256.Create(x.Slice(i, width)), Vector256.Create(y.Slice(i, width)));
+            }
+
+            equal += (int)Vector256.Sum(Vector256.WidenLower(counts) + Vector256.WidenUpper(counts));
+        }
+
+        // Narrower registers for what remains: one past the wider ones, every one on a 128-bit target.
+        while (i + Vector128<ushort>.Count <= x.Length)
+        {
+            Vector128<ushort> same = Vector128.Equals(Vector128.Create(x.Slice(i, Vector128<ushort>.Count)), Vector128.Create(y.Slice(i, Vector128<ushort>.Count)));
+            equal += BitOperations.PopCount(same.ExtractMostSignificantBits());
+            i += Vector128<ushort>.Count;
+        }
+
+        reached = i;
+        return equal;
+    }
+
+    /// <summary>The 512-bit part of <see cref="CountEqual"/>, advancing <paramref name="i"/> past the registers it read.</summary>
+    private static int CountEqualWide(ReadOnlySpan<ushort> x, ReadOnlySpan<ushort> y, ref int i)
+    {
+        int equal = 0;
+        int wide = Vector512<ushort>.Count;
+        // Up to four registers a mask each beats the widening sum: 3.5 ns against 4.3 at 64
+        // units, and past 128 the sum wins (#1904).
+        for (; i + wide <= x.Length && x.Length <= 128; i += wide)
+        {
+            equal += BitOperations.PopCount(Vector512.Equals(Vector512.Create(x.Slice(i, wide)), Vector512.Create(y.Slice(i, wide))).ExtractMostSignificantBits());
+        }
+
+        while (i + wide <= x.Length)
+        {
+            Vector512<ushort> counts = Vector512<ushort>.Zero;
+            for (int step = 0; step < ushort.MaxValue && i + wide <= x.Length; step++, i += wide)
+            {
+                counts -= Vector512.Equals(Vector512.Create(x.Slice(i, wide)), Vector512.Create(y.Slice(i, wide)));
+            }
+
+            equal += (int)Vector512.Sum(Vector512.WidenLower(counts) + Vector512.WidenUpper(counts));
+        }
+
+        return equal;
+    }
+#endif
 
     private static int DistanceCodePoints(ReadOnlySpan<char> a, ReadOnlySpan<char> b, out int lenA, out int lenB) =>
         CodePointPair.Distance(a, b, MeasureCodePoints, out lenA, out lenB);

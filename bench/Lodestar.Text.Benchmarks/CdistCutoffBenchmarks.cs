@@ -7,14 +7,13 @@ namespace Lodestar.Text.Benchmarks;
 #pragma warning disable CA1822
 
 /// <summary>
-/// What a cutoff buys <see cref="Process.Cdist"/> once a length bound may reject a pair before
-/// scoring it: the before and after of the same run, on one corpus and then the other (#1134).
+/// What a cutoff buys <see cref="Process.Cdist"/>, read across the baseline's <c>Cutoff</c> values;
+/// the lambda row, which the gate cannot recognise, scores pair by pair (#1134, #1904).
 /// </summary>
 /// <remarks>
-/// The bound is taken only on the default scorer, so the lambda row is the unbounded path — the
-/// same arithmetic through a delegate the gate cannot recognise. `Widths` is the second half of
-/// the finding: the narrow corpus still varies by a word's length, so it rejects at a high cutoff
-/// and at no other, which is what prices the test where it cannot fire.
+/// Every phrase is 65 to 128 units, past the 64 the default scorer packs into SIMD lanes and within
+/// the 128 an <c>IndelPattern</c> keeps a table for, so each query is a held pattern the length
+/// bound applies to.
 /// </remarks>
 [MemoryDiagnoser]
 public class CdistCutoffBenchmarks
@@ -22,20 +21,20 @@ public class CdistCutoffBenchmarks
     private string[] _queries = [];
     private string[] _choices = [];
 
-    /// <summary>The cutoff cells are reported above; <c>0</c> is the call before this change.</summary>
+    /// <summary>The cutoff cells are reported above; <c>0</c> rejects nothing, so the bound cannot fire.</summary>
     [Params(0, 60, 80, 90)]
     public int Cutoff { get; set; }
 
-    /// <summary>Phrases of one to six words, or of three: how much spread the lengths give the bound.</summary>
+    /// <summary>Phrases cut to 65 to 128 units, or to 118 to 128: how much spread the lengths give the bound.</summary>
     [Params(true, false)]
     public bool Widths { get; set; } = true;
 
     [GlobalSetup]
     public void Prepare()
     {
-        (int min, int max) = Widths ? (1, 6) : (3, 3);
-        _queries = CdistCorpus.Phrases(64, 1134, min, max);
-        _choices = CdistCorpus.Phrases(64, 1135, min, max);
+        int shortest = Widths ? 65 : 118;
+        _queries = CdistCorpus.Cut(CdistCorpus.Phrases(64, 1134, 30, 40), shortest, 1134);
+        _choices = CdistCorpus.Cut(CdistCorpus.Phrases(64, 1135, 30, 40), shortest, 1135);
     }
 
     [Benchmark(Baseline = true)]

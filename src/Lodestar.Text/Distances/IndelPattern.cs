@@ -8,9 +8,9 @@ namespace Lodestar.Text.Distances;
 /// </summary>
 /// <remarks>
 /// <see cref="Indel"/> rebuilds the pattern's table on every call; a caller holding one pattern
-/// and a list pays it once here instead — 0.43 to 0.46 of the pairwise loop over 64 unrelated
-/// texts, and at worst 1.18× where a long shared affix leaves the pairwise call almost nothing to
-/// scan. UTF-16 units only; scanning is thread-safe, disposal is not.
+/// and a list pays it once here instead — 0.45 to 0.52 of the pairwise loop over 64 unrelated
+/// texts, and at worst 1.21× where a short shared affix the probe lets through leaves the pairwise
+/// call little to scan (#1904). UTF-16 units only; scanning is thread-safe, disposal is not.
 /// </remarks>
 public sealed class IndelPattern : IDisposable
 {
@@ -18,9 +18,9 @@ public sealed class IndelPattern : IDisposable
     /// <remarks>
     /// The table spans the whole pattern, so the handle cannot drop a shared prefix and suffix the
     /// way <see cref="Indel"/> does: over two words that measured 1.56× to 2.14× on 90 shared
-    /// units, and the guard brings it to 1.04× to 1.18×. Over one word it is not taken — scanning
-    /// the affix costs about what the trim saves, 1.08× at worst unguarded, and a probe that fired
-    /// there made a shared suffix 0.78 → 1.02 (#1138).
+    /// units, and the guard brings it to 1.04× to 1.18× (#1138). Over one word it was not taken
+    /// while the trim ran a unit at a time; trimmed a vector at a time, the held scan measured
+    /// 2.08× the pairwise call on 28 units shared at each end, so on .NET 10 it is taken there too (#1904).
     /// </remarks>
     private const int Probe = 16;
 
@@ -84,7 +84,12 @@ public sealed class IndelPattern : IDisposable
 
         ReadOnlySpan<char> held = this.pattern.AsSpan();
         ulong[]? peq = this.table;
+#if NET
+        if (peq is null || Shares(held, text))
+#else
+        // The trim the one-word probe pays for is vectorised only on .NET 10.
         if (peq is null || (this.words == 2 && Shares(held, text)))
+#endif
         {
             return Pairwise(held, text);
         }
@@ -157,7 +162,15 @@ public sealed class IndelPattern : IDisposable
             return false;
         }
 
-        return pattern.Slice(0, Probe).SequenceEqual(text.Slice(0, Probe))
-            || pattern.Slice(pattern.Length - Probe).SequenceEqual(text.Slice(text.Length - Probe));
+        // The two units bounding each probe first: an unrelated text, or a shorter run, settles on them.
+        if (pattern[0] == text[0] && pattern[Probe - 1] == text[Probe - 1]
+            && pattern.Slice(0, Probe).SequenceEqual(text.Slice(0, Probe)))
+        {
+            return true;
+        }
+
+        int p = pattern.Length - Probe;
+        int t = text.Length - Probe;
+        return pattern[p] == text[t] && pattern[^1] == text[^1] && pattern.Slice(p).SequenceEqual(text.Slice(t));
     }
 }

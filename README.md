@@ -19,7 +19,7 @@ machine, window and incumbent version are in [the performance guide](docs/guides
 | you would reach for | to do | what settles it | go to |
 | --- | --- | --- | --- |
 | Fastenshtein, Quickenshtein | edit distance | Levenshtein **2.8× to 4.1×** Quickenshtein, the closest, **2.9× to 33.8×** Fastenshtein; allocates nothing | [from rapidfuzz](docs/guides/migrating-from-rapidfuzz.md) |
-| FuzzySharp (the Raffinert fork) | `fuzz.*`, `process.extract` | all four ratios **1.78× to 12.75×**, allocating less on each | [from rapidfuzz](docs/guides/migrating-from-rapidfuzz.md) |
+| FuzzySharp (the Raffinert fork) | `fuzz.*`, `process.extract` | ahead on three of four ratios, **1.03× to 1.28×**, and 1.15× behind on `Fuzz.Ratio`; neither allocates on the measured pair. Measured against `Lodestar.Text`'s next release ([how](src/Lodestar.Fuzzy/performance.md)) | [from rapidfuzz](docs/guides/migrating-from-rapidfuzz.md) |
 | ML.NET `FeaturizeText` | TF-IDF, count, hashing vectors | a **sparse** matrix at scikit-learn semantics instead of a dense vector inside an `IDataView`; **5.7× to 11×**, not like-for-like, since ML.NET adds character n-grams | [vectorization](docs/guides/vectorization.md) |
 | ML.NET's binary evaluator | classification metrics | one call, one `double`: accuracy alone **87× to 322×**, ML.NET's whole bundle **1.57× to 4.84×** | [metrics](docs/guides/metrics.md) |
 | `Microsoft.ML.Tokenizers` | a Hugging Face tokenizer | reads the `tokenizer.json` it has no loader for; on identical ids, **1.13× to 2.57×** | [embeddings](docs/guides/embeddings.md) |

@@ -4,49 +4,97 @@ What `Lodestar.Text` costs against the library a reader would otherwise reach fo
 a row, and what this page leaves out:
 [`docs/guides/performance.md`](../../docs/guides/performance.md#how-to-read-a-row).
 
-## [`IndelPattern`](../../docs/reference/text/distances/indelpattern.md) against FuzzySharp (issue #1130)
+## [`IndelPattern`](../../docs/reference/text/distances/indelpattern.md) against FuzzySharp 7.0.0 (issues #1130, #1904)
 
 Full method, the corpora that cost the handle and the defect the agreement check found:
 [`bench/README.md`](https://github.com/CyrilB1531/lodestar/blob/main/bench/README.md#59-one-patterns-table-held-rather-than-rebuilt-issue-1130).
-Machine: the AMD Ryzen 7 8700G named below, on 2026-09-24. `BenchmarkDotNet` 0.14.0, default job.
-One query against 64 texts; `length` is the part that differs, the shared affixes are on top of it.
+Machine: the AMD Ryzen 7 8700G named below, .NET SDK 10.0.405, .NET 10.0.16 runtime. Window:
+`BenchmarkDotNet` 0.15.8, default job, in-process, 2026-12-09, with another process holding about
+two of the sixteen threads. One query against 64 texts; `length` is the part that differs, the
+shared affixes are on top of it.
 
-| the texts | length | Lodestar, held | Lodestar, pairwise | FuzzySharp 6.0.0 |
+| the texts | length | Lodestar, held | Lodestar, pairwise | FuzzySharp, held | FuzzySharp, per text |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| unrelated | 4 | 435.2 ns | 836.3 ns | **350.8 ns** | 1,051.2 ns |
+| unrelated | 16 | 848.7 ns | 1,868.3 ns | **723.9 ns** | 2,050.1 ns |
+| unrelated | 32 | 1,426.2 ns | 3,074.3 ns | **1,350.1 ns** | 3,180.1 ns |
+| sharing 12 + 12 | 4 | 1,326.0 ns | **1,092.2 ns** | 1,241.0 ns | 1,319.2 ns |
+| sharing 12 + 12 | 16 | 1,716.9 ns | 1,982.2 ns | **1,667.3 ns** | 2,128.3 ns |
+| sharing 12 + 12 | 32 | 2,361.2 ns | 3,194.6 ns | **2,299.9 ns** | 3,314.6 ns |
+| sharing a 45 suffix | 4 | 1,466.5 ns | 1,263.6 ns | 2,019.3 ns | **1,210.6 ns** |
+| sharing a 45 suffix | 16 | 2,487.7 ns | **2,172.7 ns** | 2,519.1 ns | 2,193.6 ns |
+| sharing a 45 suffix | 32 | 3,838.4 ns | 3,402.0 ns | 5,868.5 ns | **3,353.9 ns** |
+| sharing 28 + 28 | 4 | 1,330.5 ns | **1,222.7 ns** | 2,453.4 ns | 1,380.9 ns |
+| sharing 28 + 28 | 16 | 2,395.7 ns | **2,114.0 ns** | 5,512.5 ns | 2,172.0 ns |
+| sharing 28 + 28 | 32 | 3,756.1 ns | **3,342.4 ns** | 6,683.5 ns | 3,358.1 ns |
+| sharing 45 + 45 | 4 | 1,487.5 ns | 1,382.7 ns | 7,083.7 ns | **1,298.8 ns** |
+| sharing 45 + 45 | 16 | 2,533.4 ns | 2,288.9 ns | 7,980.0 ns | **2,259.8 ns** |
+| sharing 45 + 45 | 32 | 3,937.4 ns | 3,550.4 ns | 9,124.9 ns | **3,450.9 ns** |
+| past the table, 70 + 70 | 4 | 1,887.5 ns | 1,687.8 ns | 29,011.3 ns | **1,417.3 ns** |
+| past the table, 70 + 70 | 16 | 2,698.7 ns | 2,693.0 ns | 30,836.1 ns | **2,398.5 ns** |
+| past the table, 70 + 70 | 32 | 4,011.3 ns | 3,856.0 ns | 33,806.6 ns | **3,642.4 ns** |
+
+**FuzzySharp 7 added a held form, and the two held forms are close where the texts share little:
+the incumbent's is 6% to 24% ahead on the unrelated rows and 3% to 7% on the 12 + 12 ones.**
+Where the texts share 45 or 70 units at both ends it falls behind both of this package's calls,
+2.6× to 17× behind the pairwise one, because it scans the affixes it holds instead of dropping
+them.
+
+**The pairwise call trims about as fast as the incumbent's.** A shared prefix and suffix are
+found a vector at a time on .NET 10. The incumbent's per-text call leads by 1% to 6% on five rows
+with long shared ends, trails on the 28 + 28 ones, and leads by 6% to 19% on the 70 + 70 ones.
+
+**Against this package's own pairwise loop the held form wins where the texts share little and
+the middle is long, and loses where they share a run at either end**: its table spans the whole
+pattern, so it cannot drop a common prefix and suffix. A sixteen-unit probe at either end sends
+such a pair back to the pairwise call, which keeps every row sharing a run of 16 units or more
+within 16% of it; the 12 + 12 run passes under the probe and reads up to 1.21×.
+
+**Allocation: 40 bytes against the incumbent's 80**, both one object per held query. The pairwise
+calls allocate nothing on either side.
+
+## The edit distances against FuzzySharp 7.0.0 (issue #1904)
+
+Machine: AMD Ryzen 7 8700G w/ Radeon 780M Graphics, 1 CPU, 16 logical and 8 physical cores
+(BenchmarkDotNet's own header), Ubuntu 26.04.1 LTS, .NET SDK 10.0.405, .NET 10.0.16 runtime,
+AVX-512. Window: `BenchmarkDotNet` 0.15.8, default job, in-process, 2026-12-09, one run, with
+another process holding about two of the sixteen threads. One pair per length, a tenth of whose
+units differ at random positions, checked to agree before timing. Method:
+[`bench/README.md`](https://github.com/CyrilB1531/lodestar/blob/main/bench/README.md#15-against-the-net-incumbents-issue-438)
+section 15.
+FuzzySharp is the incumbent for speed on every row below; `Levenshtein`'s other .NET
+implementations are on [`Lodestar.Fuzzy`'s page](../Lodestar.Fuzzy/performance.md), and
+`DamerauLevenshtein`'s memory against F23 is
+[further down](#dameraulevenshteindistance-against-f23stringsimilarity-issue-1199).
+
+| Operation | Length | Lodestar | FuzzySharp | Faster |
 | --- | ---: | ---: | ---: | ---: |
-| unrelated | 4 | **347.7 ns** | 763.9 ns | 3,104.7 ns |
-| unrelated | 16 | **842.4 ns** | 1,811.8 ns | 4,942.5 ns |
-| unrelated | 32 | **1,443.0 ns** | 3,318.8 ns | 7,853.3 ns |
-| sharing 12 + 12 | 4 | **1,280.7 ns** | 1,484.9 ns | 4,378.9 ns |
-| sharing 12 + 12 | 16 | **1,746.5 ns** | 2,472.9 ns | 5,627.5 ns |
-| sharing 12 + 12 | 32 | **2,363.3 ns** | 3,978.1 ns | 8,403.8 ns |
-| sharing a 45 suffix | 4 | **2,098.5 ns** | 2,289.7 ns | 4,669.3 ns |
-| sharing a 45 suffix | 16 | **2,608.4 ns** | 3,342.1 ns | 6,373.8 ns |
-| sharing a 45 suffix | 32 | **4,654.0 ns** | 4,834.3 ns | 9,057.9 ns |
-| sharing 28 + 28 | 4 | 2,561.2 ns | **2,362.6 ns** | 4,653.3 ns |
-| sharing 28 + 28 | 16 | 3,776.9 ns | **3,328.8 ns** | 6,726.6 ns |
-| sharing 28 + 28 | 32 | 5,064.0 ns | **4,898.9 ns** | 9,560.6 ns |
-| sharing 45 + 45 | 4 | 3,949.0 ns | **3,344.1 ns** | 5,581.9 ns |
-| sharing 45 + 45 | 16 | 4,685.6 ns | **4,346.0 ns** | 7,641.9 ns |
-| sharing 45 + 45 | 32 | 6,135.0 ns | **5,901.3 ns** | 10,186.3 ns |
-| past the table, 70 + 70 | 4 | **4,580.0 ns** | 4,601.9 ns | 7,001.1 ns |
-| past the table, 70 + 70 | 16 | **5,504.4 ns** | 5,728.7 ns | 8,989.9 ns |
-| past the table, 70 + 70 | 32 | **6,803.1 ns** | 7,181.3 ns | 11,815.0 ns |
+| [`Levenshtein`](../../docs/reference/text/distances/levenshtein-distance.md) | 8 | **19.8 ns** | 19.9 ns | Lodestar, 1.01× |
+| [`Levenshtein`](../../docs/reference/text/distances/levenshtein-distance.md) | 64 | **200.3 ns** | 210.1 ns | Lodestar, 1.05× |
+| [`Levenshtein`](../../docs/reference/text/distances/levenshtein-distance.md) | 512 | **7,355.4 ns** | 9,493.4 ns | Lodestar, 1.29× |
+| [`Indel`](../../docs/reference/text/distances/indel-distance.md) | 8 | **23.9 ns** | 36.3 ns | Lodestar, 1.52× |
+| [`Indel`](../../docs/reference/text/distances/indel-distance.md) | 64 | **84.4 ns** | 155.4 ns | Lodestar, 1.84× |
+| [`Indel`](../../docs/reference/text/distances/indel-distance.md) | 512 | **2,985.0 ns** | 4,058.9 ns | Lodestar, 1.36× |
+| [`Osa`](../../docs/reference/text/distances/osa-distance.md) | 8 | **30.9 ns** | 50.4 ns | Lodestar, 1.63× |
+| [`Osa`](../../docs/reference/text/distances/osa-distance.md) | 64 | **208.1 ns** | 313.4 ns | Lodestar, 1.51× |
+| [`Osa`](../../docs/reference/text/distances/osa-distance.md) | 512 | **12,176.6 ns** | 15,741.7 ns | Lodestar, 1.29× |
+| [`DamerauLevenshtein`](../../docs/reference/text/distances/dameraulevenshtein-distance.md) | 8 | **58.9 ns** | 63.6 ns | Lodestar, 1.08× |
+| [`DamerauLevenshtein`](../../docs/reference/text/distances/dameraulevenshtein-distance.md) | 64 | **6,619.6 ns** | 6,868.8 ns | Lodestar, 1.04× |
+| [`DamerauLevenshtein`](../../docs/reference/text/distances/dameraulevenshtein-distance.md) | 512 | **648,817.9 ns** | 698,850.1 ns | Lodestar, 1.08× |
+| [`Hamming`](../../docs/reference/text/distances/hamming-distance.md) | 8 | 4.19 ns | **4.13 ns** | FuzzySharp, 1.01× |
+| [`Hamming`](../../docs/reference/text/distances/hamming-distance.md) | 64 | 5.22 ns | **5.04 ns** | FuzzySharp, 1.04× |
+| [`Hamming`](../../docs/reference/text/distances/hamming-distance.md) | 512 | 17.69 ns | **16.74 ns** | FuzzySharp, 1.06× |
+| [`Jaro`](../../docs/reference/text/distances/jaro-similarity.md) | 8 | **73.4 ns** | 75.5 ns | Lodestar, 1.03× |
+| [`Jaro`](../../docs/reference/text/distances/jaro-similarity.md) | 64 | **277.8 ns** | 413.0 ns | Lodestar, 1.49× |
+| [`Jaro`](../../docs/reference/text/distances/jaro-similarity.md) | 512 | **1,757.2 ns** | 2,236.3 ns | Lodestar, 1.27× |
+| [`JaroWinkler`](../../docs/reference/text/distances/jarowinkler-similarity.md) | 8 | **71.7 ns** | 88.0 ns | Lodestar, 1.23× |
+| [`JaroWinkler`](../../docs/reference/text/distances/jarowinkler-similarity.md) | 64 | **277.1 ns** | 424.9 ns | Lodestar, 1.53× |
+| [`JaroWinkler`](../../docs/reference/text/distances/jarowinkler-similarity.md) | 512 | **1,658.6 ns** | 2,240.6 ns | Lodestar, 1.35× |
 
-**Against the .NET incumbent, over all eighteen rows: the held form is 1.41× to 8.93× and the
-pairwise loop 1.52× to 4.06×.** `Raffinert.FuzzySharp` publishes no held form: its scorer takes
-two strings, so its row is one call per text, which is the same absence the score matrix records.
-
-**Against this package's own pairwise loop it is 0.43 to 0.96 where the texts share little or
-share one end, and 1.03 to 1.18 where they share a long run at both.** Those six rows are the
-cost of the design. The table spans the whole pattern, so it cannot drop a common prefix and
-suffix; where the pattern spans two words a sixteen-unit probe at either end sends the pair back
-to the pairwise call, which is what holds the 45 + 45 rows to 1.04–1.18 against 1.56–2.14
-unguarded. Over one word the probe is not taken — scanning the affix costs about what the trim
-saves — and the 28 + 28 row at length 4, the one that would say otherwise, reads 1.08.
-
-**Allocation: 40 bytes against the incumbent's 5,120.** The handle is one object and a pooled
-table; the incumbent materialises per call. The pairwise loop allocates nothing at all, which is
-the one column it wins.
+**Ahead on eighteen rows of twenty-one.** The three behind are `Hamming`'s, by 0.06 to 1.0 ns:
+both sides compare a register at a time and are level within what another process on the machine
+moves a row of a few nanoseconds. `DamerauLevenshtein` allocates 35% to 53% of what the
+incumbent does at each length; nothing else allocates on either side.
 
 ## [`Levenshtein.Distance`](../../docs/reference/text/distances/levenshtein-distance.md) against rapidfuzz
 
@@ -169,18 +217,22 @@ recurrence rather than the trimming. Both arms are checked to agree before timin
 [`bench/README.md`](https://github.com/CyrilB1531/lodestar/blob/main/bench/README.md#71-the-three-quadratic-paths-of-lodestartext-issue-1199).
 
 Machine: AMD Ryzen 7 8700G w/ Radeon 780M Graphics, 1 CPU, 16 logical and 8 physical cores
-(BenchmarkDotNet's own header), Ubuntu 26.04.1 LTS, .NET SDK 10.0.401, .NET 10.0.12 runtime,
-AVX-512. Window: one BenchmarkDotNet run, default job, 2026-09-27, no other load.
+(BenchmarkDotNet's own header), Ubuntu 26.04.1 LTS, .NET SDK 10.0.405, .NET 10.0.16 runtime,
+AVX-512. Window: one BenchmarkDotNet run, default job, in-process, 2026-12-09, with another process
+holding about two of the sixteen threads. The speed against FuzzySharp 7, the faster incumbent, is
+in [the edit distances section](#the-edit-distances-against-fuzzysharp-700-issue-1904); this one
+keeps the memory comparison.
 
 | Length | F23.StringSimilarity | Lodestar | | Allocated, F23 / Lodestar |
 | ---: | ---: | ---: | --- | ---: |
-| 12 | 1,123.2 ns | **481.9 ns** | **2.33× C# faster** | 1,520 B / 840 B |
-| 120 | 89,160.2 ns | **36,239.3 ns** | **2.46× C# faster** | 61,064 B / 2,128 B |
-| 1,000 | 7,577,094.9 ns | **2,326,732.7 ns** | **3.26× C# faster** | 4,018,545 B / 5,651 B |
+| 12 | 1,063.5 ns | **366.5 ns** | **2.90× C# faster** | 1,520 B / 456 B |
+| 120 | 85,484.8 ns | **28,117.2 ns** | **3.04× C# faster** | 61,065 B / 2,680 B |
+| 1,000 | 7,205,164.2 ns | **1,803,221.5 ns** | **4.00× C# faster** | 4,022,534 B / 8,192 B |
 
 **The gap widens with length, and the memory gap is the finding.** F23 allocates the full
 `(m + 2) × (n + 2)` table per call, 4 MB at 1,000 characters a side; this keeps three rows of the
-shorter side, rented from the pool, whatever the length.
+shorter side, allocated outright up to 126 characters and rented from the pool past that, and one
+symbol id per unit of each side, allocated on every call.
 
 ## BK-tree vs a length-filtered scan (issue #526)
 

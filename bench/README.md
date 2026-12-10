@@ -1488,7 +1488,9 @@ Incumbents are referenced by `bench/` and by nothing under `src/`, pinned exactl
 | class | baseline | incumbent |
 | --- | --- | --- |
 | `LevenshteinIncumbentBenchmarks` | `Levenshtein.Distance` | Fastenshtein 1.1.1, Quickenshtein 1.5.1, F23.StringSimilarity 7.0.1 |
-| `FuzzIncumbentBenchmarks` | `Fuzz.*` | Raffinert.FuzzySharp 6.0.4 |
+| `FuzzIncumbentBenchmarks` | `Fuzz.*` | Raffinert.FuzzySharp 7.0.0 |
+| `DistanceIncumbentBenchmarks` | the seven edit distances and similarities | Raffinert.FuzzySharp 7.0.0 |
+| `ExtractOneIncumbentBenchmarks` | `Process.ExtractOne` | Raffinert.FuzzySharp 7.0.0 |
 | `TokenizerIncumbentBenchmarks` | `WordPieceTokenizer`, `SentencePieceTokenizer`, `BpeTokenizer` | Microsoft.ML.Tokenizers 3.0.0 |
 | `VectorizerIncumbentBenchmarks` | `TfidfVectorizer` | ML.NET 6.0.0 `FeaturizeText` |
 | `MetricsIncumbentBenchmarks` | `Lodestar.Metrics` | ML.NET 6.0.0 binary evaluator |
@@ -1505,7 +1507,7 @@ was checked over all 5 000 documents: identical ids against `CodeGenTokenizer`, 
 byte-level BPE, once its vocabulary carries the `<|endoftext|>` its `Create` insists on, appended past
 the last id where no encode reaches it. Section 14's rule, applied here as a precondition rather than a footnote.
 
-Five shapes, for five reasons:
+Seven shapes, for seven reasons:
 
 - **Levenshtein** takes `Length` at 8, 64 and 512, because the bit-parallel path is what the long
   row is for and a single length would hide it. `Levenshtein.Distance`'s default overload is the
@@ -1515,6 +1517,12 @@ Five shapes, for five reasons:
   `TokenSetRatio`, `WRatio` — rather than writing eight methods. With one baseline for the whole
   class BenchmarkDotNet compares `PartialRatio` against `Ratio` instead of against its counterpart,
   which is not the question; as a parameter, each pair gets its own baseline row.
+- **The distances** take the operation and `Length` at 8, 64 and 512 together, over one pair a
+  tenth of whose units differ at random positions, so the rows price the recurrence and not the
+  shared ends. FuzzySharp 7 published all seven; each pair of rows is checked to agree first.
+- **`ExtractOne`** takes the scorer and the number of choices, 1 000 and 10 000, with no
+  preprocessing on either side: FuzzySharp's default lowercases and strips punctuation, which is a
+  different computation, and the setup refuses a row whose two winners differ.
 - **The tokenizers** take the model as the parameter for that same reason, and encode all 5 000
   documents of `bench/corpus/vocabs/documents.json` per operation, so the number is encoding cost
   rather than model loading — both tokenizers are built once in `[GlobalSetup]`, as
@@ -1921,7 +1929,7 @@ The #427 protocol reads an incumbent's exported surface through a `MetadataLoadC
 than its README, and here it settles which Lucene. **`Lucene.Net` has never shipped a stable
 release** — `4.8.0-beta00018`, published 2026-06-22, is still the newest, twelve years after
 Lucene 4.8.0 shipped in Java, and it carries no `net10.0` asset.
-**`LuceneSharp.Core` 26.12.8878** (Apache-2.0, `curiosity-ai/lucene-sharp`) is the .NET 10 port,
+**`LuceneSharp.Core` 26.12.9034** (Apache-2.0, `curiosity-ai/lucene-sharp`) is the .NET 10 port,
 and loading it names `BM25Similarity` as the default scorer — the same Okapi formula this
 package computes, so the two rows price one algorithm rather than two.
 
@@ -3307,16 +3315,18 @@ The numbers, with their machine and window, are in
 
 ## 56. The score matrix against FuzzySharp and `rapidfuzz` (issue #1123)
 
-`CdistIncumbentBenchmarks` races `Process.Cdist` against the loop .NET forces today, at 50 × 50
-and 200 × 200.
+`CdistIncumbentBenchmarks` races `Process.Cdist` against FuzzySharp's own, at 50, 200 and 500 a
+side.
 
-**The incumbent has no matrix call at all, and that is the finding.** Checked by reflection before
-the class was written: `Raffinert.FuzzySharp.Process` exports `ExtractAll`, `ExtractTop`,
-`ExtractSorted` and `ExtractOne`, and nothing that takes two collections. Its row here is
-therefore `ExtractAll` called once per query — the hand-written loop, expressed the way that
-library forces. A third row writes the same loop against **this** package's `Fuzz.Ratio`, which
-prices what `Cdist` adds over what a caller can already write: one allocation for the matrix
-instead of a list per query, and the cutoff applied where the score is produced.
+**FuzzySharp 7.0.0 added the matrix call, and the class grew the row.** Until then
+`Raffinert.FuzzySharp.Process` exported `ExtractAll`, `ExtractTop`, `ExtractSorted` and
+`ExtractOne`, and nothing that takes two collections, so the incumbent row was `ExtractAll` called
+once per query; that row stays, as the loop a caller of 6.x wrote. `FuzzySharp_Cdist` runs on one
+thread, as this package's call does, and the setup checks every cell of the two matrices agree
+before the clocks run. A further row writes the same loop against **this** package's `Fuzz.Ratio`,
+which prices what `Cdist` adds over what a caller can already write: each query's table built once
+rather than per pair, one allocation for the matrix, and the cutoff applied where the score is
+produced.
 
 `compare-cdist` puts the same call against `rapidfuzz.process.cdist` at 50, 200 and 500 a side.
 Two parameters are pinned away from the reference's defaults, because leaving them would compare
@@ -3325,15 +3335,10 @@ where this package scores in `double` throughout, and `workers=1`, since `Cdist`
 parallelise — and at these sizes the reference's own pool is measured *slower* than one thread
 (8.3 ms against 0.5 at 200 × 200).
 
-**It loses on the cheap scorer and draws on the expensive one, which is the finding.** `cdist`
-builds each query's bit-parallel equality table once and scans every choice against it;
-`Fuzz.Ratio` takes two strings and rebuilds that table per pair. So the harness runs **two**
-scorers per size: `ratio`, where that fixed cost is most of a cell, and `WRatio`, which inspects
-its input and computes several sub-ratios and so amortises it. The contrast between the two rows
-is what says the deficit is the bulk shape rather than the language — better evidence than any
-cross-language loop, because both rows are the same two libraries on the same corpus.
-[#1130](https://github.com/CyrilB1531/lodestar/issues/1130) carries the hoisting, which needs new
-`Lodestar.Text` API and a release order.
+**Both scorers matter, for different reasons.** `cdist` builds each query's bit-parallel equality
+table once and scans every choice against it, and since #1904 `Process.Cdist` does too, so `ratio`,
+where that fixed cost was most of a cell, is the row that says whether the hoisting worked.
+`WRatio` inspects its input and computes several sub-ratios, so its row prices the scorer itself.
 
 **A cold probe is what nearly went into the record.** One unwarmed `Stopwatch` pass over 200 × 200
 read 25.5 ms against the reference's 0.5 — a 51× gap that is JIT. The harness and BenchmarkDotNet
@@ -3343,7 +3348,7 @@ factor.
 No corpus file: both sides build the phrases from the row index by the same rule, three words and
 an index, so a committed corpus would be a file holding that rule's output. The trailing index
 keeps every phrase distinct, so no pair scores 100 by accident and the scorer does the same work
-on both sides. Nothing is asserted to agree before timing —
+on both sides. Across the two languages nothing is asserted to agree before timing —
 `tests/oracles/process_cdist.json` replays all seven scorers at `1e-9`.
 
 ```bash
@@ -3391,63 +3396,73 @@ The numbers, with their machine and window, are in
 
 ## 58. The cutoff that skips a pair rather than reporting it (issue #1134)
 
-`CdistCutoffBenchmarks` prices the length bound `Process.Cdist` rejects a pair with, as the before
-and after of one run: the baseline row is the default scorer, which takes the bound, and the second
-row is the same arithmetic through a lambda the gate cannot recognise, which is the call as it was
-before this change.
+`CdistCutoffBenchmarks` prices the length bound `Process.Cdist` rejects a pair with, read across
+the cutoffs of one row: the baseline is the default scorer, which holds each query's pattern and
+takes the bound, and the second row is the same arithmetic through a lambda the gate cannot
+recognise, which scores pair by pair and rebuilds the table each time.
 
 **The gate is the whole measurement.** The bound holds for the Indel ratio and for nothing else —
 `partial_ratio("cat", "the cat sat on the mat")` is 100 against a ceiling of 24 — so `Cdist` takes
 it only when the scorer is the delegate it defaults to. Passing `(a, b) => Fuzz.Ratio(a, b)`
-computes the same scores and is not that delegate, which is what makes the two rows comparable:
-one corpus, one scorer, one difference.
+computes the same scores and is not that delegate, so the two rows share one corpus and one
+scorer.
 
 **`Widths` is the second half of the finding, and it has to be run.** A bound rejects a pair only
 where the lengths differ enough, so the spread of the corpus is what decides whether it fires at
-all. `Widths=true` draws phrases of one to six words; `Widths=false` draws the three-word corpus
-section 56 uses, which still varies by a word's length and so rejects at a high cutoff and at no
-other. Reporting only the first would be choosing the corpus that flatters it.
+all. `Widths=true` cuts phrases to 65 to 128 units; `Widths=false` cuts them to 118 to 128, which
+leaves the bound little to reject. Reporting only the first would be choosing the corpus that
+flatters it.
 
-**The `EveryPair` row is the control, not the comparison.** It carries one more delegate hop than
-the baseline, and between-benchmark layout moves both rows by up to 7% on this machine, so the
-before and after is the *baseline against itself at `Cutoff=0`* — one method, one delegate, one
-thing changed. What `EveryPair` proves is the other half: it is flat across all four cutoffs, so
+**The `EveryPair` row is the control, not the comparison.** It rebuilds the table the baseline
+holds, and between-benchmark layout moves both rows by up to 7% on this machine, so what the bound
+buys is the *baseline against itself at `Cutoff=0`* — one method, one held pattern, one thing
+changed. What `EveryPair` proves is the other half: it is flat across all four cutoffs, so
 the cutoff alone buys nothing without a bound behind it.
 
-`Cutoff=0` is the call before this change in a second sense: no score can fall below zero, so the
-gate is closed and both rows are the same code path. It is the row that says the branch is free
-when it cannot fire.
+**Every phrase is 65 to 128 units, and since
+[#1904](https://github.com/CyrilB1531/lodestar/issues/1904) that is what keeps the bound in the
+measurement.** On .NET 10 the default scorer packs a query of at most 64 Latin-1 units into a SIMD
+lane and scans every choice for the whole batch, so a cutoff skips nothing for such a query; a
+longer one is held by an `IndelPattern`, the path the bound gates, which keeps its table up to 128
+Latin-1 units.
 
-**`compare-cdist` carries the other half, and it is the one that matters.** Section 56 measured
-this package at 0.13× the reference on a cheap scorer; a cutoff is only worth publishing if the
-reference does not get the same discount. So the harness runs the varied corpus twice on each
-side, with `score_cutoff=90` and without, and the answer is that `rapidfuzz` reads the same
-number either way. Its rule for the varied phrases is written out on both sides rather than read
-from a file, exactly as section 56's is.
+`Cutoff=0` closes the gate: no score can fall below zero, so the baseline scans every pair through
+its held pattern and differs from the lambda row only by holding it. It is the row that says the
+branch is free when it cannot fire.
+
+**`compare-cdist` carries the other half, and it is the one that matters.** A cutoff is only worth
+publishing if the reference does not get the same discount. So the harness runs the varied corpus
+twice on each side, with `score_cutoff=90` and without, and the answer is that `rapidfuzz` reads
+the same number either way. Its rule for the varied phrases is written out on both sides rather
+than read from a file, exactly as section 56's is.
 
 No corpus file: both sides build the phrases from the row index by the same rule, section 56's
 through `CdistCorpus.Phrases` and the varied one through `Varied`/`varied`. Nothing is asserted to
-agree before timing — `tests/oracles/process_cdist.json` replays its `ratio` cases through the
-bounded path, one of them at a cutoff that rejects ten of twelve cells, and
-`CdistLengthBoundTests` compares the bounded and unbounded paths over a random corpus at eight
-cutoffs.
+agree before timing — `tests/oracles/process_cdist.json` replays its `ratio` cases, one of them
+at a cutoff that rejects ten of twelve cells, through the bounded path on both frameworks, since
+no case has queries enough of one width to pay for packing them; `CdistHeldTableTests` covers the packed
+lanes, and `CdistLengthBoundTests` compares the bounded and unbounded paths over a
+random corpus at every cutoff it lists.
 
 ```bash
 dotnet run -c Release --project bench/Lodestar.Text.Benchmarks -- --filter '*CdistCutoff*'
 dotnet run -c Release --project bench/Lodestar.Text.Benchmarks -- compare-cdist
 python3 bench/python/bench_cdist.py
 python3 bench/compare.py cdist
+```
+
 ## 59. One pattern's table, held rather than rebuilt (issue #1130)
 
-`IndelPatternBenchmarks` scores one query against 64 texts three ways: the pairwise loop a caller
+`IndelPatternBenchmarks` scores one query against 64 texts four ways: the pairwise loop a caller
 writes today, `IndelPattern` holding the query's equality table, and the maintained .NET
-incumbent's scorer called once per text.
+incumbent's held `Indel` and its scorer called once per text.
 
 **The corpus parameter is the finding, and leaving it out would have flattered the result.** The
 handle's table spans the whole pattern, so it cannot drop a shared prefix and suffix the way the
 pairwise call does. `longAffix` — 45 units shared at each end — is the case that costs it, and it
-is the case fuzzy matching is most often pointed at. `oneWordAffix` is the shape that would refute
-leaving a one-word pattern unguarded, `suffixOnly` the one a prefix-only probe would miss, and
+is the case fuzzy matching is most often pointed at. `oneWordAffix` is the shape that refuted
+leaving a one-word pattern unguarded once the pairwise trim went a vector at a time
+([#1904](https://github.com/CyrilB1531/lodestar/issues/1904)), `suffixOnly` the one a prefix-only probe would miss, and
 `beyondTable` the fallback band on its own row. Reporting `unrelated` alone would have been
 choosing the corpus that wins.
 
@@ -3467,9 +3482,10 @@ parameters all have arguments, so the generic `Distance<char>` wins and takes th
 The answers are identical, so no test could see it — the long-affix rows past the table read
 3.19× and 9.33× until the comparison unit was named explicitly.
 
-The incumbent scores on the 0-100 scale and rounds, so its row is checked against the same ratio
-rather than equated to it. It publishes no held form at all, which is why its row is one call per
-text: that absence is the same finding section 56 records for the score matrix.
+The incumbent's scorer works on the 0-100 scale and rounds, so its per-text row is checked against
+the same ratio rather than equated to it. Its held `Indel`, published with 7.0.0, returns the
+unrounded similarity and is checked to `1e-9`; before that version the per-text row was the only
+one it could have.
 
 No corpus file: both the shared affixes and the middle that differs are built from the row index
 by a rule written in the class, so a committed corpus would be a file holding that rule's output.

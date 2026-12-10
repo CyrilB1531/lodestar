@@ -24,11 +24,18 @@ internal static class ShortNeedleWindows
     /// <summary>Longest text translated on the stack; past it the slot buffer is rented.</summary>
     private const int MaxStackText = 256;
 
+    /// <summary>The ASCII path's table length: one row per ASCII unit, and a zero row every other unit reads.</summary>
+    private const int AsciiRows = 129;
+
     /// <summary>The best window's ratio, for <c>1 ≤ needle.Length ≤ 64</c> and <c>needle.Length ≤ text.Length</c>.</summary>
     public static double SlideMax(string needle, string text)
     {
         int m = needle.Length;
         int n = text.Length;
+        if (IsAscii(needle))
+        {
+            return SlideAscii(needle, text);
+        }
 
         // Slot 0 is every character the needle lacks, so its masks stay zero.
         Span<byte> latin = stackalloc byte[256];
@@ -54,7 +61,7 @@ internal static class ShortNeedleWindows
                 slots[j] = SlotOf(text[j], latin, wideKeys, wideSlots);
             }
 
-            return Best(forward, backward, slots.Slice(0, n), m);
+            return Best<byte, SlotRows>(forward, backward, slots.Slice(0, n), m);
         }
         finally
         {
@@ -65,54 +72,108 @@ internal static class ShortNeedleWindows
         }
     }
 
-    private static double Best(ReadOnlySpan<ulong> forward, ReadOnlySpan<ulong> backward, ReadOnlySpan<byte> slots, int m)
+    /// <summary>Whether every unit of the needle is ASCII, so it indexes the 128 rows directly.</summary>
+    private static bool IsAscii(string needle)
+    {
+        for (int i = 0; i < needle.Length; i++)
+        {
+            if (needle[i] >= AsciiRows - 1)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// <see cref="SlideMax"/> for an ASCII needle, its tables indexed by the unit itself, so the text
+    /// is read as it stands rather than translated to slots first — the shape Raffinert.FuzzySharp 7
+    /// takes, a fifth faster on a 43-character pair (#1904). Any other needle zeroes no ASCII table.
+    /// </summary>
+    private static double SlideAscii(string needle, string text)
+    {
+        int m = needle.Length;
+        Span<ulong> forward = stackalloc ulong[AsciiRows];
+        Span<ulong> backward = stackalloc ulong[AsciiRows];
+        for (int i = 0; i < m; i++)
+        {
+            forward[needle[i]] |= 1UL << i;
+            backward[needle[i]] |= 1UL << (m - 1 - i);
+        }
+
+        return Best<char, AsciiUnits>(forward, backward, text.AsSpan(), m);
+    }
+
+    private static double Best<T, TRows>(ReadOnlySpan<ulong> forward, ReadOnlySpan<ulong> backward, ReadOnlySpan<T> text, int m)
+        where TRows : struct, IRows<T>
     {
         var best = default(BestWindow);
-        int prefixLcs = OfferPrefixes(forward, slots, m, ref best);
-        int rightmostLcs = OfferSuffixes(backward, slots, m, ref best);
-        OfferFullWindows(forward, slots, m, prefixLcs, rightmostLcs, ref best);
+        int prefixLcs = OfferPrefixes<T, TRows>(forward, text, m, ref best);
+        int rightmostLcs = OfferSuffixes<T, TRows>(backward, text, m, ref best);
+        OfferFullWindows<T, TRows>(forward, text, m, prefixLcs, rightmostLcs, ref best);
         return best.Ratio();
     }
 
     /// <summary>Offers every prefix <c>text[..w]</c>, <c>w &lt; m</c>, from one scan.</summary>
     /// <returns>The LCS against <c>text[..(m - 1)]</c>, which bounds the first full window.</returns>
     /// <remarks>
-    /// A prefix ending on a character the needle lacks keeps the LCS of the one before it over a
-    /// longer length, so it cannot score higher and is not offered.
+    /// A prefix whose LCS is no longer than the one before it is offered nothing: the same LCS over a
+    /// longer length scores lower. A character the needle lacks leaves the row as it was.
     /// </remarks>
-    private static int OfferPrefixes(ReadOnlySpan<ulong> forward, ReadOnlySpan<byte> slots, int m, ref BestWindow best)
+    private static int OfferPrefixes<T, TRows>(ReadOnlySpan<ulong> forward, ReadOnlySpan<T> text, int m, ref BestWindow best)
+        where TRows : struct, IRows<T>
     {
         ulong v = ulong.MaxValue;
+        int offered = 0;
         for (int j = 0; j < m - 1; j++)
         {
-            v = Step(v, forward[slots[j]]);
-            if (slots[j] != 0)
+            ulong matches = forward[default(TRows).Row(text[j])];
+            if (matches == 0)
             {
-                best.Offer(Lcs(v, m), m + j + 1);
+                continue;
+            }
+
+            v = Step(v, matches);
+            int lcs = Lcs(v);
+            if (lcs > offered)
+            {
+                offered = lcs;
+                best.Offer(lcs, m + j + 1);
             }
         }
-        return Lcs(v, m);
+        return Lcs(v);
     }
 
     /// <summary>Offers every suffix <c>text[i..]</c>, <c>i ≥ n - m</c>, from one scan read backward.</summary>
     /// <returns>The LCS of the rightmost full window, which the scan ends on.</returns>
     /// <remarks>
     /// Read against the reversed needle, since <c>LCS(p, t) = LCS(reverse p, reverse t)</c>. A suffix
-    /// starting on a character the needle lacks is bounded by the shorter one after it.
+    /// is offered only where its LCS grew, as <see cref="OfferPrefixes"/> offers a prefix.
     /// </remarks>
-    private static int OfferSuffixes(ReadOnlySpan<ulong> backward, ReadOnlySpan<byte> slots, int m, ref BestWindow best)
+    private static int OfferSuffixes<T, TRows>(ReadOnlySpan<ulong> backward, ReadOnlySpan<T> text, int m, ref BestWindow best)
+        where TRows : struct, IRows<T>
     {
-        int n = slots.Length;
+        int n = text.Length;
         ulong v = ulong.MaxValue;
+        int offered = 0;
         for (int j = n - 1; j >= n - m; j--)
         {
-            v = Step(v, backward[slots[j]]);
-            if (slots[j] != 0)
+            ulong matches = backward[default(TRows).Row(text[j])];
+            if (matches == 0)
             {
-                best.Offer(Lcs(v, m), m + n - j);
+                continue;
+            }
+
+            v = Step(v, matches);
+            int lcs = Lcs(v);
+            if (lcs > offered)
+            {
+                offered = lcs;
+                best.Offer(lcs, m + n - j);
             }
         }
-        return Lcs(v, m);
+        return Lcs(v);
     }
 
     /// <summary>Offers the full windows <c>text[i..i+m]</c>, <c>i &lt; n - m</c>, that could still win.</summary>
@@ -121,39 +182,40 @@ internal static class ShortNeedleWindows
     /// place moves the LCS by at most one, so the last window scored and the rightmost one bound
     /// the rest, and a window whose bound cannot beat the best so far is not scanned.
     /// </remarks>
-    private static void OfferFullWindows(
-        ReadOnlySpan<ulong> forward, ReadOnlySpan<byte> slots, int m, int prefixLcs, int rightmostLcs, ref BestWindow best)
+    private static void OfferFullWindows<T, TRows>(
+        ReadOnlySpan<ulong> forward, ReadOnlySpan<T> text, int m, int prefixLcs, int rightmostLcs, ref BestWindow best)
+        where TRows : struct, IRows<T>
     {
-        int last = slots.Length - m;
+        int last = text.Length - m;
         int lastLcs = prefixLcs;
         int lastStart = -1;
         for (int i = 0; i < last && !best.IsExact; i++)
         {
             int ceiling = Math.Min(m, Math.Min(lastLcs + (i - lastStart), rightmostLcs + (last - i)));
-            if (slots[i] == 0 || !best.CouldImprove(ceiling, 2 * m))
+            if (forward[default(TRows).Row(text[i])] == 0 || !best.CouldImprove(ceiling, 2 * m))
             {
                 continue;
             }
 
             ulong v = ulong.MaxValue;
-            foreach (byte slot in slots.Slice(i, m))
+            foreach (T unit in text.Slice(i, m))
             {
-                v = Step(v, forward[slot]);
+                v = Step(v, forward[default(TRows).Row(unit)]);
             }
 
-            lastLcs = Lcs(v, m);
+            lastLcs = Lcs(v);
             lastStart = i;
             best.Offer(lastLcs, 2 * m);
         }
     }
 
-    /// <summary>The LCS length a row holds: the needle positions that were matched.</summary>
+    /// <summary>The LCS length a row holds: the needle positions that were matched, its clear bits.</summary>
+    /// <remarks>
+    /// The bits above the needle start set and stay set: a mask never reaches them, so <c>v - u</c>
+    /// keeps them and the <c>|</c> restores whatever the carry of <c>v + u</c> cleared.
+    /// </remarks>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private static int Lcs(ulong v, int m)
-    {
-        ulong mask = m == 64 ? ulong.MaxValue : (1UL << m) - 1;
-        return m - PopCount(v & mask);
-    }
+    private static int Lcs(ulong v) => PopCount(~v);
 
     /// <summary>The LCS row advanced by one text character, a set bit being a position not yet matched.</summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -205,6 +267,25 @@ internal static class ShortNeedleWindows
             k = (k + 1) & (WideCapacity - 1);
         }
         return k;
+    }
+
+    /// <summary>Where a unit of the text finds its row of equality masks.</summary>
+    /// <typeparam name="T">The unit the scans read: a slot, or the character itself.</typeparam>
+    private interface IRows<in T>
+    {
+        int Row(T unit);
+    }
+
+    /// <summary>A translated slot is its own row.</summary>
+    private readonly struct SlotRows : IRows<byte>
+    {
+        public int Row(byte unit) => unit;
+    }
+
+    /// <summary>An ASCII unit is its own row; every other unit reads the last, which no needle unit set.</summary>
+    private readonly struct AsciiUnits : IRows<char>
+    {
+        public int Row(char unit) => Math.Min((int)unit, AsciiRows - 1);
     }
 
 #if NET

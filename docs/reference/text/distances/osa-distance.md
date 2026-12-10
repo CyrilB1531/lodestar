@@ -14,6 +14,9 @@ public static int Distance<T>(ReadOnlySpan<T> a, ReadOnlySpan<T> b) where T : IE
 character: `TextElement.Utf16Unit` by default, or `TextElement.CodePoint` for rapidfuzz's answer
 outside the Basic Multilingual Plane. The second overload compares any two spans of an
 `IEquatable<T>`.
+Two `ReadOnlySpan<char>` with no `element` bind to the second, C# preferring a candidate with no
+default argument, and take its generic program; pass `TextElement.Utf16Unit` to reach the
+character kernels.
 
 **Returns** — `int`, the number of edits. Zero when the two are equal, and never negative.
 
@@ -26,8 +29,10 @@ int d = Osa.Distance("CA", "ABC");   // => 3
 ```
 
 **Remarks** — for real text this and `DamerauLevenshtein` agree almost always, and this one costs
-less to compute — three rolling rows instead of a full matrix and a symbol table. Reach for it as
-the default transposition-aware distance, and only move to `DamerauLevenshtein` if the pairs you
+less to compute: on the default UTF-16 unit, a bit-parallel scan over 64 units a word where the
+shorter string is Latin-1, once a shared prefix and suffix are dropped, and three rolling rows
+otherwise and on the code-point unit, where `DamerauLevenshtein` fills a row per unit against a
+symbol table. Reach for it as the default transposition-aware distance, and only move to `DamerauLevenshtein` if the pairs you
 are matching really do need a stretch edited twice.
 
 The trap is that "almost always" is not always, and the disagreement is silent. `"CA"` to `"ABC"`
