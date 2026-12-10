@@ -1,8 +1,8 @@
 # Nightly benchmark run
 
 <!-- nightly-baseline: 2eef0680004e72bd85552d4f92635edf11e26820 -->
-<!-- nightly-owed: TiledCosineTopKBenchmarks TiledMinHashSignaturesBenchmarks TiledSparseDenseProductBenchmarks -->
-<!-- nightly-cut: TiledCosineTopKBenchmarks TiledMinHashSignaturesBenchmarks TiledSparseDenseProductBenchmarks -->
+<!-- nightly-owed:  -->
+<!-- nightly-cut:  -->
 
 > **Generated. Do not edit.** Produced by `.github/workflows/bench-nightly.yml`; every edit is
 > overwritten by the next run. The curated figures, measured on a named machine, are in
@@ -20,9 +20,9 @@ against a baseline measured in the same run, on the same VM, in the same minute,
 - Previous run: `2eef0680004e72bd85552d4f92635edf11e26820`
 - Runner: Linux / X64 (GitHub hosted)
 
-## Asked for last
+## Failed tonight
 
-Each was cut at its phase's stop, tonight or on an earlier night and not run since, or left unsettled by a step that died. They are asked for after everything else, so one that does not fit the window takes only what the rest leave.
+These exited with an error, raised, shared a script that failed tonight, or are named by the map and declared by no project; the log's annotation on each says which. The run went on, so the rest are on this page. A failure is not owed: it is selected again only when something it reads changes.
 
 - `TiledCosineTopKBenchmarks`
 - `TiledMinHashSignaturesBenchmarks`
