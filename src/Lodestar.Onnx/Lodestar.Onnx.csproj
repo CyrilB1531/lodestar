@@ -36,4 +36,9 @@
     <InternalsVisibleTo Include="Lodestar.Onnx.NetStandard.Tests" />
   </ItemGroup>
 
+  <!-- The published Lodestar.Embeddings 1.0.0 floors System.Text.Json at 10.0.15 (#1908); remove once 1.0.1 is the floor. -->
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-jhxf-6qff-p2jg" />
+  </ItemGroup>
+
 </Project>
