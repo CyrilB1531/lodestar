@@ -14,6 +14,9 @@ public static int Distance<T>(ReadOnlySpan<T> a, ReadOnlySpan<T> b) where T : IE
 character: `TextElement.Utf16Unit` by default, or `TextElement.CodePoint` for Python's answer
 outside the Basic Multilingual Plane. The second overload compares any two spans of an
 `IEquatable<T>`.
+Two `ReadOnlySpan<char>` with no `element` bind to the second, C# preferring a candidate with no
+default argument, and take its generic program; pass `TextElement.Utf16Unit` to reach the
+character kernels.
 
 **Returns** — `int`, the number of insertions and deletions. Zero when the two are equal, and
 never

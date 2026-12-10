@@ -52,13 +52,13 @@ built for `net10.0` and `netstandard2.0`:
 
 - `Lodestar.Embeddings` 1.0.0 or later
 - `Lodestar.Text` 1.0.0 or later
-- `Microsoft.Extensions.VectorData.Abstractions` 11.0.1 or later
-- `Microsoft.Bcl.AsyncInterfaces` 11.0.0 or later, on `netstandard2.0` only
+- `Microsoft.Extensions.VectorData.Abstractions` 11.1.0 or later
+- `Microsoft.Bcl.AsyncInterfaces` 11.0.1 or later, on `netstandard2.0` only
 - `System.Memory` 4.6.3 or later, on `netstandard2.0` only
 - `System.Numerics.Vectors` 4.6.1 or later, on `netstandard2.0` only
 
 A netcoreapp2.0 to net9.0 app, or a .NET Framework 4.6.1 one, receives the `netstandard2.0` build,
-and with it `Microsoft.Bcl.AsyncInterfaces` 11.0.0, whose build warns that it does not support that
+and with it `Microsoft.Bcl.AsyncInterfaces` 11.0.1, whose build warns that it does not support that
 target.
 The warning carries no code, so `NoWarn` cannot name it. It fails a build that treats MSBuild
 warnings as errors — `-warnaserror` or `MSBuildTreatWarningsAsErrors`; the `TreatWarningsAsErrors`

@@ -17,8 +17,8 @@ well as the distance.
 reused. Two empty inputs give `0` rather than a division by zero.
 
 **Exceptions** — none: the two inputs may be any length. Their shared prefix and suffix go first,
-as rapidfuzz strips them, and the rest keeps three rows of the table rather than all of it, so the
-memory grows with the length of `b` alone.
+as rapidfuzz strips them, and the rest keeps three rows of the table rather than all of it: the rows
+grow with the shorter of the two, and two arrays of symbol ids, one `int` a unit of each string.
 
 **Example** — one swap over six characters.
 

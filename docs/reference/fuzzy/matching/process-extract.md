@@ -38,8 +38,13 @@ int where = best[0].Index;  // => 0
 guarantee**: fewer come back when fewer clear the cutoff, and passing `null` returns every
 candidate ranked, which on a large list is the expensive call.
 
-`scoreCutoff` filters after scoring: every candidate is scored in full and the ones below the
-cutoff are dropped, so it makes the result shorter and the heap smaller, not the scoring faster.
+`scoreCutoff` drops the candidates below it. Under the two scorers of this package,
+[`Fuzz.WRatio`](fuzz-wratio.md) and [`Fuzz.Ratio`](fuzz-ratio.md), it also makes the scoring
+faster: a candidate that a bound proves cannot clear the cutoff or beat the least result the
+`limit` holds — a bound on its lengths, on its plain ratio or, under `WRatio`, on its partial
+ratio — is not scored in full, except under `Ratio` over a collection known to hold fewer than
+three, where the query's table costs more than it saves. Only the method group is recognised: a
+lambda that calls `Fuzz.WRatio`, like any other scorer, is called for every candidate.
 For rapidfuzz's scores on text outside the BMP, pass a code-point scorer, such as
 `(q, c) => Fuzz.WRatio(q, c, TextElement.CodePoint)`.
 

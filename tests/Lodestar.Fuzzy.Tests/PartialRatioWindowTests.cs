@@ -118,6 +118,31 @@ public sealed class PartialRatioWindowTests
         AssertSameAsExhaustive(needle.ToString(0, 40), text);
     }
 
+    [Fact]
+    public void AsciiNeedleOverAnyText_MatchesEveryWindowScored()
+    {
+        // An ASCII needle reads its rows by the unit itself (#1904): units either side of the
+        // boundary, the null unit a needle may hold, and units past Latin-1 in the text.
+        const string Units = "\0a\u007F\u0080b\u00FF\u0100中";
+        var random = new Random(1904);
+        for (int trial = 0; trial < 3000; trial++)
+        {
+            var needle = new StringBuilder();
+            for (int i = random.Next(1, 66); i > 0; i--)
+            {
+                needle.Append(Units[random.Next(3)]);
+            }
+
+            var text = new StringBuilder();
+            for (int i = random.Next(needle.Length, needle.Length + 40); i > 0; i--)
+            {
+                text.Append(Units[random.Next(Units.Length)]);
+            }
+
+            AssertSameAsExhaustive(needle.ToString(), text.ToString());
+        }
+    }
+
     [Theory]
     [InlineData("a", "a")]
     [InlineData("a", "b")]

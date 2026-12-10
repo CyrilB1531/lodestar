@@ -8,14 +8,13 @@ namespace Lodestar.Text.Benchmarks;
 #pragma warning disable CA1822
 
 /// <summary>
-/// <see cref="Process.Cdist"/> against the loop .NET forces today: Raffinert.FuzzySharp
-/// publishes no matrix call at all, so its counterpart is `ExtractAll` once per query (#1123).
+/// <see cref="Process.Cdist"/> against Raffinert.FuzzySharp's own <c>Process.Cdist</c>, and
+/// against the <c>ExtractAll</c>-per-query loop that library forced before it had one (#1123, #1904).
 /// </summary>
 /// <remarks>
-/// Checked by reflection before this class was written: `Raffinert.FuzzySharp.Process` exports
-/// `ExtractAll`, `ExtractTop`, `ExtractSorted` and `ExtractOne`, and nothing that takes two
-/// collections. That absence is the finding the issue names, so the incumbent row here is the
-/// hand-written loop rather than a rival bulk call.
+/// FuzzySharp 7.0.0 added the matrix call, which packs short queries into SIMD lanes; before it,
+/// <c>Process</c> exported nothing taking two collections. Its row runs on one thread, as this
+/// package's does, and the per-query loop stays as the shape a caller of 6.x wrote.
 /// </remarks>
 [MemoryDiagnoser]
 public class CdistIncumbentBenchmarks
@@ -25,7 +24,7 @@ public class CdistIncumbentBenchmarks
     private string[] _choices = [];
 
     /// <summary>How many queries and how many choices; the work is the square of it.</summary>
-    [Params(50, 200)]
+    [Params(50, 200, 500)]
     public int Size { get; set; } = 50;
 
     [GlobalSetup]
@@ -33,6 +32,22 @@ public class CdistIncumbentBenchmarks
     {
         _queries = CdistCorpus.Phrases(Size, 1123);
         _choices = CdistCorpus.Phrases(Size, 1124);
+
+        // A row that computes something else is not a comparison: every cell must agree.
+        ScoreMatrix ours = Process.Cdist(_queries, _choices);
+#pragma warning disable CA1814 // see IncumbentMatrix
+        double[,] theirs = IncumbentMatrix();
+#pragma warning restore CA1814
+        for (int row = 0; row < _queries.Length; row++)
+        {
+            for (int column = 0; column < _choices.Length; column++)
+            {
+                if (Math.Abs(ours[row, column] - theirs[row, column]) > 1e-9)
+                {
+                    throw new InvalidOperationException($"the incumbent's matrix differs at ({row}, {column})");
+                }
+            }
+        }
     }
 
     [Benchmark(Baseline = true)]
@@ -58,6 +73,10 @@ public class CdistIncumbentBenchmarks
         return scores[0];
     }
 
+    /// <summary>The incumbent's own matrix call, held to one thread as this package's is.</summary>
+    [Benchmark]
+    public double FuzzySharp_Cdist() => IncumbentMatrix()[0, 0];
+
     [Benchmark]
     public double FuzzySharp_ExtractAllPerQuery()
     {
@@ -72,4 +91,10 @@ public class CdistIncumbentBenchmarks
 
         return total;
     }
+
+    // CA1814: the rectangular array is the incumbent's return type, not a choice made here.
+#pragma warning disable CA1814
+    private double[,] IncumbentMatrix() =>
+        Raffinert.FuzzySharp.Process.Cdist(_queries, _choices, null, _scorer, 0, 1, default);
+#pragma warning restore CA1814
 }
