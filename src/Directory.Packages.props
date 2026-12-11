@@ -10,11 +10,11 @@
   <ItemGroup>
     <PackageVersion Include="Lodestar.Abstractions" Version="1.0.0" />
     <PackageVersion Include="Lodestar.Cluster" Version="1.0.0" />
-    <PackageVersion Include="Lodestar.Embeddings" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Embeddings" Version="1.0.1" />
     <PackageVersion Include="Lodestar.Onnx" Version="1.0.0" />
     <PackageVersion Include="Lodestar.Stats" Version="1.0.0" />
     <PackageVersion Include="Lodestar.Stats.Regression" Version="1.0.0" />
-    <PackageVersion Include="Lodestar.Text" Version="1.0.0" />
+    <PackageVersion Include="Lodestar.Text" Version="1.0.1" />
   </ItemGroup>
 
   <ItemGroup>

@@ -50,8 +50,8 @@ counterpart, with every deliberate divergence.
 An interop package ([decision 0003](https://github.com/CyrilB1531/lodestar/blob/main/docs/decisions/0003-the-package-layout-tiers-boundaries-and-edges.md)),
 built for `net10.0` and `netstandard2.0`:
 
-- `Lodestar.Embeddings` 1.0.0 or later
-- `Lodestar.Text` 1.0.0 or later
+- `Lodestar.Embeddings` 1.0.1 or later
+- `Lodestar.Text` 1.0.1 or later
 - `Microsoft.Extensions.VectorData.Abstractions` 11.1.0 or later
 - `Microsoft.Bcl.AsyncInterfaces` 11.0.1 or later, on `netstandard2.0` only
 - `System.Memory` 4.6.3 or later, on `netstandard2.0` only

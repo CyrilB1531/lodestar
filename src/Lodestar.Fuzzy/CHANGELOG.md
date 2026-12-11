@@ -12,6 +12,7 @@ Everything before 1.0.0 is in [this file as it stood before the release](https:/
 - `Process.Cdist` holds the equality table of each query up to 128 Latin-1 units across the choices under its default scorer, short Latin-1 queries packed into SIMD lanes where a vector unit is and enough queries share a width to pay for it, and each query's sorted tokens under `Fuzz.WRatio`, where a pair whose ceiling is under the cutoff is not scored; every cell is the pairwise score, bit for bit. ([#1904](https://github.com/CyrilB1531/lodestar/issues/1904))
 - `Process.Extract` and `Process.ExtractOne` hold the query the same way under `Fuzz.Ratio`, except over a collection known to hold fewer than three, and `Fuzz.WRatio`, and stop a choice whose ceiling cannot enter the results. ([#1904](https://github.com/CyrilB1531/lodestar/issues/1904))
 - The token scorers split and sort tokens as ranges of the string rather than a string apiece, and `Fuzz.PartialRatio` reads an ASCII needle's table by the unit itself, with the same scores. ([#1904](https://github.com/CyrilB1531/lodestar/issues/1904))
+- The `Lodestar.Text` floor is 1.0.1, the release past GHSA-jhxf-6qff-p2jg, and the audit suppression that stood in for it goes. ([#1908](https://github.com/CyrilB1531/lodestar/issues/1908))
 
 ## [1.0.0] — 2026-12-04
 
