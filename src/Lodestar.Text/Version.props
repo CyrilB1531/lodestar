@@ -15,7 +15,7 @@
     tools/check_version_floor.py holds the floor its dependents ship at or below it.
   -->
   <PropertyGroup>
-    <LodestarTextVersion>1.0.0</LodestarTextVersion>
+    <LodestarTextVersion>1.0.1</LodestarTextVersion>
   </PropertyGroup>
 
 </Project>

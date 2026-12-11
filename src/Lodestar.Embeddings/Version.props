@@ -10,7 +10,7 @@
     the feed. A pull request that adds work never touches it.
   -->
   <PropertyGroup>
-    <LodestarEmbeddingsVersion>1.0.0</LodestarEmbeddingsVersion>
+    <LodestarEmbeddingsVersion>1.0.1</LodestarEmbeddingsVersion>
   </PropertyGroup>
 
 </Project>
