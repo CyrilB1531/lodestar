@@ -7,6 +7,10 @@ Everything before 1.0.0 is in [this file as it stood before the release](https:/
 
 ## [Unreleased]
 
+### Changed
+
+- The `Lodestar.Embeddings` floor is 1.0.1, the release past GHSA-jhxf-6qff-p2jg, and the audit suppression that stood in for it goes. ([#1908](https://github.com/CyrilB1531/lodestar/issues/1908))
+
 ## [1.0.0] — 2026-12-04
 
 ### Changed
