@@ -13,7 +13,7 @@ known reading", never "faster than the section above it".
 
 ### Lodestar.Gpu.Benchmarks.BitParallelEditDistanceBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -1421,7 +1421,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.BkTreeBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -1466,7 +1466,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.BkTreeNearestBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -1493,7 +1493,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.BlockedTableBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -1653,7 +1653,7 @@ LaunchCount=1  UnrollFactor=1  WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.BucketRouteDiagnostics-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -1679,7 +1679,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.CdistCutoffBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -1724,7 +1724,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.CdistIncumbentBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -1836,7 +1836,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.DamerauLevenshteinBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -1978,7 +1978,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.DistanceIncumbentBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2085,7 +2085,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.EmbeddingSearchBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2184,7 +2184,7 @@ LaunchCount=1
 
 ### Lodestar.Text.Benchmarks.ExtractOneIncumbentBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2217,7 +2217,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.FilteredVectorSearchBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2247,7 +2247,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.FuzzBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2274,7 +2274,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.FuzzCodePointBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2301,7 +2301,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.FuzzIncumbentBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2358,7 +2358,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.IndelBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2419,7 +2419,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.IndelCodePointBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2449,7 +2449,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.IndelPatternBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2623,7 +2623,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.LcsGateBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2699,7 +2699,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.LevenshteinBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2740,7 +2740,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.LevenshteinCodePointBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -2797,7 +2797,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.LevenshteinIncumbentBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3028,7 +3028,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.MyersGateBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3104,7 +3104,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.OsaBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3178,7 +3178,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.PartialRatioLongNeedleBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3319,7 +3319,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.ProcessExtractBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3346,7 +3346,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.QgramBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3400,7 +3400,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.RatcliffObershelpBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3703,7 +3703,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.StopWordBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3734,7 +3734,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.TextRankBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3759,7 +3759,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.TokenPatternBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3953,7 +3953,7 @@ WarmupCount=3
 
 ### Lodestar.Text.Benchmarks.VectorStoreChurnBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -3993,7 +3993,7 @@ LaunchCount=1
 
 ### Lodestar.Text.Benchmarks.VectorizerBenchmarks-report-github
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
@@ -4053,7 +4053,7 @@ WarmupCount=3
 
 ### compare-cdist
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 Python: {'rapidfuzz': '3.14.6', 'numpy': '2.5.5'} (py 3.12.16)
@@ -4203,7 +4203,7 @@ threads too -- statsmodels at 100 000 rows spends ~10x more cpu than wall.
 
 ### compare-indel
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 Python: rapidfuzz 3.14.6 (py 3.12.16)
@@ -4264,7 +4264,7 @@ threads too -- statsmodels at 100 000 rows spends ~10x more cpu than wall.
 
 ### compare-levenshtein
 
-_As of 2026-12-11, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
+_As of 2026-12-18, measured at commit `c543af82e4b91dfdd231e4a758a909dab32bc33f`._
 
 ```text
 Python: rapidfuzz 3.14.6 (py 3.12.16)
