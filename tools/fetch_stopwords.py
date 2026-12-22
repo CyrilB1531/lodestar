@@ -21,7 +21,7 @@ import pathlib
 import sys
 import urllib.request
 
-URL = "https://snowballstem.org/algorithms/{lang}/stop.txt"
+URL = "https://snowballstem.org/algorithms/{lang}/{lang}.txt"
 
 # Retrieved 2026-08-05.
 PINNED_SHA256 = {
