@@ -18,7 +18,7 @@ public sealed class StopWordsTests
     public static TheoryData<string, int> SourceCounts => new()
     {
         { "English", 318 },     // scikit-learn ENGLISH_STOP_WORDS
-        { "French", 154 },      // snowballstem.org/algorithms/french/stop.txt
+        { "French", 154 },      // snowballstem.org/algorithms/french/french.txt
         { "German", 231 },
         { "Italian", 279 },
         { "Portuguese", 203 },
