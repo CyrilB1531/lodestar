@@ -52,7 +52,7 @@ dependency.
 
 | Component | License | Shipped by | Source |
 | --- | --- | --- | --- |
-| Snowball stop-word lists (fr, de, it, pt, es) | BSD-3-Clause | `Lodestar.Text` | `https://snowballstem.org/algorithms/<language>/stop.txt` |
+| Snowball stop-word lists (fr, de, it, pt, es) | BSD-3-Clause | `Lodestar.Text` | `https://snowballstem.org/algorithms/<language>/<language>.txt` |
 
 These are data, not code: the five lists are compiled into
 `Lodestar.Text.Vectorization.StopWords` by `tools/fetch_stopwords.py`, which pins a
