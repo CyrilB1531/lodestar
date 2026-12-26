@@ -285,7 +285,8 @@ given:
   measured. It has three subcommands:
   - `compare` appends the "Ratios that moved" section to `docs/guides/nightly_run.md`, or to the
     branch copy with `--branch`, and prints one `::warning::` per new movement;
-  - `record --date <YYYY-MM-DD>` appends main's page to the series;
+  - `record --date <YYYY-MM-DD>` appends main's page to the series, unless every reading on it is
+    already there: a night that measured nothing leaves an earlier night's page in place;
   - `backfill` rebuilds the series from the git history of `docs/guides/nightly_run.md`.
 
   Every path it writes is a constant chosen by a flag, never an argument, as its neighbours'

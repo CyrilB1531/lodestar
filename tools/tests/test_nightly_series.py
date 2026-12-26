@@ -114,6 +114,25 @@ def test_a_rerun_of_the_same_commit_replaces_its_readings_rather_than_doubling_t
     assert [(r.commit, r.ratio) for r in merged] == [("aaa", 1.0), ("bbb", 3.0)]
 
 
+def test_a_page_carried_over_from_an_earlier_night_adds_nothing():
+    first = ns.parse_page(PAGE, "2026-09-13")
+
+    assert ns.merge(first, ns.parse_page(PAGE, "2026-09-14")) == first
+
+
+def test_recording_a_carried_page_leaves_the_series_file_as_it_was(tmp_path, monkeypatch):
+    page, series = tmp_path / "nightly_run.md", tmp_path / "ratios.csv"
+    page.write_text(PAGE, encoding="utf-8")
+    monkeypatch.setattr(ns, "MAIN_PAGE", page)
+    monkeypatch.setattr(ns, "SERIES", series)
+
+    ns.main(["nightly_series.py", "record", "--date", "2026-09-13"])
+    before = series.read_bytes()
+    ns.main(["nightly_series.py", "record", "--date", "2026-09-14"])
+
+    assert series.read_bytes() == before
+
+
 def test_a_key_is_not_compared_before_it_has_a_history():
     history = [reading(1.0, "2026-09-01", "a"), reading(1.0, "2026-09-02", "b")]
 
