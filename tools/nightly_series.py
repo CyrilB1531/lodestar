@@ -35,7 +35,7 @@ import re
 import statistics
 import subprocess
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGE = pathlib.Path("docs") / "guides" / "nightly_run.md"
@@ -171,7 +171,14 @@ def write_series(path: pathlib.Path, readings: list[Reading]) -> None:
 
 
 def merge(existing: list[Reading], tonight: list[Reading]) -> list[Reading]:
-    """Appends tonight, replacing an earlier reading of the same key on the same measured commit."""
+    """Appends tonight, replacing an earlier reading of the same key on the same measured commit.
+
+    A night that measures nothing leaves the page of an earlier run in place, so a page whose every
+    reading is already held, whatever its date, adds nothing.
+    """
+    held = {replace(r, date="") for r in existing}
+    if all(replace(r, date="") in held for r in tonight):
+        return existing
     replaced = {(r.commit, *r.key) for r in tonight}
     return [r for r in existing if (r.commit, *r.key) not in replaced] + tonight
 
@@ -359,7 +366,11 @@ def main(argv: list[str]) -> int:
     if args.wiki:
         history = merge(history, wiki_readings(args.wiki, {r.commit for r in history}))
     if args.command == "record":
-        write_series(SERIES, merge(history, tonight))
+        merged = merge(history, tonight)
+        write_series(SERIES, merged)
+        if merged is history:
+            print("every reading on the page is already in the series; nothing recorded")
+            return 0
         print(f"recorded {len(tonight)} readings for {args.date}")
         return 0
     moved = compare(history, tonight)
