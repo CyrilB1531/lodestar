@@ -16,7 +16,7 @@ textdistance==4.6.3
 scikit-learn==1.9.1
 nltk==3.10.4
 rake-nltk==1.0.6
-tokenizers==0.23.3
+tokenizers==1.0.1
 numpy==2.5.5
 sentencepiece==0.2.3
 # sentencepiece_model_pb2 — the generated protobuf module the spiece.model and
